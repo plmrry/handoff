@@ -1,6 +1,6 @@
 # Cross-origin view transitions
 
-A local demo of a shared hexagon logo moving between two desktop headers. It recreates the full-width header on Vercel’s Workflows page and the centered, 1448 px header on the Workflow SDK’s AI guide. At a viewport width of 1920 CSS pixels, the logo moves 236 pixels to the right. [Vercel Workflows](https://vercel.com/docs/workflows) · [Workflow SDK AI guide](https://workflow-sdk.dev/docs/ai)
+Three local sites share one 20 × 20 px hexagon logo. Uniform places it at the left of a Swiss-style signal catalogue, Victor centers it in an editorial masthead, and Whiskey insets it from the left beside the radio station name. The original experiment was inspired by the different header layouts on [Vercel Workflows](https://vercel.com/docs/workflows) and the [Workflow SDK AI guide](https://workflow-sdk.dev/docs/ai).
 
 ## Run the demo
 
@@ -22,18 +22,9 @@ Portless listens on HTTPS port 443. On the first run, macOS may ask you to appro
 
 To start Victor on its own at the same Portless hostname, run `corepack pnpm --dir apps/victor dev` from the repository root. Substitute `apps/uniform` or `apps/whiskey` for the other apps. To run the production builds, use `corepack pnpm build` followed by `corepack pnpm start`. Stop the development servers first so their ports are available.
 
-Open [Uniform](https://uniform.localhost/) in a browser viewport wider than 1448 CSS pixels and try the three comparison links in the same tab. The first two open [Victor’s guide](https://victor.localhost/guide). The third opens [Uniform’s guide](https://uniform.localhost/guide) on the source origin. Use **Return to the source** between comparisons. The original standalone demo is archived in `.archive/demo.mjs`.
+## Try the transitions
 
-## Compare the three links
+- **Cross-origin.** In a viewport wider than 1448 CSS pixels, open [Uniform](https://uniform.localhost/) and select Victor in the signal index. On a regular same-tab navigation, Uniform appends a short arrival marker. Victor consumes the marker before paint and moves its own logo from Uniform’s left margin to the middle of its masthead over 320 ms. At 1920 px wide, the logo’s left edge moves from 24 px to 950 px. Opening Victor directly shows the logo in its final position.
+- **Same-origin.** Follow **Transition guide** in Uniform’s header or Catalogue menu. On wide screens the guide centers its header inside a 1448 px container. Supporting browsers animate the shared logo during navigation and the guide reports whether the browser supplied a native view transition. [CSS View Transitions Level 2](https://drafts.csswg.org/css-view-transitions-2/#navigation-can-trigger-a-cross-document-view-transition)
 
-1. **Cross-origin navigation with the hexagon animation** opens the guide on `victor.localhost`. The guide animates its own hexagon from the previous header’s position to its new position over 320 ms.
-2. **Cross-origin navigation with only the native CSS opt-in** opens the same guide on `victor.localhost`. The hexagon appears directly in its final position. Native cross-document View Transitions require the two pages to share an origin. [CSS View Transitions Level 2](https://drafts.csswg.org/css-view-transitions-2/#navigation-can-trigger-a-cross-document-view-transition)
-3. **Same-origin navigation with the native CSS opt-in** opens the guide on `uniform.localhost`. In supporting browsers, the browser animates the two SVGs that share the name `vercel-triangle`.
-
-The guide reports whether the browser supplied a native transition through the `pagereveal` event. With motion enabled in a supporting browser, the three results are **No**, **No**, and **Yes**. At 1448 CSS pixels or narrower, the logos line up. The demo also respects the system’s reduced-motion preference.
-
-## How the cross-origin animation works
-
-On a regular same-tab activation of the first link, the source adds `#from-workflows` to the destination URL. An inline script in the guide’s head consumes the marker before the header paints and removes it with `history.replaceState()`. Reloading the guide or opening its clean URL shows the header in its final position.
-
-Both headers use a 20 × 20 px hexagon SVG and 24 px of left padding. Centering the guide header adds half the space beyond its 1448 px maximum width to the logo’s horizontal position. The guide translates its SVG left by that amount and animates back to zero. The two pages share only the marker. The animation starts when the guide renders, so a slow navigation can introduce a pause before the logo moves.
+Both animations respect the system’s reduced-motion preference. The original standalone demo is archived in `.archive/demo.mjs`.

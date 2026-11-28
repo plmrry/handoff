@@ -5,11 +5,39 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "portless proxy start --https && turbo run dev",
+    "format": "oxfmt --write . && oxlint --fix --fix-dangerously .",
     "start": "portless proxy start --https && turbo run start"
   },
+  "dependencies": {
+    "@comark/react": "latest",
+    "@vercel/analytics": "latest",
+    "@vercel/blob": "latest",
+    "@vercel/config": "latest",
+    "@vercel/connect": "latest",
+    "@vercel/functions": "latest",
+    "@vercel/oidc": "latest",
+    "@vercel/sandbox": "latest",
+    "@vercel/speed-insights": "latest",
+    "ai": "latest",
+    "case-anything": "latest",
+    "d3": "latest",
+    "geist": "latest",
+    "workflow": "latest",
+    "zod": "latest"
+  },
   "devDependencies": {
-    "portless": "^0.18.1",
-    "turbo": "latest"
+    "@types/d3": "latest",
+    "@types/node": "26",
+    "eslint-plugin-perfectionist": "latest",
+    "oxfmt": "latest",
+    "oxlint": "latest",
+    "portless": "latest",
+    "ts-morph": "latest",
+    "turbo": "latest",
+    "typescript": "latest"
+  },
+  "engines": {
+    "node": "26.x"
   },
   "packageManager": "pnpm@12.23.0"
 }

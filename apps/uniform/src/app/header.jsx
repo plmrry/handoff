@@ -1,12 +1,33 @@
-import Logo from 'logo';
+import Logo from "logo";
+import Catalogue from "./catalogue";
 
-export default function Header() {
+export default function Header({ guide = false }) {
   return (
-    <header>
-      <nav>
-        <Logo />
-        <span>Uniform</span>
-      </nav>
+    <header className="sticky top-0 z-10 border-b border-white/25 bg-black">
+      <div
+        className="mx-auto flex h-20 items-center justify-between px-6 data-guide:max-w-[1448px]"
+        data-guide={guide || undefined}
+      >
+        <a
+          className="flex items-center gap-3 text-xl font-bold tracking-[-0.055em] focus-visible:outline-2 focus-visible:outline-offset-4 motion-safe:[&_svg]:[view-transition-name:vercel-triangle]"
+          href="/"
+        >
+          <Logo />
+          Uniform
+        </a>
+        <nav
+          aria-label="Uniform navigation"
+          className="flex items-center gap-7 text-sm font-semibold"
+        >
+          <a
+            className="hidden hover:underline focus-visible:underline sm:inline"
+            href="/guide"
+          >
+            Transition guide
+          </a>
+          <Catalogue />
+        </nav>
+      </div>
     </header>
   );
 }

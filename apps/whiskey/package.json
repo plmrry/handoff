@@ -2,16 +2,28 @@
   "name": "@cross-origin-view-transitions/whiskey",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.23.0",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "scripts": {
     "build": "next build",
     "dev": "portless whiskey --app-port 4323 next dev",
     "start": "portless whiskey --app-port 4323 next start"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-mono": "latest",
     "logo": "workspace:*",
     "next": "canary",
     "react": "19",
     "react-dom": "19"
-  }
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "latest",
+    "postcss": "latest",
+    "tailwindcss": "latest"
+  },
+  "engines": {
+    "node": "26.x"
+  },
+  "packageManager": "pnpm@12.23.0"
 }

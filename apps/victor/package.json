@@ -2,21 +2,32 @@
   "name": "@cross-origin-view-transitions/victor",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.23.0",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "scripts": {
     "build": "next build",
     "dev": "portless victor --app-port 4322 next dev",
     "start": "portless victor --app-port 4322 next start"
   },
   "dependencies": {
+    "@fontsource-variable/playfair-display": "latest",
     "logo": "workspace:*",
     "next": "canary",
     "react": "19",
     "react-dom": "19"
   },
   "devDependencies": {
-    "@types/node": "26.6.11",
-    "@types/react": "19.3.3",
-    "typescript": "7.0.2"
-  }
+    "@tailwindcss/postcss": "latest",
+    "@types/node": "26",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "postcss": "latest",
+    "tailwindcss": "latest",
+    "typescript": "latest"
+  },
+  "engines": {
+    "node": "26.x"
+  },
+  "packageManager": "pnpm@12.23.0"
 }

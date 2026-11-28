@@ -1,12 +1,13 @@
-import './globals.css';
+import "@fontsource-variable/archivo";
+import "./globals.css";
 
 export const metadata = {
-  title: 'Uniform · Hexagon transitions',
+  title: "Uniform · Hexagon transitions",
 };
 
 export const viewport = {
-  colorScheme: 'dark',
-  themeColor: '#0a0a0a',
+  colorScheme: "dark",
+  themeColor: "#000000",
 };
 
 const reportNativeTransition = `
@@ -28,11 +29,21 @@ const reportNativeTransition = `
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html
+      className="scroll-pt-24 bg-black motion-safe:[view-transition-name:none]"
+      lang="en"
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: reportNativeTransition }} />
+        <style>
+          {
+            "@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } ::view-transition-group(vercel-triangle) { animation-duration: 320ms; } }"
+          }
+        </style>
       </head>
-      <body>{children}</body>
+      <body className="min-h-dvh bg-black font-['Archivo_Variable',Arial,sans-serif] text-white antialiased selection:bg-white selection:text-black">
+        {children}
+      </body>
     </html>
   );
 }
