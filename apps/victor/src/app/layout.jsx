@@ -1,6 +1,13 @@
+import { Geist_Pixel } from "next/font/google";
 import "./globals.css";
-import "@fontsource-variable/playfair-display";
-import "@fontsource-variable/playfair-display/wght-italic.css";
+
+const geistPixel = Geist_Pixel({
+  adjustFontFallback: false,
+  axes: ["ELSH"],
+  fallback: ["ui-monospace", "monospace"],
+  subsets: ["latin"],
+  variable: "--font-geist-pixel",
+});
 
 export const metadata = {
   title: "Victor — The Signal Book",
@@ -32,14 +39,14 @@ const initializeHandoff = `
 export default function RootLayout({ children }) {
   return (
     <html
-      className="group scroll-pt-24 bg-black text-white"
+      className={`${geistPixel.variable} group scroll-pt-24 bg-black text-white`}
       lang="en"
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: initializeHandoff }} />
       </head>
-      <body className="min-h-dvh bg-black font-['Playfair_Display_Variable',Georgia,serif] antialiased selection:bg-white selection:text-black">
+      <body className="min-h-dvh bg-black font-sans antialiased selection:bg-white selection:text-black">
         {children}
       </body>
     </html>

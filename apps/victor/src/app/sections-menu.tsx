@@ -26,7 +26,7 @@ export default function SectionsMenu() {
           ].map(([label, href]) => (
             <li key={href}>
               <a
-                className="block py-3 font-['Playfair_Display_Variable',Georgia,serif] text-xl leading-tight tracking-tight normal-case underline-offset-4 hover:underline focus-visible:underline"
+                className="block py-3 font-sans text-xl leading-tight tracking-tight normal-case underline-offset-4 hover:underline focus-visible:underline"
                 href={href}
                 onClick={(event) =>
                   event.currentTarget

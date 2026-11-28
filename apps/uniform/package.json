@@ -11,7 +11,6 @@
     "start": "portless uniform --app-port 4321 next start"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "latest",
     "logo": "workspace:*",
     "next": "canary",
     "react": "19",

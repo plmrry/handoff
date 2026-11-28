@@ -18,6 +18,7 @@ export default function HandoffLink({ children, href }) {
     )
       return;
     event.preventDefault();
+    /** SENT HERE **/
     window.location.assign(event.currentTarget.href + "#from-workflows");
   }
 

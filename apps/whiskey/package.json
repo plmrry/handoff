@@ -11,7 +11,7 @@
     "start": "portless whiskey --app-port 4323 next start"
   },
   "dependencies": {
-    "@fontsource/ibm-plex-mono": "latest",
+    "geist": "latest",
     "logo": "workspace:*",
     "next": "canary",
     "react": "19",

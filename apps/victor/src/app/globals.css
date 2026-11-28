@@ -1,1 +1,6 @@
 @import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-pixel);
+  --font-sans--font-variation-settings: "ELSH" 40;
+}

@@ -1,5 +1,10 @@
-import "@fontsource-variable/archivo";
+import { Geist_Mono } from "next/font/google";
 import "./globals.css";
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+});
 
 export const metadata = {
   title: "Uniform · Hexagon transitions",
@@ -30,7 +35,7 @@ const reportNativeTransition = `
 export default function RootLayout({ children }) {
   return (
     <html
-      className="scroll-pt-24 bg-black motion-safe:[view-transition-name:none]"
+      className={`${geistMono.variable} scroll-pt-24 bg-black motion-safe:[view-transition-name:none]`}
       lang="en"
     >
       <head>
@@ -41,7 +46,7 @@ export default function RootLayout({ children }) {
           }
         </style>
       </head>
-      <body className="min-h-dvh bg-black font-['Archivo_Variable',Arial,sans-serif] text-white antialiased selection:bg-white selection:text-black">
+      <body className="min-h-dvh bg-black font-mono text-white antialiased selection:bg-white selection:text-black">
         {children}
       </body>
     </html>

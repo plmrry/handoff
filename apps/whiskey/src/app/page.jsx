@@ -10,11 +10,12 @@ export default function Home() {
   return (
     <>
       <header className="sticky top-0 z-20 flex min-h-16 items-stretch gap-3 border-b border-white/25 bg-black pl-6 sm:pl-10 lg:pl-16">
+        <div className="w-40" />
         <a
           className="mr-auto flex items-center gap-2 self-center text-xs font-semibold tracking-tight uppercase underline-offset-4 hover:underline sm:gap-3 sm:text-base"
           href="/"
         >
-          <span className="grid size-8 shrink-0 place-items-center bg-white text-black sm:size-9">
+          <span className="grid size-8 shrink-0 place-items-center sm:size-9">
             <Logo />
           </span>
           Whiskey Radio
