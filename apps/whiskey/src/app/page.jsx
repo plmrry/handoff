@@ -79,7 +79,7 @@ export default function Home() {
             </div>
           </div>
           <figure className="scroll-mt-4" id="signal-flag">
-            <div className="relative grid aspect-[4/3] place-items-center overflow-hidden border border-white/25 bg-[linear-gradient(to_right,#242424_1px,transparent_1px),linear-gradient(to_bottom,#242424_1px,transparent_1px)] bg-size-[2rem_2rem] bg-center">
+            <div className="relative grid aspect-4/3 place-items-center overflow-hidden border border-white/25 bg-[linear-gradient(to_right,#242424_1px,transparent_1px),linear-gradient(to_bottom,#242424_1px,transparent_1px)] bg-size-[2rem_2rem] bg-center">
               <div
                 aria-label="Monochrome Whiskey signal flag, a white square around a smaller black square on a black field."
                 className="relative isolate grid aspect-square w-[51%] -rotate-6 place-items-center border-l-[0.3rem] border-white/70 bg-black shadow-[8px_12px_0_rgb(0_0_0/0.5)] ring-1 ring-white/40"

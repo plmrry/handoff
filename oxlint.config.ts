@@ -5,7 +5,17 @@ export default defineConfig({
     browser: true,
     node: true,
   },
-  jsPlugins: ["eslint-plugin-perfectionist"],
+  jsPlugins: ["eslint-plugin-perfectionist", "oxlint-tailwindcss"],
+  options: {
+    typeAware: true,
+    typeCheck: true,
+  },
+  overrides: [
+    {
+      files: ["apps/uniform/**/*", "apps/victor/**/*", "apps/whiskey/**/*"],
+      rules: { "tailwindcss/enforce-canonical": "warn" },
+    },
+  ],
   plugins: ["oxc", "typescript", "unicorn", "import"],
   rules: {
     "import/consistent-type-specifier-style": ["warn", "prefer-top-level"],
@@ -42,5 +52,23 @@ export default defineConfig({
     "perfectionist/sort-switch-case": "warn",
     "perfectionist/sort-union-types": "warn",
     "perfectionist/sort-variable-declarations": "warn",
+  },
+  settings: {
+    tailwindcss: {
+      entryPoint: [
+        {
+          files: "apps/uniform/**/*",
+          use: "./apps/uniform/src/app/globals.css",
+        },
+        {
+          files: "apps/victor/**/*",
+          use: "./apps/victor/src/app/globals.css",
+        },
+        {
+          files: "apps/whiskey/**/*",
+          use: "./apps/whiskey/src/app/globals.css",
+        },
+      ],
+    },
   },
 });

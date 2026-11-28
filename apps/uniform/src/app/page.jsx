@@ -27,7 +27,7 @@ export default function Home() {
           <figure className="m-0 justify-self-end max-md:w-2/3 md:w-full md:max-w-[32rem]">
             <div
               aria-label="Monochrome Uniform signal flag, quartered black and white"
-              className="grid aspect-[5/4] w-full grid-cols-2 grid-rows-2 bg-white outline outline-white/30"
+              className="grid aspect-5/4 w-full grid-cols-2 grid-rows-2 bg-white outline outline-white/30"
               role="img"
             >
               <span className="bg-black" />

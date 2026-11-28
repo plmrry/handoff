@@ -31,7 +31,7 @@ export default function Home() {
             <div className="border border-white/35 p-3 md:p-5">
               <div
                 aria-label="Monochrome Victor signal flag, a black diagonal cross on a white field"
-                className="relative aspect-[3/2] overflow-hidden bg-white"
+                className="relative aspect-3/2 overflow-hidden bg-white"
                 role="img"
               >
                 <span className="absolute inset-0 bg-black [clip-path:polygon(0_0,10%_0,100%_90%,100%_100%,90%_100%,0_10%)]" />

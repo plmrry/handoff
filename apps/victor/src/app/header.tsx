@@ -1,27 +1,31 @@
 import Logo from "logo";
-import SectionsMenu from "./sections-menu";
 
-export default function Header() {
+export default function Header({ guide = false }) {
   return (
-    <header className="@container sticky top-0 z-20 border-b border-white/25 bg-black">
-      <nav
-        aria-label="Editorial navigation"
-        className="grid h-20 grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 font-sans text-[11px] font-medium tracking-[0.12em] uppercase sm:px-10 lg:px-16"
+    <header className="sticky top-0 z-10 border-b border-white/25 bg-black">
+      <div
+        className="mx-auto flex h-20 items-center justify-between px-6 data-guide:max-w-[1448px]"
+        data-guide={guide || undefined}
       >
-        <SectionsMenu />
-        <span
-          className="pointer-events-none relative z-10 block size-5 text-white motion-safe:group-data-from-workflows:transition-[translate] motion-safe:group-data-from-workflows:duration-[320ms] motion-safe:group-data-from-workflows:ease-out motion-safe:group-data-from-workflows:starting:translate-x-[calc(34px_-_50cqw)]"
-          id="masthead-logo"
+        <a
+          className="flex items-center gap-3 text-xl font-bold tracking-[-0.055em] focus-visible:outline-2 focus-visible:outline-offset-4 motion-safe:[&_svg]:[view-transition-name:vercel-triangle]"
+          href="/"
         >
           <Logo />
-        </span>
-        <a
-          className="justify-self-end whitespace-nowrap underline-offset-4 hover:underline"
-          href="#directory"
-        >
-          Index <span aria-hidden="true">↘</span>
+          Uniform
         </a>
-      </nav>
+        <nav
+          aria-label="Uniform navigation"
+          className="flex items-center gap-7 text-sm font-semibold"
+        >
+          <a
+            className="hidden hover:underline focus-visible:underline sm:inline"
+            href="/guide"
+          >
+            Transition guide
+          </a>
+        </nav>
+      </div>
     </header>
   );
 }
