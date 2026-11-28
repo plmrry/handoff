@@ -1,0 +1,17 @@
+{
+  "name": "@cross-origin-view-transitions/whiskey",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "build": "next build",
+    "dev": "portless whiskey --app-port 4323 next dev",
+    "start": "portless whiskey --app-port 4323 next start"
+  },
+  "dependencies": {
+    "logo": "workspace:*",
+    "next": "canary",
+    "react": "19",
+    "react-dom": "19"
+  }
+}

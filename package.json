@@ -1,0 +1,15 @@
+{
+  "name": "cross-origin-view-transitions",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "portless proxy start --https && turbo run dev",
+    "start": "portless proxy start --https && turbo run start"
+  },
+  "devDependencies": {
+    "portless": "^0.18.1",
+    "turbo": "latest"
+  },
+  "packageManager": "pnpm@12.23.0"
+}

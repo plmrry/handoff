@@ -1,0 +1,17 @@
+{
+  "name": "@cross-origin-view-transitions/uniform",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "build": "next build",
+    "dev": "portless uniform --app-port 4321 next dev",
+    "start": "portless uniform --app-port 4321 next start"
+  },
+  "dependencies": {
+    "logo": "workspace:*",
+    "next": "canary",
+    "react": "19",
+    "react-dom": "19"
+  }
+}
