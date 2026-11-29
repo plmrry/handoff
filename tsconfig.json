@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "jsx": "react-jsx",
     "module": "esnext",
     "moduleResolution": "bundler",
     "noEmit": true,
@@ -7,5 +8,15 @@
     "target": "ESNext",
     "strictNullChecks": true
   },
-  "include": ["*.ts", "*.mts"]
+  "include": [
+    "*.ts",
+    "*.mts",
+    "**/*.js",
+    "**/*.ts",
+    "**/*.mjs",
+    "**/*.mts",
+    "**/*.jsx",
+    "**/*.tsx"
+  ],
+  "exclude": ["node_modules"]
 }

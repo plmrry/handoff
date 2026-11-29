@@ -3,6 +3,7 @@ import { defineConfig } from "oxlint";
 export default defineConfig({
   env: {
     browser: true,
+    es2026: true,
     node: true,
   },
   jsPlugins: ["eslint-plugin-perfectionist", "oxlint-tailwindcss"],
@@ -32,7 +33,8 @@ export default defineConfig({
         paths: [
           {
             allowImportNames: ["default"],
-            message: 'Use `import React from "react"` and `React.X`.',
+            allowTypeImports: true,
+            message: 'Always use `import React from "react"`.',
             name: "react",
           },
         ],
@@ -59,6 +61,10 @@ export default defineConfig({
     "perfectionist/sort-switch-case": "warn",
     "perfectionist/sort-union-types": "warn",
     "perfectionist/sort-variable-declarations": "warn",
+    "tailwindcss/enforce-canonical": "warn",
+    "tailwindcss/enforce-logical": "warn",
+    "tailwindcss/prefer-scale-token": "warn",
+    "tailwindcss/prefer-theme-tokens": "warn",
   },
   settings: {
     tailwindcss: {
