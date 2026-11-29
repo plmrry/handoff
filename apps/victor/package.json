@@ -6,8 +6,11 @@
     "#/*": "./src/*"
   },
   "scripts": {
+    ".oxfmt": "oxfmt --write",
+    ".oxlint": "oxlint --fix --fix-dangerously",
     "build": "next build",
     "dev": "portless victor --app-port 4322 next dev",
+    "format": "pnpm .oxfmt && pnpm .oxlint",
     "start": "portless victor --app-port 4322 next start"
   },
   "dependencies": {

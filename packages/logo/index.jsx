@@ -2,7 +2,7 @@ export default function Logo() {
   return (
     <svg
       aria-hidden="true"
-      data-transition-key="vercel-triangle"
+      data-transition-key="header-logo"
       height="20"
       viewBox="0 0 100 100"
       width="20"

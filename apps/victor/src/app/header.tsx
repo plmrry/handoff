@@ -11,7 +11,7 @@ export default function Header({ guide = false }) {
         >
           <div className="w-20" />
           <Link
-            className="flex items-center gap-3 text-xl font-bold tracking-[-0.055em] focus-visible:outline-2 focus-visible:outline-offset-4 [&_svg]:[view-transition-name:vercel-triangle]"
+            className="flex items-center gap-3 text-xl font-bold tracking-[-0.055em] focus-visible:outline-2 focus-visible:outline-offset-4 [&_svg]:[view-transition-name:header-logo]"
             href="/"
           >
             <Logo />

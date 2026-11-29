@@ -1,9 +1,6 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
-    "target": "ESNext",
-    "module": "esnext",
-    "moduleResolution": "bundler",
     "allowJs": true,
     "jsx": "react-jsx",
     "plugins": [{ "name": "next" }],

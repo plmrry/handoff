@@ -45,7 +45,7 @@ export default function RootLayout({ children }) {
         <HandoffHead />
         <style>
           {
-            "@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } ::view-transition-group(vercel-triangle) { animation-duration: 320ms; } }"
+            "@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } ::view-transition-group(header-logo) { animation-duration: 320ms; } }"
           }
         </style>
       </head>

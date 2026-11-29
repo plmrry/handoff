@@ -7,10 +7,16 @@
     ".": "./index.jsx",
     "./handoff": "./handoff-head.jsx"
   },
+  "scripts": {
+    ".oxfmt": "oxfmt --write",
+    ".oxlint": "oxlint --fix --fix-dangerously",
+    "format": "pnpm .oxfmt && pnpm .oxlint"
+  },
   "peerDependencies": {
     "react": "19"
   },
   "engines": {
     "node": "26.x"
-  }
+  },
+  "packageManager": "pnpm@12.23.0"
 }

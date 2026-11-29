@@ -6,8 +6,11 @@
     "#/*": "./src/*"
   },
   "scripts": {
+    ".oxfmt": "oxfmt --write",
+    ".oxlint": "oxlint --fix --fix-dangerously",
     "build": "next build",
     "dev": "portless whiskey --app-port 4323 next dev",
+    "format": "pnpm .oxfmt && pnpm .oxlint",
     "start": "portless whiskey --app-port 4323 next start"
   },
   "dependencies": {
