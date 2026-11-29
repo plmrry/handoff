@@ -1,7 +1,17 @@
 {
   "compilerOptions": {
+    "allowImportingTsExtensions": true,
     "allowJs": true,
-    "jsx": "react-jsx"
+    "checkJs": true,
+    "jsx": "react-jsx",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    "noErrorTruncation": true,
+    "skipLibCheck": true,
+    "strictNullChecks": true,
+    "target": "ESNext",
+    "tsBuildInfoFile": "node_modules/.tsbuildinfo"
   },
   "exclude": ["node_modules"],
   "extends": "../../tsconfig.json",
