@@ -4,3 +4,6 @@ node_modules/
 .archive/
 .DS_Store
 next-env.d.ts
+
+# Turborepo
+.turbo
