@@ -3,7 +3,11 @@
     "allowImportingTsExtensions": true,
     "allowJs": true,
     "checkJs": true,
+    "esModuleInterop": true,
+    "incremental": true,
+    "isolatedModules": true,
     "jsx": "react-jsx",
+    "lib": ["dom", "dom.iterable", "esnext"],
     "module": "esnext",
     "moduleResolution": "bundler",
     "noEmit": true,
@@ -16,7 +20,9 @@
         "name": "next"
       }
     ],
+    "resolveJsonModule": true,
     "skipLibCheck": true,
+    "strict": false,
     "strictNullChecks": true,
     "target": "ESNext",
     "tsBuildInfoFile": "node_modules/.tsbuildinfo"
