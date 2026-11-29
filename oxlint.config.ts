@@ -10,13 +10,20 @@ export default defineConfig({
     typeAware: true,
     typeCheck: true,
   },
-  overrides: [
-    {
-      files: ["apps/uniform/**/*", "apps/victor/**/*", "apps/whiskey/**/*"],
-      rules: { "tailwindcss/enforce-canonical": "warn" },
-    },
+  plugins: [
+    "eslint",
+    "import",
+    "jsdoc",
+    "nextjs",
+    "node",
+    "oxc",
+    "promise",
+    "react-perf",
+    "react",
+    "typescript",
+    "unicorn",
+    "vitest",
   ],
-  plugins: ["oxc", "typescript", "unicorn", "import"],
   rules: {
     "import/consistent-type-specifier-style": ["warn", "prefer-top-level"],
     "no-restricted-imports": [
@@ -52,6 +59,7 @@ export default defineConfig({
     "perfectionist/sort-switch-case": "warn",
     "perfectionist/sort-union-types": "warn",
     "perfectionist/sort-variable-declarations": "warn",
+    "tailwindcss/enforce-canonical": "warn",
   },
   settings: {
     tailwindcss: {

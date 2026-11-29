@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 export default function SectionsMenu() {
   return (
     <div>
@@ -25,7 +27,7 @@ export default function SectionsMenu() {
             ["Edition index", "#directory"],
           ].map(([label, href]) => (
             <li key={href}>
-              <a
+              <Link
                 className="block py-3 font-sans text-xl leading-tight tracking-tight normal-case underline-offset-4 hover:underline focus-visible:underline"
                 href={href}
                 onClick={(event) =>
@@ -35,7 +37,7 @@ export default function SectionsMenu() {
                 }
               >
                 {label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

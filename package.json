@@ -3,9 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
+    ".oxfmt": "oxfmt --write",
+    ".oxlint": "oxlint --fix --fix-dangerously",
     "build": "turbo run build",
     "dev": "portless proxy start --https && turbo run dev",
-    "format": "oxfmt --write . && oxlint --fix --fix-dangerously .",
+    "format": "pnpm .oxfmt && pnpm .oxlint",
     "start": "portless proxy start --https && turbo run start"
   },
   "dependencies": {

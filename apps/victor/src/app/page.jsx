@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Header from "./header";
 
 export default function Home() {
@@ -59,7 +60,7 @@ export default function Home() {
           </h2>
           <ul className="mt-4 divide-y divide-white/25 border-y border-white/25 sm:grid sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             <li>
-              <a
+              <Link
                 className="group/link flex items-center justify-between gap-4 py-4 text-3xl tracking-[-0.055em] underline-offset-4 hover:underline sm:pr-6"
                 data-handoff-link=""
                 href="https://uniform.localhost/"
@@ -71,7 +72,7 @@ export default function Home() {
                 >
                   ↗
                 </span>
-              </a>
+              </Link>
             </li>
             <li className="sm:px-6">
               <span
@@ -86,7 +87,7 @@ export default function Home() {
               </span>
             </li>
             <li>
-              <a
+              <Link
                 className="group/link flex items-center justify-between gap-4 py-4 text-3xl tracking-[-0.055em] underline-offset-4 hover:underline sm:pl-6"
                 data-handoff-link=""
                 href="https://whiskey.localhost/"
@@ -98,7 +99,7 @@ export default function Home() {
                 >
                   ↗
                 </span>
-              </a>
+              </Link>
             </li>
           </ul>
         </nav>

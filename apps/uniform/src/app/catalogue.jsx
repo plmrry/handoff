@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const closeOnSelection = `
   document.getElementById('catalogue').addEventListener('click', (event) => {
     if (event.target.closest('a')) event.currentTarget.hidePopover();
@@ -24,13 +26,13 @@ export default function Catalogue() {
         popover="auto"
       >
         <li>
-          <a href="/">Uniform signal</a>
+          <Link href="/">Uniform signal</Link>
         </li>
         <li>
-          <a href="/#signal-index">Signal index</a>
+          <Link href="/#signal-index">Signal index</Link>
         </li>
         <li>
-          <a href="/guide">Transition guide</a>
+          <Link href="/guide">Transition guide</Link>
         </li>
       </ul>
       <script dangerouslySetInnerHTML={{ __html: closeOnSelection }} />

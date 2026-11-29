@@ -1,4 +1,5 @@
 import Logo from "logo";
+import Link from "next/link";
 
 const stations = [
   { handoff: true, href: "https://uniform.localhost/", name: "Uniform" },
@@ -11,7 +12,7 @@ export default function Home() {
     <>
       <header className="sticky top-0 z-20 flex min-h-16 items-stretch gap-3 border-b border-white/25 bg-black pl-6 sm:pl-10 lg:pl-16">
         <div className="w-40" />
-        <a
+        <Link
           className="mr-auto flex items-center gap-2 self-center text-xs font-semibold tracking-tight uppercase underline-offset-4 hover:underline sm:gap-3 sm:text-base"
           href="/"
         >
@@ -19,17 +20,17 @@ export default function Home() {
             <Logo />
           </span>
           <span data-transition-key="site-name">Whiskey</span>
-        </a>
+        </Link>
         <nav
           aria-label="Radio menu"
           className="flex items-center gap-3 pr-4 text-[11px] sm:gap-7 sm:pr-8 sm:text-sm"
         >
-          <a
+          <Link
             className="py-3 underline-offset-4 hover:underline"
             href="#signal-flag"
           >
             Signal flag
-          </a>
+          </Link>
           <div className="group">
             <button
               className="flex cursor-pointer items-center gap-2 border border-white/60 px-2 py-2 text-white hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-3"
@@ -50,14 +51,14 @@ export default function Home() {
             >
               {stations.map((station) => (
                 <li key={station.name}>
-                  <a
+                  <Link
                     aria-current={station.current}
                     className="flex items-center justify-between px-3 py-2.5 hover:bg-white/10 focus-visible:bg-white/10 aria-[current=page]:font-semibold aria-[current=page]:after:size-1.5 aria-[current=page]:after:rounded-full aria-[current=page]:after:bg-current"
                     data-handoff-link={station.handoff ? "" : undefined}
                     href={station.href}
                   >
                     {station.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -69,14 +70,14 @@ export default function Home() {
         className="flex min-h-16 items-center gap-2 border-b border-white/25 px-6 text-xs *:px-3 *:py-2 sm:gap-4 sm:px-10 lg:px-16 [&>a:hover]:underline [&>a[aria-current=true]]:font-bold"
       >
         {stations.map((station) => (
-          <a
+          <Link
             aria-current={station.current ? "true" : undefined}
             data-handoff-link={station.handoff ? "" : undefined}
             href={station.href}
             key={station.name}
           >
             {station.name}
-          </a>
+          </Link>
         ))}
       </nav>
       <main className="mx-auto max-w-[96rem] px-5 pt-12 pb-12 sm:px-8 lg:px-16 lg:pt-20">
@@ -133,7 +134,7 @@ export default function Home() {
                 className="flex-1 border-white/25 max-sm:not-last:border-b"
                 key={station.name}
               >
-                <a
+                <Link
                   aria-current={station.current}
                   className="group flex items-center justify-between gap-4 py-4 pr-3 text-xl tracking-tight text-white/75 underline-offset-4 hover:text-white hover:underline aria-[current=page]:font-semibold aria-[current=page]:text-white sm:px-6 sm:py-6 lg:text-2xl"
                   data-handoff-link={station.handoff ? "" : undefined}
@@ -150,7 +151,7 @@ export default function Home() {
                     aria-hidden="true"
                     className="hidden size-2 rounded-full bg-current group-aria-[current=page]:block"
                   />
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

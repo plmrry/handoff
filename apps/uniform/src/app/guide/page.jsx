@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Header from "../header";
 
 export const metadata = {
@@ -25,12 +26,12 @@ export default function Guide() {
             </native-transition-status>
           </dd>
         </dl>
-        <a
+        <Link
           className="mt-8 inline-block text-lg font-semibold underline underline-offset-4 hover:text-white/70"
           href="/"
         >
           Return to Uniform
-        </a>
+        </Link>
       </main>
     </>
   );
