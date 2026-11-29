@@ -5,18 +5,20 @@
     "moduleResolution": "bundler",
     "noEmit": true,
     "skipLibCheck": true,
-    "target": "ESNext",
-    "strictNullChecks": true
+    "strictNullChecks": true,
+    "target": "ESNext"
   },
+  "exclude": ["node_modules"],
   "include": [
     "*.ts",
     "*.mts",
     "**/*.js",
     "**/*.ts",
+    "**/*.cjs",
+    "**/*.cts",
     "**/*.mjs",
     "**/*.mts",
     "**/*.jsx",
     "**/*.tsx"
-  ],
-  "exclude": ["node_modules"]
+  ]
 }

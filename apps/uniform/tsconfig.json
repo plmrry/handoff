@@ -1,23 +1,31 @@
 {
-  "extends": "../../tsconfig.json",
   "compilerOptions": {
     "allowJs": true,
     "jsx": "react-jsx",
-    "plugins": [{ "name": "next" }],
     "paths": {
       "#/*": ["./src/*"]
-    }
+    },
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ]
   },
+  "exclude": ["node_modules"],
+  "extends": "../../tsconfig.json",
   "include": [
-    "next-env.d.ts",
-    ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts",
+    "*.ts",
+    "*.mts",
     "**/*.js",
     "**/*.ts",
+    "**/*.cjs",
+    "**/*.cts",
     "**/*.mjs",
     "**/*.mts",
     "**/*.jsx",
-    "**/*.tsx"
-  ],
-  "exclude": ["node_modules"]
+    "**/*.tsx",
+    "next-env.d.ts",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ]
 }

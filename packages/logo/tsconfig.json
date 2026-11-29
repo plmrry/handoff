@@ -1,16 +1,20 @@
 {
-  "extends": "../../tsconfig.json",
   "compilerOptions": {
     "allowJs": true,
     "jsx": "react-jsx"
   },
+  "exclude": ["node_modules"],
+  "extends": "../../tsconfig.json",
   "include": [
+    "*.ts",
+    "*.mts",
     "**/*.js",
     "**/*.ts",
+    "**/*.cjs",
+    "**/*.cts",
     "**/*.mjs",
     "**/*.mts",
     "**/*.jsx",
     "**/*.tsx"
-  ],
-  "exclude": ["node_modules"]
+  ]
 }
