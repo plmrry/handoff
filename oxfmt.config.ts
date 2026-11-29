@@ -20,6 +20,21 @@ export default defineConfig({
         sortTailwindcss: { stylesheet: "./apps/whiskey/src/app/globals.css" },
       },
     },
+    {
+      excludes: ["**/*.json", "**/*.jsonc"],
+      files: [
+        "**/*.js",
+        "**/*.ts",
+        "**/*.jsx",
+        "**/*.mts",
+        "**/*.mjs",
+        "**/*.cjs",
+        "**/*.cts",
+        "**/*.jsx",
+        "**/*.tsx",
+      ],
+      options: { trailingComma: "all" },
+    },
   ],
   printWidth: 80,
   sortImports: {
@@ -30,5 +45,5 @@ export default defineConfig({
     sortScripts: true,
   },
   tabWidth: 2,
-  trailingComma: "all",
+  trailingComma: "none",
 });
