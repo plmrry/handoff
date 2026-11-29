@@ -58,8 +58,7 @@ export default defineConfig({
     "perfectionist/sort-sets": "warn",
     "perfectionist/sort-switch-case": "warn",
     "perfectionist/sort-union-types": "warn",
-    "perfectionist/sort-variable-declarations": "warn",
-    "tailwindcss/enforce-canonical": "warn",
+    "perfectionist/sort-variable-declarations": "warn"
   },
   settings: {
     tailwindcss: {

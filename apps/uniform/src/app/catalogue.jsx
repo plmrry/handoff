@@ -17,11 +17,11 @@ export default function Catalogue() {
         Catalogue
         <span
           aria-hidden="true"
-          className="relative block h-3 w-4 border-y-2 border-current before:absolute before:inset-x-0 before:top-1/2 before:-translate-y-1/2 before:border-t-2 before:border-current"
+          className="relative block h-3 w-4 border-y-2 border-current before:absolute before:inset-x-0 before:inset-bs-1/2 before:-translate-y-1/2 before:border-bs-2 before:border-current"
         />
       </button>
       <ul
-        className="fixed inset-auto top-15 right-6 m-0 min-w-52 border border-white/30 bg-neutral-950 p-2 text-base text-white supports-[right:anchor(right)]:right-[anchor(right)] [&_a]:block [&_a]:px-3 [&_a]:py-2 [&_a:focus-visible]:underline [&_a:hover]:bg-white/10"
+        className="fixed inset-auto inset-bs-15 inset-e-6 m-0 min-w-52 border border-white/30 bg-neutral-950 p-2 text-base text-white supports-[right:anchor(right)]:inset-e-[anchor(right)] [&_a]:block [&_a]:px-3 [&_a]:py-2 [&_a:focus-visible]:underline [&_a:hover]:bg-white/10"
         id="catalogue"
         popover="auto"
       >

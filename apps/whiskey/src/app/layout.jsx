@@ -14,7 +14,7 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html
-      className={`${GeistSerifRegular.variable} scroll-pt-20 bg-black scheme-dark`}
+      className={`${GeistSerifRegular.variable} scroll-pbs-20 bg-black scheme-dark`}
       lang="en"
       suppressHydrationWarning
     >

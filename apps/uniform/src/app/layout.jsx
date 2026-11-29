@@ -36,7 +36,7 @@ const reportNativeTransition = `
 export default function RootLayout({ children }) {
   return (
     <html
-      className={`${geistMono.variable} scroll-pt-24 bg-black motion-safe:[view-transition-name:none]`}
+      className={`${geistMono.variable} scroll-pbs-24 bg-black motion-safe:[view-transition-name:none]`}
       lang="en"
       suppressHydrationWarning
     >

@@ -22,7 +22,7 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html
-      className={`${geistPixel.variable} group scroll-pt-24 bg-black text-white`}
+      className={`${geistPixel.variable} group scroll-pbs-24 bg-black text-white`}
       lang="en"
       suppressHydrationWarning
     >

@@ -5,7 +5,7 @@ import Catalogue from "./catalogue";
 export default function Header({ guide = false }) {
   return (
     <>
-      <header className="sticky top-0 z-10 border-b border-white/25 bg-black">
+      <header className="sticky inset-bs-0 z-10 border-be border-white/25 bg-black">
         <div
           className="mx-auto flex h-20 items-center justify-between px-6 data-guide:max-w-362"
           data-guide={guide || undefined}
@@ -33,7 +33,7 @@ export default function Header({ guide = false }) {
       </header>
       <nav
         aria-label="Sites"
-        className="flex h-20 items-center gap-2 border-b border-white/25 px-6 text-xs *:px-3 *:py-2 sm:gap-4 [&>a:hover]:underline [&>a[aria-current=true]]:font-bold"
+        className="flex h-20 items-center gap-2 border-be border-white/25 px-6 text-xs *:px-3 *:py-2 sm:gap-4 [&>a:hover]:underline [&>a[aria-current=true]]:font-bold"
       >
         <Link aria-current="true" href="/">
           Uniform

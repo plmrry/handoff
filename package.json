@@ -8,6 +8,7 @@
     "build": "turbo run build",
     "dev": "portless proxy start --https && turbo run dev",
     "format": "pnpm .oxfmt && pnpm .oxlint",
+    "lint": "pnpm .oxlint",
     "start": "portless proxy start --https && turbo run start"
   },
   "dependencies": {

@@ -16,7 +16,7 @@ export default function SectionsMenu() {
         Sections
       </button>
       <div
-        className="fixed inset-auto top-16 left-5 m-0 w-56 max-w-[calc(100vw-2.5rem)] border border-white/40 bg-black px-4 text-white sm:left-10 lg:left-16"
+        className="fixed inset-auto inset-bs-16 inset-s-5 m-0 w-56 max-w-[calc(100vw-2.5rem)] border border-white/40 bg-black px-4 text-white sm:inset-s-10 lg:inset-s-16"
         id="editorial-sections"
         popover="auto"
       >

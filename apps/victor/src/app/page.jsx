@@ -5,14 +5,14 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main className="mx-auto max-w-[104rem] px-5 pb-14 sm:px-10 lg:px-16">
+      <main className="mx-auto max-w-416 px-5 pbe-14 sm:px-10 lg:px-16">
         <section
           aria-labelledby="edition-title"
-          className="grid gap-12 pt-12 pb-12 sm:pt-16 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-16 lg:py-24"
+          className="grid gap-12 pbs-12 pbe-12 sm:pbs-16 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-16 lg:py-24"
           id="edition"
         >
           <div>
-            <p className="mb-5 flex items-center gap-3 font-sans text-[11px] font-bold tracking-[0.2em] text-white uppercase before:h-px before:w-8 before:bg-current">
+            <p className="mbe-5 flex items-center gap-3 font-sans text-[11px] font-bold tracking-[0.2em] text-white uppercase before:h-px before:w-8 before:bg-current">
               The signal book
             </p>
             <h1
@@ -21,12 +21,12 @@ export default function Home() {
             >
               Victor
             </h1>
-            <p className="mt-7 text-2xl leading-tight tracking-[-0.035em] text-white/80 italic sm:text-4xl">
+            <p className="mbs-7 text-2xl leading-tight tracking-[-0.035em] text-white/80 italic sm:text-4xl">
               “I require assistance.”
             </p>
           </div>
           <figure
-            className="w-full justify-self-end lg:max-w-[38rem]"
+            className="w-full justify-self-end lg:max-w-152"
             id="signal"
           >
             <div className="border border-white/35 p-3 md:p-5">
@@ -39,7 +39,7 @@ export default function Home() {
                 <span className="absolute inset-0 bg-black [clip-path:polygon(90%_0,100%_0,100%_10%,10%_100%,0_100%,0_90%)]" />
               </div>
             </div>
-            <figcaption className="mt-3 flex items-baseline justify-between gap-4 text-sm text-white/65">
+            <figcaption className="mbs-3 flex items-baseline justify-between gap-4 text-sm text-white/65">
               <span className="italic">International Code of Signals</span>
               <span className="font-sans text-[10px] tracking-[0.14em] uppercase">
                 Flag V
@@ -49,7 +49,7 @@ export default function Home() {
         </section>
         <nav
           aria-labelledby="directory-title"
-          className="border-t-4 border-double border-white/50 pt-4"
+          className="border-bs-4 border-double border-white/50 pbs-4"
           id="directory"
         >
           <h2
@@ -58,10 +58,10 @@ export default function Home() {
           >
             Edition index
           </h2>
-          <ul className="mt-4 divide-y divide-white/25 border-y border-white/25 sm:grid sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <ul className="mbs-4 divide-y divide-white/25 border-y border-white/25 sm:grid sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             <li>
               <Link
-                className="group/link flex items-center justify-between gap-4 py-4 text-3xl tracking-[-0.055em] underline-offset-4 hover:underline sm:pr-6"
+                className="group/link flex items-center justify-between gap-4 py-4 text-3xl tracking-[-0.055em] underline-offset-4 hover:underline sm:pe-6"
                 data-handoff-link=""
                 href="https://uniform.localhost/"
               >
@@ -88,7 +88,7 @@ export default function Home() {
             </li>
             <li>
               <Link
-                className="group/link flex items-center justify-between gap-4 py-4 text-3xl tracking-[-0.055em] underline-offset-4 hover:underline sm:pl-6"
+                className="group/link flex items-center justify-between gap-4 py-4 text-3xl tracking-[-0.055em] underline-offset-4 hover:underline sm:ps-6"
                 data-handoff-link=""
                 href="https://whiskey.localhost/"
               >
