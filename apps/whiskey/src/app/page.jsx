@@ -13,7 +13,7 @@ export default function Home() {
       <header className="sticky inset-bs-0 z-20 flex min-h-16 items-stretch gap-3 border-be border-white/25 bg-black ps-6 sm:ps-10 lg:ps-16">
         <div className="w-40" />
         <Link
-          className="me-auto flex items-center gap-2 self-center text-xs font-semibold tracking-tight uppercase underline-offset-4 hover:underline sm:gap-3 sm:text-base"
+          className="me-auto flex items-center gap-2 self-center text-xl font-normal tracking-tight underline-offset-4 hover:underline sm:gap-3 sm:text-2xl"
           href="/"
         >
           <span className="grid size-8 shrink-0 place-items-center sm:size-9">
@@ -23,7 +23,7 @@ export default function Home() {
         </Link>
         <nav
           aria-label="Radio menu"
-          className="flex items-center gap-3 pe-4 text-[11px] sm:gap-7 sm:pe-8 sm:text-sm"
+          className="flex items-center gap-3 pe-4 text-xs sm:gap-7 sm:pe-8 sm:text-sm"
         >
           <Link
             className="py-3 underline-offset-4 hover:underline"
@@ -52,8 +52,8 @@ export default function Home() {
               {stations.map((station) => (
                 <li key={station.name}>
                   <Link
-                    aria-current={station.current}
-                    className="flex items-center justify-between px-3 py-2.5 hover:bg-white/10 focus-visible:bg-white/10 aria-[current=page]:font-semibold aria-[current=page]:after:size-1.5 aria-[current=page]:after:rounded-full aria-[current=page]:after:bg-current"
+                    aria-current={station.current ? "page" : undefined}
+                    className="flex items-center justify-between px-3 py-2.5 hover:bg-white/10 focus-visible:bg-white/10 aria-[current=page]:underline aria-[current=page]:after:size-1.5 aria-[current=page]:after:rounded-full aria-[current=page]:after:bg-current"
                     data-handoff-link={station.handoff ? "" : undefined}
                     href={station.href}
                   >
@@ -83,7 +83,7 @@ export default function Home() {
       <main className="mx-auto max-w-384 px-5 pbs-12 pbe-12 sm:px-8 lg:px-16 lg:pbs-20">
         <div className="grid items-center gap-9 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
           <div>
-            <h1 className="text-[clamp(3.75rem,10.5vw,9.5rem)] leading-[0.98] font-semibold tracking-[-0.09em]">
+            <h1 className="text-[clamp(3.75rem,10.5vw,9.5rem)] leading-[0.98] font-normal tracking-[-0.06em]">
               Whiskey
             </h1>
             <div
@@ -117,45 +117,6 @@ export default function Home() {
             </figcaption>
           </figure>
         </div>
-        <nav
-          aria-labelledby="station-index"
-          className="mbs-10 scroll-mbs-4 border-bs border-white sm:mbs-16 lg:mbs-20"
-          id="stations"
-        >
-          <h2
-            className="my-4 text-xs font-semibold tracking-widest text-white uppercase"
-            id="station-index"
-          >
-            Station index
-          </h2>
-          <ul className="border-y border-white/25 sm:flex sm:divide-x sm:divide-white/25">
-            {stations.map((station) => (
-              <li
-                className="flex-1 border-white/25 max-sm:not-last:border-be"
-                key={station.name}
-              >
-                <Link
-                  aria-current={station.current}
-                  className="group flex items-center justify-between gap-4 py-4 pe-3 text-xl tracking-tight text-white/75 underline-offset-4 hover:text-white hover:underline aria-[current=page]:font-semibold aria-[current=page]:text-white sm:px-6 sm:py-6 lg:text-2xl"
-                  data-handoff-link={station.handoff ? "" : undefined}
-                  href={station.href}
-                >
-                  {station.name}
-                  <span
-                    aria-hidden="true"
-                    className="text-base group-aria-[current=page]:hidden"
-                  >
-                    ↗
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="hidden size-2 rounded-full bg-current group-aria-[current=page]:block"
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
       </main>
     </>
   );

@@ -1,4 +1,4 @@
-import initializeHandoff from "./handoff.js";
+import initializeHandoff from "./handoff";
 
 const handoffScript = `(${initializeHandoff.toString()})();`;
 

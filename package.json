@@ -6,7 +6,7 @@
     ".oxfmt": "oxfmt --write",
     ".oxlint": "oxlint --fix --fix-dangerously",
     "build": "turbo run build",
-    "dev": "portless proxy start --https && turbo run dev",
+    "dev": "portless proxy stop && portless proxy start --https && turbo run dev",
     "format": "pnpm .oxfmt && pnpm .oxlint",
     "lint": "pnpm .oxlint",
     "start": "portless proxy start --https && turbo run start"
@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "@types/d3": "latest",
-    "@types/node": "26",
+    "@types/node": "^26.6.11",
     "eslint-plugin-perfectionist": "latest",
     "oxfmt": "latest",
     "oxlint": "latest",

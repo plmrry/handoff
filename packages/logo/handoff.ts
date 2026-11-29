@@ -1,9 +1,8 @@
 export default function initializeHandoff() {
   const selector = "[data-transition-key]";
   const fragmentPrefix = "#handoff&";
-  const legacyFragmentPrefix = "#handoff=";
   const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-  let exitAnimations;
+  let exitAnimations: Animation[] | undefined;
 
   document.addEventListener("click", async (event) => {
     if (
@@ -17,7 +16,10 @@ export default function initializeHandoff() {
     )
       return;
 
-    const link = event.target.closest?.("a[data-handoff-link]");
+    const link =
+      event.target instanceof Element
+        ? event.target.closest<HTMLAnchorElement>("a[data-handoff-link]")
+        : null;
     if (!link) return;
     if (exitAnimations) {
       event.preventDefault();
@@ -25,7 +27,9 @@ export default function initializeHandoff() {
     }
 
     const rectangles = new URLSearchParams();
-    for (const element of document.querySelectorAll(selector)) {
+    for (const element of document.querySelectorAll<HTMLElement | SVGElement>(
+      selector,
+    )) {
       const key = element.dataset.transitionKey;
       const { height, left, top, width } = element.getBoundingClientRect();
       if (key && width && height) {
@@ -70,13 +74,12 @@ export default function initializeHandoff() {
   });
 
   const { hash } = location;
-  const rectangles = new Map();
+  const rectangles = new Map<
+    string,
+    { height: number; left: number; top: number; width: number }
+  >();
 
-  if (
-    !hash.startsWith(fragmentPrefix) &&
-    !hash.startsWith(legacyFragmentPrefix)
-  )
-    return;
+  if (!hash.startsWith(fragmentPrefix)) return;
 
   const cleanUrl = new URL(location.href);
   cleanUrl.hash = "";
@@ -84,16 +87,15 @@ export default function initializeHandoff() {
 
   if (
     !motion.matches ||
-    performance.getEntriesByType("navigation")[0]?.type !== "navigate"
+    (
+      performance.getEntriesByType("navigation")[0] as
+        | PerformanceNavigationTiming
+        | undefined
+    )?.type !== "navigate"
   )
     return;
 
-  const [legacyKey, ...legacyValues] = hash
-    .slice(legacyFragmentPrefix.length)
-    .split(",");
-  const entries = hash.startsWith(fragmentPrefix)
-    ? new URLSearchParams(hash.slice(fragmentPrefix.length))
-    : [[legacyKey, legacyValues.join(",")]];
+  const entries = new URLSearchParams(hash.slice(fragmentPrefix.length));
 
   for (const [key, value] of entries) {
     const values = value.split(",");
@@ -168,9 +170,15 @@ export default function initializeHandoff() {
       try {
         if (!motion.matches) return;
 
-        const matches = [];
-        for (const element of document.querySelectorAll(selector)) {
-          const source = rectangles.get(element.dataset.transitionKey);
+        const matches: {
+          element: HTMLElement | SVGElement;
+          source: { height: number; left: number; top: number; width: number };
+          target: DOMRect;
+        }[] = [];
+        for (const element of document.querySelectorAll<
+          HTMLElement | SVGElement
+        >(selector)) {
+          const source = rectangles.get(element.dataset.transitionKey ?? "");
           if (!source) continue;
 
           const target = element.getBoundingClientRect();
