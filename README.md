@@ -24,7 +24,7 @@ To start Victor on its own at the same Portless hostname, run `corepack pnpm --d
 
 ## Try the transitions
 
-- **Cross-origin.** In a viewport wider than 1448 CSS pixels, open [Uniform](https://uniform.localhost/) and select Victor in the signal index. On a regular same-tab navigation, Uniform appends a short arrival marker. Victor consumes the marker before paint and moves its own logo from Uniform’s left margin to the middle of its masthead over 320 ms. At 1920 px wide, the logo’s left edge moves from 24 px to 950 px. Opening Victor directly shows the logo in its final position.
+- **Cross-origin.** Use the site switcher to navigate between any pair of Uniform, Victor, and Whiskey. Each same-tab navigation sends the measured rectangles of the hexagon and site name in the URL fragment. The destination pairs elements by `data-transition-key` and animates each match into position over 320 ms. Use the same unique key on both pages to add another pair.
 - **Same-origin.** Follow **Transition guide** in Uniform’s header or Catalogue menu. On wide screens the guide centers its header inside a 1448 px container. Supporting browsers animate the shared logo during navigation and the guide reports whether the browser supplied a native view transition. [CSS View Transitions Level 2](https://drafts.csswg.org/css-view-transitions-2/#navigation-can-trigger-a-cross-document-view-transition)
 
 Both animations respect the system’s reduced-motion preference. The original standalone demo is archived in `.archive/demo.mjs`.

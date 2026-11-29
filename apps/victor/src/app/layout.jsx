@@ -1,3 +1,4 @@
+import HandoffHead from "logo/handoff";
 import { Geist_Pixel } from "next/font/google";
 import "./globals.css";
 
@@ -18,24 +19,6 @@ export const viewport = {
   themeColor: "#000000",
 };
 
-const initializeHandoff = `
-  if (location.hash === '#from-workflows') {
-    history.replaceState(history.state, '', location.pathname + location.search);
-    const navigationEntry = performance.getEntriesByType('navigation')[0];
-    const wideDesktop = matchMedia('(width > 1448px) and (prefers-reduced-motion: no-preference)');
-
-    if (navigationEntry?.type === 'navigate' && wideDesktop.matches) {
-      const root = document.documentElement;
-      root.dataset.fromWorkflows = '';
-      const clearHandoff = () => delete root.dataset.fromWorkflows;
-      document.addEventListener('transitionend', (event) => {
-        if (event.target.id === 'masthead-logo' && event.propertyName === 'translate') clearHandoff();
-      });
-      window.addEventListener('pagehide', clearHandoff, { once: true });
-    }
-  }
-`;
-
 export default function RootLayout({ children }) {
   return (
     <html
@@ -44,7 +27,7 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: initializeHandoff }} />
+        <HandoffHead />
       </head>
       <body className="min-h-dvh bg-black font-sans antialiased selection:bg-white selection:text-black">
         {children}

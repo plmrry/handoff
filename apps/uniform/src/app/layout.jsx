@@ -1,3 +1,4 @@
+import HandoffHead from "logo/handoff";
 import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -37,9 +38,11 @@ export default function RootLayout({ children }) {
     <html
       className={`${geistMono.variable} scroll-pt-24 bg-black motion-safe:[view-transition-name:none]`}
       lang="en"
+      suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: reportNativeTransition }} />
+        <HandoffHead />
         <style>
           {
             "@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } ::view-transition-group(vercel-triangle) { animation-duration: 320ms; } }"

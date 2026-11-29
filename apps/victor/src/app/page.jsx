@@ -61,6 +61,7 @@ export default function Home() {
             <li>
               <a
                 className="group/link flex items-center justify-between gap-4 py-4 text-3xl tracking-[-0.055em] underline-offset-4 hover:underline sm:pr-6"
+                data-handoff-link=""
                 href="https://uniform.localhost/"
               >
                 Uniform{" "}
@@ -87,6 +88,7 @@ export default function Home() {
             <li>
               <a
                 className="group/link flex items-center justify-between gap-4 py-4 text-3xl tracking-[-0.055em] underline-offset-4 hover:underline sm:pl-6"
+                data-handoff-link=""
                 href="https://whiskey.localhost/"
               >
                 Whiskey{" "}

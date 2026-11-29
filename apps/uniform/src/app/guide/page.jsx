@@ -10,7 +10,7 @@ export default function Guide() {
       <Header guide />
       <main className="mx-auto max-w-[1448px] px-6 pt-14 pb-20 sm:pt-24">
         <h1 className="max-w-5xl text-[clamp(3.75rem,9vw,9.5rem)] leading-[0.88] font-extrabold tracking-[-0.075em]">
-          Transition guide
+          Lorem Ipsum
         </h1>
         <p className="mt-10 max-w-xl text-xl leading-snug text-white/80">
           Uniform’s guide centers the header at a maximum width of 1448 pixels.

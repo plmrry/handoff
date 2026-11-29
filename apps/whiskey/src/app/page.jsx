@@ -1,8 +1,8 @@
 import Logo from "logo";
 
 const stations = [
-  { href: "https://uniform.localhost/", name: "Uniform" },
-  { href: "https://victor.localhost/", name: "Victor" },
+  { handoff: true, href: "https://uniform.localhost/", name: "Uniform" },
+  { handoff: true, href: "https://victor.localhost/", name: "Victor" },
   { current: "page", href: "https://whiskey.localhost/", name: "Whiskey" },
 ];
 
@@ -18,7 +18,7 @@ export default function Home() {
           <span className="grid size-8 shrink-0 place-items-center sm:size-9">
             <Logo />
           </span>
-          Whiskey Radio
+          <span data-transition-key="site-name">Whiskey</span>
         </a>
         <nav
           aria-label="Radio menu"
@@ -53,6 +53,7 @@ export default function Home() {
                   <a
                     aria-current={station.current}
                     className="flex items-center justify-between px-3 py-2.5 hover:bg-white/10 focus-visible:bg-white/10 aria-[current=page]:font-semibold aria-[current=page]:after:size-1.5 aria-[current=page]:after:rounded-full aria-[current=page]:after:bg-current"
+                    data-handoff-link={station.handoff ? "" : undefined}
                     href={station.href}
                   >
                     {station.name}
@@ -63,6 +64,21 @@ export default function Home() {
           </div>
         </nav>
       </header>
+      <nav
+        aria-label="Sites"
+        className="flex min-h-16 items-center gap-2 border-b border-white/25 px-6 text-xs *:px-3 *:py-2 sm:gap-4 sm:px-10 lg:px-16 [&>a:hover]:underline [&>a[aria-current=true]]:font-bold"
+      >
+        {stations.map((station) => (
+          <a
+            aria-current={station.current ? "true" : undefined}
+            data-handoff-link={station.handoff ? "" : undefined}
+            href={station.href}
+            key={station.name}
+          >
+            {station.name}
+          </a>
+        ))}
+      </nav>
       <main className="mx-auto max-w-[96rem] px-5 pt-12 pb-12 sm:px-8 lg:px-16 lg:pt-20">
         <div className="grid items-center gap-9 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
           <div>
@@ -120,6 +136,7 @@ export default function Home() {
                 <a
                   aria-current={station.current}
                   className="group flex items-center justify-between gap-4 py-4 pr-3 text-xl tracking-tight text-white/75 underline-offset-4 hover:text-white hover:underline aria-[current=page]:font-semibold aria-[current=page]:text-white sm:px-6 sm:py-6 lg:text-2xl"
+                  data-handoff-link={station.handoff ? "" : undefined}
                   href={station.href}
                 >
                   {station.name}

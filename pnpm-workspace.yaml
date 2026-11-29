@@ -1,3 +1,8 @@
 packages:
   - apps/*
   - packages/*
+
+allowBuilds:
+  "@swc/core@1.15.3": true
+  cbor-extract@2.2.3: true
+  esbuild@0.28.2: true

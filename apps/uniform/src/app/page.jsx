@@ -1,4 +1,3 @@
-import HandoffLink from "./handoff-link";
 import Header from "./header";
 
 export default function Home() {
@@ -62,12 +61,16 @@ export default function Home() {
               </a>
             </li>
             <li>
-              <HandoffLink href="https://victor.localhost/">
+              <a
+                data-handoff-link=""
+                href="https://victor.localhost/"
+                id="handoff"
+              >
                 Victor <span aria-hidden="true">↗</span>
-              </HandoffLink>
+              </a>
             </li>
             <li>
-              <a href="https://whiskey.localhost/">
+              <a data-handoff-link="" href="https://whiskey.localhost/">
                 Whiskey <span aria-hidden="true">↗</span>
               </a>
             </li>
