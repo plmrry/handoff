@@ -45,7 +45,7 @@ export default function Home() {
             </button>
             <ul
               aria-label="Tune to a station"
-              className="fixed inset-bs-16 inset-e-4 inset-be-auto inset-s-auto m-0 w-44 border border-white/60 bg-black p-1 text-sm text-white sm:inset-e-8"
+              className="fixed inset-s-auto inset-e-4 inset-bs-16 inset-be-auto m-0 w-44 border border-white/60 bg-black p-1 text-sm text-white sm:inset-e-8"
               id="station-tuner"
               popover="auto"
             >

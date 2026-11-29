@@ -21,7 +21,7 @@ export default function Catalogue() {
         />
       </button>
       <ul
-        className="fixed inset-auto inset-bs-15 inset-e-6 m-0 min-w-52 border border-white/30 bg-neutral-950 p-2 text-base text-white supports-[right:anchor(right)]:inset-e-[anchor(right)] [&_a]:block [&_a]:px-3 [&_a]:py-2 [&_a:focus-visible]:underline [&_a:hover]:bg-white/10"
+        className="fixed inset-auto inset-e-6 inset-bs-15 m-0 min-w-52 border border-white/30 bg-neutral-950 p-2 text-base text-white supports-[right:anchor(right)]:inset-e-[anchor(right)] [&_a]:block [&_a]:px-3 [&_a]:py-2 [&_a:focus-visible]:underline [&_a:hover]:bg-white/10"
         id="catalogue"
         popover="auto"
       >

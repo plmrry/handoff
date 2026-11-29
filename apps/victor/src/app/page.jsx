@@ -25,10 +25,7 @@ export default function Home() {
               “I require assistance.”
             </p>
           </div>
-          <figure
-            className="w-full justify-self-end lg:max-w-152"
-            id="signal"
-          >
+          <figure className="w-full justify-self-end lg:max-w-152" id="signal">
             <div className="border border-white/35 p-3 md:p-5">
               <div
                 aria-label="Monochrome Victor signal flag, a black diagonal cross on a white field"
