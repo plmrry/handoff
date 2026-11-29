@@ -11,6 +11,7 @@
     "start": "portless uniform --app-port 4321 next start"
   },
   "dependencies": {
+    "@vercel/config": "latest",
     "logo": "workspace:*",
     "next": "canary",
     "react": "19",

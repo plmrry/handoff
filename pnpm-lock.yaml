@@ -267,6 +267,9 @@ importers:
 
   apps/uniform:
     dependencies:
+      '@vercel/config':
+        specifier: latest
+        version: 0.15.1
       logo:
         specifier: workspace:*
         version: link:../../packages/logo
@@ -292,6 +295,9 @@ importers:
 
   apps/victor:
     dependencies:
+      '@vercel/config':
+        specifier: latest
+        version: 0.15.1
       logo:
         specifier: workspace:*
         version: link:../../packages/logo
@@ -329,6 +335,9 @@ importers:
 
   apps/whiskey:
     dependencies:
+      '@vercel/config':
+        specifier: latest
+        version: 0.15.1
       geist:
         specifier: latest
         version: 1.9.2(next@16.5.0-canary.70(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))

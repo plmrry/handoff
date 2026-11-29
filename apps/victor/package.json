@@ -11,6 +11,7 @@
     "start": "portless victor --app-port 4322 next start"
   },
   "dependencies": {
+    "@vercel/config": "latest",
     "logo": "workspace:*",
     "next": "canary",
     "react": "19",
