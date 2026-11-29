@@ -23,14 +23,13 @@ export default defineConfig({
     {
       excludes: ["**/*.json", "**/*.jsonc"],
       files: [
-        "**/*.js",
-        "**/*.ts",
-        "**/*.jsx",
-        "**/*.mts",
-        "**/*.mjs",
         "**/*.cjs",
         "**/*.cts",
+        "**/*.js",
         "**/*.jsx",
+        "**/*.mjs",
+        "**/*.mts",
+        "**/*.ts",
         "**/*.tsx",
       ],
       options: { trailingComma: "all" },
