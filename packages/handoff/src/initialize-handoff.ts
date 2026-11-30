@@ -11,7 +11,7 @@ export default function initializeHandoff() {
     "textTransform",
   ] as const;
 
-  type Measurement = {
+  type Participant = {
     axis?: "block" | "inline";
     bounds: Pick<DOMRect, "bottom" | "left" | "right" | "top">;
     styles: Partial<
@@ -20,170 +20,161 @@ export default function initializeHandoff() {
     text?: string;
   };
 
-  type Participant = HTMLSpanElement & {
-    readonly axis: string | undefined;
-    readonly handoffId: string;
-    serialize(): string | undefined;
-  };
-  const registered = new Set<Participant>();
+  const oldElements = new Map<string, Participant>();
+  const newElements = new Map<string, Participant>();
 
-  function size(bounds: Measurement["bounds"]) {
-    return {
-      height: bounds.bottom - bounds.top + "px",
-      width: bounds.right - bounds.left + "px",
-    };
+  function getHandoffElements() {
+    return document.querySelectorAll<HandoffElement>(
+      'span[is="handoff-element"]',
+    );
   }
 
-  customElements.define(
-    "handoff-element",
-    class HandoffElement extends HTMLSpanElement {
-      /**
-       * Read the hash once, store as static property.
-       */
-      static incoming = this.readHash();
-      static previews = new Map<string, () => void>();
-      static previewsStarted = false;
-      static scheduled = false;
-      get axis() {
-        const axis = this.dataset.handoffAxis;
-        return axis === "block" || axis === "inline" ? axis : undefined;
-      }
+  /**
+   * Reads the incoming handoff measurements.
+   *
+   * The handoff URL fragment contains pipe-separated `id=value` entries
+   * with URL-encoded JSON values. Entries that fail to parse are skipped.
+   *
+   * @returns A map of measurements keyed by the IDs in the fragment.
+   */
+  for (const entry of location.hash.slice(prefix.length).split("|")) {
+    const [id, value] = entry.split("=");
+    try {
+      const decoded = decodeURIComponent(value);
+      const coordinates = decoded.split(",");
+      if (!decoded.startsWith("{") && coordinates.length !== 4) continue;
+      const payload = JSON.parse(decoded);
+      const axis = payload.axis;
+      const bounds = payload.bounds;
+      const styles = payload.styles ?? {};
+      const text = typeof payload.text === "string" ? payload.text : undefined;
+      oldElements.set(id, {
+        axis,
+        bounds,
+        styles,
+        text,
+      });
+    } catch {
+      continue;
+    }
+  }
 
-      get handoffId() {
-        return this.dataset.handoffId ?? this.id;
-      }
+  class HandoffElement extends HTMLSpanElement {
+    static previews = new Map<string, () => void>();
+    static previewsStarted = false;
+    static scheduled = false;
+    get axis() {
+      const axis = this.dataset.handoffAxis;
+      return axis === "block" || axis === "inline" ? axis : undefined;
+    }
 
-      static async arrive() {
-        const scope = document.body;
-        const styles = new Map<Participant, null | string>();
-        function restore() {
-          for (const [element, style] of styles) {
-            if (style === null) element.removeAttribute("style");
-            else element.setAttribute("style", style);
-          }
-        }
-        try {
-          for (const element of registered) {
-            if (!element.handoffId) continue;
-            const source = this.incoming.get(element.handoffId);
-            if (source?.axis && source.axis !== element.axis) continue;
-            styles.set(element, element.getAttribute("style"));
-            if (!source) {
-              element.style.visibility = "hidden";
-              continue;
-            }
-            const { bounds } = source;
-            Object.assign(element.style, source.styles, size(bounds));
-            element.style.viewTransitionName = "match-element";
-            if (
-              element.axis !== "block" &&
-              getComputedStyle(element).display === "inline"
-            )
-              element.style.display = "inline-block";
-            element.style.boxSizing = "border-box";
-          }
-          for (const element of styles.keys()) {
-            const bounds = this.incoming.get(element.handoffId)?.bounds;
-            if (!bounds) continue;
-            const box = element.getBoundingClientRect();
-            element.style.translate = `${bounds.left - box.left}px ${bounds.top - box.top}px`;
-          }
-          const transition = scope.startViewTransition(() => {
-            restore();
-            for (const element of styles.keys())
-              element.style.viewTransitionName = "match-element";
-          });
-          await Promise.allSettled([transition.ready, transition.finished]);
-        } catch {
-          return;
-        } finally {
-          restore();
+    get handoffId() {
+      return this.dataset.handoffId ?? this.id;
+    }
+
+    static async arrive() {
+      const scope = document.body;
+      const styles = new Map<HandoffElement, null | string>();
+      function restore() {
+        for (const [element, style] of styles) {
+          if (style === null) element.removeAttribute("style");
+          else element.setAttribute("style", style);
         }
       }
-
-      /**
-       * Reads the incoming handoff measurements.
-       */
-      static readHash() {
-        const incoming = new Map<string, Measurement>();
-        if (!location.hash.startsWith(prefix)) return incoming;
-        for (const entry of location.hash.slice(prefix.length).split("|")) {
-          const [id, value] = entry.split("=");
-          try {
-            const decoded = decodeURIComponent(value);
-            const coordinates = decoded.split(",");
-            if (!decoded.startsWith("{") && coordinates.length !== 4) continue;
-            const payload = JSON.parse(decoded);
-            const axis = payload.axis;
-            const bounds = payload.bounds;
-            const styles = payload.styles ?? {};
-            const text =
-              typeof payload.text === "string" ? payload.text : undefined;
-            incoming.set(id, {
-              axis,
-              bounds,
-              styles,
-              text,
-            });
-          } catch {
+      try {
+        for (const element of getHandoffElements()) {
+          const id = element.handoffId;
+          if (!id) continue;
+          const source = oldElements.get(id);
+          if (source?.axis && source.axis !== element.axis) continue;
+          styles.set(element, element.getAttribute("style"));
+          if (!source) {
+            element.style.visibility = "hidden";
             continue;
           }
-        }
-        return incoming;
-      }
-
-      connectedCallback() {
-        registered.add(this);
-        HandoffElement.previews.get(this.handoffId)?.();
-        if (!HandoffElement.incoming.size || !this.handoffId) return;
-        if (HandoffElement.scheduled) return;
-        HandoffElement.scheduled = true;
-        const root = document.documentElement;
-        root.setAttribute("data-handoff-pending", "");
-        const prepare = () => {
-          root.removeAttribute("data-handoff-pending");
-          void HandoffElement.arrive();
-        };
-        if (document.readyState === "loading")
-          document.addEventListener("DOMContentLoaded", prepare, {
-            once: true,
+          const { bounds } = source;
+          Object.assign(element.style, source.styles, {
+            height: bounds.bottom - bounds.top + "px",
+            width: bounds.right - bounds.left + "px",
           });
-        else queueMicrotask(prepare);
+          element.style.viewTransitionName = "match-element";
+          if (
+            element.axis !== "block" &&
+            getComputedStyle(element).display === "inline"
+          )
+            element.style.display = "inline-block";
+          element.style.boxSizing = "border-box";
+        }
+        for (const element of styles.keys()) {
+          const bounds = oldElements.get(element.handoffId)?.bounds;
+          if (!bounds) continue;
+          const box = element.getBoundingClientRect();
+          element.style.translate = `${bounds.left - box.left}px ${bounds.top - box.top}px`;
+        }
+        const transition = scope.startViewTransition(() => {
+          restore();
+          for (const element of styles.keys())
+            element.style.viewTransitionName = "match-element";
+        });
+        await Promise.allSettled([transition.ready, transition.finished]);
+      } catch {
+        return;
+      } finally {
+        restore();
       }
-      disconnectedCallback() {
-        registered.delete(this);
+    }
+
+    connectedCallback() {
+      const id = this.handoffId;
+      if (!id) return;
+      const participant = this.measure();
+      if (participant) newElements.set(id, participant);
+      HandoffElement.previews.get(id)?.();
+      if (!oldElements.size) return;
+      if (HandoffElement.scheduled) return;
+      HandoffElement.scheduled = true;
+      const root = document.documentElement;
+      root.setAttribute("data-handoff-pending", "");
+      const prepare = () => {
+        root.removeAttribute("data-handoff-pending");
+        void HandoffElement.arrive();
+      };
+      if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", prepare, {
+          once: true,
+        });
+      else queueMicrotask(prepare);
+    }
+    disconnectedCallback() {
+      newElements.delete(this.handoffId);
+    }
+    measure(): Participant | undefined {
+      if (!this.handoffId || this.dataset.handoffTransferBounds === "false")
+        return;
+      const bounds = this.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      const computed = getComputedStyle(this);
+      const fields = this.dataset.handoffTransferStyles?.split(" ");
+      const styles: Partial<
+        Pick<CSSStyleDeclaration, (typeof transferableStyles)[number]>
+      > = {};
+      for (const key of transferableStyles) {
+        if (fields?.includes(key)) styles[key] = computed[key];
       }
-      serialize() {
-        const id = this.handoffId;
-        if (!id || this.dataset.handoffTransferBounds === "false") return;
-        const { bottom, height, left, right, top, width } =
-          this.getBoundingClientRect();
-        if (!width || !height) return;
-        const computed = getComputedStyle(this);
-        const fields = this.dataset.handoffTransferStyles?.split(" ");
-        const styles = Object.fromEntries(
-          transferableStyles
-            .filter((key) => fields?.includes(key))
-            .map((key) => [key, computed[key]]),
-        );
-        const measurement: Measurement = {
-          axis: this.axis,
-          bounds: { bottom, left, right, top },
-          styles,
-          text:
-            this.dataset.handoffTransferText === "false"
-              ? undefined
-              : this.textContent?.trim() || undefined,
-        };
-        return (
-          encodeURIComponent(id.toWellFormed()) +
-          "=" +
-          encodeURIComponent(JSON.stringify(measurement))
-        );
-      }
-    },
-    { extends: "span" },
-  );
+      const text =
+        this.dataset.handoffTransferText === "false"
+          ? undefined
+          : this.textContent?.trim() || undefined;
+      return {
+        axis: this.axis,
+        bounds,
+        styles,
+        text,
+      };
+    }
+  }
+
+  customElements.define("handoff-element", HandoffElement, { extends: "span" });
   customElements.define(
     "handoff-link",
     class extends HTMLAnchorElement {
@@ -201,9 +192,17 @@ export default function initializeHandoff() {
             (this.target && this.target !== "_self")
           )
             return;
-          const entries = Array.from(registered, (element) =>
-            element.serialize(),
-          ).filter(Boolean);
+          newElements.clear();
+          for (const element of getHandoffElements()) {
+            const participant = element.measure();
+            if (participant) newElements.set(element.handoffId, participant);
+          }
+          const entries: string[] = [];
+          for (const [idRaw, participant] of newElements) {
+            const id = encodeURIComponent(idRaw.toWellFormed());
+            const measurement = encodeURIComponent(JSON.stringify(participant));
+            entries.push(`${id}=${measurement}`);
+          }
           const destination = new URL(this.href);
           if (entries.length) destination.hash = prefix + entries.join("|");
           event.preventDefault();
