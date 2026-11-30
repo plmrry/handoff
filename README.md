@@ -1,36 +1,28 @@
+# 🤝
+
 # Handoff
 
-Handoff demonstrates shared-element transitions across three independent Next.js sites, Uniform, Victor, and Whiskey, with different header layouts. Click a site name below the header to navigate. Each site registers six shared elements and three site-specific menu triggers. The shared hexagon and site name move between headers, and the Sites navigation bar resizes while its three labels move inside it.
+## Cross-domain View Transitions
 
-The goal is a first visit between unrelated domains such as `https://uniform.site` and `https://victor.cafe`. Each site renders its own page and installs the Handoff runtime. The local demo uses three HTTPS hostnames under `.localhost`. Testing between unrelated production domains is a separate step in the [cross-domain data plan](./.planning/cross-domain-data.md).
+## What
 
-## Run the demo
+[View Transitions](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) are great, but they are [strictly same-origin](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using#basic_mpa_view_transition:~:text=Currently%20MPA%20view%20transitions,same%2Dorigin%20documents).
 
-The workspace uses Node.js 26 and pins pnpm 12.23.0 through Corepack. Portless routes each local hostname to its own Next.js server.
+As `mozilla.org` reads:
 
-- [Uniform](https://uniform.localhost/) uses backend port 4321.
-- [Victor](https://victor.localhost/) uses backend port 4322.
-- [Whiskey](https://whiskey.localhost/) uses backend port 4323.
+> [!NOTE]
+> Note: Currently MPA view transitions can only be created between same-origin documents, but this restriction may be relaxed in future implementations.
 
-From the repository root, install the pinned pnpm version and start all three apps with Turborepo.
+Handoff lets two sites on different domains make a shared element appear to travel between them. Both sites give the element the same ID, such as `header-logo`. Each site chooses where to place it and how to style it.
 
-```sh
-corepack install
-corepack pnpm install --frozen-lockfile
-corepack pnpm dev
-```
+When you follow a link, the departing page measures its shared elements and writes their bounds, text, and requested typography into the destination **URL hash**. The receiving page reads the hash and places its own elements at the outgoing positions. It then calls `Element.startViewTransition()` to animate them into its layout. Both snapshots are taken on the receiving page. [Project walkthrough](./.planning/explanation.md)
 
-Portless listens on HTTPS port 443. On the first run, macOS may ask you to approve its local certificate authority. If the proxy is already running and the browser shows a certificate warning, run `corepack pnpm exec portless trust` from the repository root to open the trust prompt.
+## Why
 
-To start Victor on its own at the same Portless hostname, run `corepack pnpm --dir apps/victor dev` from the repository root. Substitute `apps/uniform` or `apps/whiskey` for the other apps. To run the production builds, use `corepack pnpm build` followed by `corepack pnpm start`. Stop the development servers first so their ports are available.
+Two related sites can share a logo and navigation while living on entirely different domains. A visitor recognizes the logo on both pages, but an ordinary navigation cuts straight from one layout to the other. Native cross-document view transitions can animate that change when both documents share an origin and opt in. Handoff explores what two independently hosted sites can do on a visitor’s **first click** between them. [Native cross-document view transitions](https://developer.chrome.com/docs/web-platform/view-transitions/cross-document)
 
-## What to look for
-
-Open Uniform and click **Victor** in the site switcher. In a browser with customized built-in elements and element-scoped view transitions, look for three changes.
-
-- **Site name and hexagon.** “Victor” starts at the position of “Uniform”, using Uniform’s typography, then settles beside the hexagon in Victor’s header. Both snapshots read “Victor”.
-- **Sites bar.** The bar shrinks from 4 rem to 3 rem. Its three labels move independently, and the page content follows its bottom border. Continue to Whiskey to see the bar expand to 6 rem and the labels change to italic serif.
-- **Menus.** Uniform’s “Catalogue”, “Resources”, and “Community” labels and chevrons fade out at their old positions. Victor’s “Sections”, “Editions”, and “Studio” triggers fade in where they belong. Open Victor directly to see its menus immediately.
+The URL hash is an **extremely hacky workaround** for that first visit. The link itself carries the outgoing layout, so the sites can cooperate without shared storage, a persistent iframe, or a server request to retrieve the measurements. The cost is visible in the address bar: copying the URL or refreshing the page can replay coordinates captured for a different viewport. The demo exercises this idea on three local HTTPS origins. A first trip between unrelated production domains remains a separate verification step. [Cross-domain data plan](./.planning/cross-domain-data.md)
+at their old positions. Victor’s “Sections”, “Editions”, and “Studio” triggers fade in where they belong. Open Victor directly to see its menus immediately.
 
 ## How Handoff works
 
