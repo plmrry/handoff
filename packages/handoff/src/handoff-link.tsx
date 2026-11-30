@@ -12,9 +12,7 @@ export default function HandoffLink(props: {
   viewTransitionName: string;
 }) {
   async function handleHandoff(
-    event:
-      | React.MouseEvent<HTMLAnchorElement>
-      | React.TouchEvent<HTMLAnchorElement>,
+    event: React.MouseEvent<HTMLElement> | React.TouchEvent<HTMLElement>,
   ) {
     console.debug("Handoff event triggered:", {
       event,

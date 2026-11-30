@@ -9,7 +9,7 @@ export default function initializeHandoff() {
   if (!customElements.get("handoff-element")) {
     customElements.define(
       "handoff-element",
-      class extends HTMLElement {
+      class HandoffElement extends HTMLElement {
         constructor() {
           super();
           console.debug("handoff-element constructed");
@@ -37,7 +37,7 @@ export default function initializeHandoff() {
   if (!customElements.get("handoff-link")) {
     customElements.define(
       "handoff-link",
-      class extends HTMLAnchorElement {
+      class HandoffLink extends HTMLAnchorElement {
         constructor() {
           super();
         }

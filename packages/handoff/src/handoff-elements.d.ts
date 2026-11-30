@@ -8,7 +8,7 @@ declare module "react" {
         HTMLElement
       >;
       "handoff-link": React.DetailedHTMLProps<
-        React.HTMLAttributes<HTMLElement>,
+        React.HTMLAttributes<HTMLElement> & { href?: string },
         HTMLElement
       >;
     }
