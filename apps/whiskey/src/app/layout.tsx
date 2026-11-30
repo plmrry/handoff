@@ -1,6 +1,5 @@
 import { fontsClassName } from "@packages/fonts";
 import HandoffHead from "@packages/handoff/handoff-head";
-import sites from "@packages/sites";
 import type React from "react";
 import "./globals.css";
 
@@ -21,7 +20,7 @@ export default function RootLayout(props: { children: React.ReactNode }) {
       suppressHydrationWarning
     >
       <body className="min-h-dvh bg-black font-sans text-white antialiased selection:bg-white selection:text-black [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-white">
-        <HandoffHead urls={sites.map((site) => site.href)} />
+        <HandoffHead />
         {props.children}
       </body>
     </html>

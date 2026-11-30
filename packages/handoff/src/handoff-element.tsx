@@ -55,6 +55,14 @@ export default function HandoffElement(props: {
       suppressHydrationWarning
     >
       {props.children}
+      <span
+        aria-hidden="true"
+        data-handoff-surface
+        hidden
+        inert
+        is="handoff-surface"
+        suppressHydrationWarning
+      />
     </span>
   );
 }

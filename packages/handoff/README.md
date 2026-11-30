@@ -9,8 +9,8 @@ unrelated production domains is a separate verification step. [Cross-domain data
 ## Usage
 
 Register the Handoff package's `src` directory in each site's Tailwind v4
-stylesheet so it generates the utilities for handoff elements and temporary
-previews. The demo apps use this path relative to their stylesheet. [Tailwind source detection](https://tailwindcss.com/docs/detecting-classes-in-source-files#explicitly-registering-sources)
+stylesheet so it generates the utilities for handoff elements.
+The demo apps use this path relative to their stylesheet. [Tailwind source detection](https://tailwindcss.com/docs/detecting-classes-in-source-files#explicitly-registering-sources)
 
 ```css
 @source "../../../../packages/handoff/src";
@@ -22,11 +22,6 @@ inline script per document. The parser registers the custom elements before
 reaching the header. Client remounts reuse the installed runtime.
 [HandoffHead](./src/handoff-head.tsx) · [HandoffBootstrap](./src/handoff-bootstrap.tsx)
 
-The required `urls` array controls prerender hints. A nonempty array emits
-an immediate prerender rule for `a[data-handoff-link]` anchors whose `href`
-matches a supplied URL. Pass `urls={[]}` to use the handoff without a hint.
-The demo layouts pass all three site URLs.
-
 ```tsx
 import HandoffHead from "@packages/handoff/handoff-head";
 import type React from "react";
@@ -35,7 +30,7 @@ export default function RootLayout(props: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <HandoffHead urls={["https://victor.localhost/"]} />
+        <HandoffHead />
         {props.children}
       </body>
     </html>
@@ -134,7 +129,27 @@ bounds-only JSON and the older `top,left,bottom,right` coordinate string.
 
 ## What animates on arrival
 
-After parsing, the registered spans share one element-scoped transition on the body. Matching IDs with compatible axes animate from the incoming bounds and typography to the destination layout. An axis mismatch uses the destination layout immediately. Older payloads without an axis still match by ID. Destination-only participants fade in. A source-only participant with transferred text gets a temporary preview that fades out over 100ms.
+Each arriving `HandoffElement` looks up its own ID in the fragment. If the
+entry matches its axis, or comes from an older sender that omitted the axis,
+the span starts its own view transition as soon as its content is measurable.
+The Sites bar animates its border between the old and new rectangles.
+Its background stays behind its three labels, each with its own transition.
+
+The old appearance uses the transferred position, size, text, and typography
+when supplied. For example, navigating from Whiskey to Victor lets the
+site name start as “Whiskey” in its source font and position. The span’s
+update callback reveals its live “Victor” label at the destination position
+and in the destination font. Unmatched non-menu spans and spans with an axis
+mismatch show their live content immediately.
+
+On a handoff, each destination-only header menu trigger starts its own
+transition as it connects. It stays invisible for 500 ms, then fades in
+linearly over the shared transition duration.
+
+Once the browser finishes parsing the destination markup, each source-only
+entry with bounds and nonblank text appears at its outgoing position with
+its transferred typography and immediately fades out over the shared transition duration. Outgoing
+menu labels and their chevrons fade together.
 
 The stylesheet sets the unitless `--view-transition-duration-ms` to `800`.
 Direct visits show the ordinary page immediately. The animation requires
