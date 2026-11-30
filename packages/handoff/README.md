@@ -3,7 +3,7 @@
 `@packages/handoff` animates elements across full-page navigations between
 cooperating sites, including sites on unrelated domains. The source sends
 measurements in the destination URL fragment. The destination animates its own
-matching elements and fades out labels that exist only on the source.
+matching elements. In the demo, it also fades out the departing menu triggers and fades in the arriving triggers.
 
 ## Usage
 
@@ -50,25 +50,29 @@ import HandoffLink from "@packages/handoff/handoff-link";
 
 export default function Header() {
   return (
-    <header>
-      <HandoffElement data-handoff-id="header-site-name" transferAll>
-        Whiskey
-      </HandoffElement>
-      <HandoffElement
-        aria-label="Sites"
-        as="nav"
-        data-handoff-id="sites-nav"
-        transfer={{ bounds: true }}
-      >
-        <HandoffLink
-          data-handoff-id="site-nav-link-victor"
-          href="https://victor.localhost/"
-          transferAll
+    <>
+      <header data-handoff-scope suppressHydrationWarning>
+        <HandoffElement data-handoff-id="header-site-name" transferAll>
+          Whiskey
+        </HandoffElement>
+      </header>
+      <div className="flow-root" data-handoff-scope suppressHydrationWarning>
+        <HandoffElement
+          aria-label="Sites"
+          as="nav"
+          data-handoff-id="sites-nav"
+          transfer={{ bounds: true }}
         >
-          Victor
-        </HandoffLink>
-      </HandoffElement>
-    </header>
+          <HandoffLink
+            data-handoff-id="site-nav-link-victor"
+            href="https://victor.localhost/"
+            transferAll
+          >
+            Victor
+          </HandoffLink>
+        </HandoffElement>
+      </div>
+    </>
   );
 }
 export type Header = typeof Header;
@@ -121,24 +125,12 @@ bounds-only JSON and the older `top,left,bottom,right` coordinate string.
 
 ## What animates on arrival
 
-The runtime first measures the batch of matched elements in the destination layout.
+Use `data-handoff-scope` on an ancestor to group participants into one element-scoped transition. In the demo, the shared header is the scope for the hexagon and site name. A separate `flow-root` wrapper is the scope for the Sites navigation and its three labels. Both scope elements use `suppressHydrationWarning` because the runtime sets temporary attributes before React hydrates them. Without an explicit scope, the runtime looks above the outermost registered ancestor for a parent whose display is neither `inline` nor `contents`.
 
-- **Bounds-only container.** When a matched element contains registered participants and receives only geometry, its live width, height, and translation animate from the incoming rectangle to the measured layout. For `sites-nav`, the bottom border and the content below it follow the bar’s changing height. The runtime measures each label again while the bar is at its source bounds. The label’s scoped transition covers the remaining displacement inside the moving bar.
-- **Matching leaf.** The runtime applies the incoming size and typography, adjusts the margins to reserve the element’s destination space, and reveals it at the source position. Calling the element’s `startViewTransition()` captures that appearance.
-  The update callback restores the destination styles and pauses an additive
-  translation on the element at time zero. This holds it at the source position for
-  the new snapshot too. When `transition.ready` resolves, the translation plays
-  to zero and the element reaches its measured destination. Both snapshots use the
-  destination's children, so a Whiskey-to-Victor handoff shows “Victor” in both.
-  A multiline inline label preserves its line breaks and animates only its
-  position when the sender provides bounds.
-- **Source-only ID.** An entry with bounds and nonblank text becomes a
-  temporary, `aria-hidden` label at the incoming rectangle. The label uses the
-  transferred typography and fades out.
-  A matching element registering late or a `pagehide` cancels the fade.
-  Completion and cancellation both remove the temporary label.
-- **Destination-only ID.** An element whose ID is absent from the payload appears
-  in its normal layout.
+- **Matched elements.** The runtime measures the destination boxes before changing layout and applies `view-transition-name: match-element` to each matched node. It stages the incoming size, position, and typography, reserving each leaf’s destination space with margins. The scope calls `Element.startViewTransition()` once for the batch. Its update callback restores the destination styles. The browser animates each named group from the staged appearance to the destination appearance. Both snapshots contain the destination children, so Whiskey → Victor shows “Victor” in both. A fragmented inline label keeps its line breaks and uses only the incoming position.
+- **Resizing navigation.** Make the bounds-only navigation the sole direct child of its scope, with registered labels inside it. The navigation and each label get separate snapshot groups. The live nav takes its destination size in the update callback. The scope’s transparent `::before` pseudo-element supplies the two wrapper heights. Its snapshot group, `handoff-flow-size`, animates in normal flow so the content below tracks the visible bottom border.
+- **Source-only ID.** An entry with bounds and nonblank text becomes a temporary, `aria-hidden` preview at the incoming rectangle, styled with the transferred typography. For a menu trigger, the preview includes the label and chevron. The preview fades out in its own element-scoped transition. It is removed when the transition finishes or fails. A late match or `pagehide` cancels and removes it.
+- **Destination-only ID.** Each demo header assigns its three menu triggers stable, site-specific IDs and uses `transferAll`. On a handoff, the arriving triggers fade in at their final positions through an element-scoped transition. Direct visits show the triggers immediately. The popups and their items remain ordinary Base UI controls.
 
 Pending wrappers retain their layout boxes. If the HTML parser is still
 inside a matched element, the runtime waits another frame before measuring the
@@ -147,8 +139,6 @@ element's dimensions. If preparation exceeds 250 ms or a `pagehide` interrupts i
 the runtime reveals the wrappers and discards the pending arrival. Later
 children appear in their normal positions.
 
-The stylesheet sets the unitless `--view-transition-duration-ms` to `800` for
-the scoped transitions and fades. Matched elements
-keep their normal appearance when the element-scoped API is unavailable. The
-unmatched fades run independently through the Web Animations API.
-[Transition styles](./src/view-transitions.css)
+The stylesheet sets the unitless `--view-transition-duration-ms` to `800`.
+All animations use `Element.startViewTransition()`. Browsers without this API
+show the ordinary destination page. [Transition styles](./src/view-transitions.css) · [Element-scoped view transitions](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using_element-scoped)

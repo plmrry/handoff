@@ -37,7 +37,7 @@ export default function Home() {
               </div>
             </div>
             <figcaption className="mbs-3 text-xs text-white/65">
-              International signal flag W
+              International Signal Flag W
             </figcaption>
           </figure>
         </div>

@@ -31,61 +31,75 @@ export default function Header(props: { guide?: boolean }) {
             aria-label="Victor navigation"
             className="flex items-center gap-7 text-xl/5 font-semibold"
           >
-            <span className="inline-flex">
+            <HandoffElement
+              className="inline-flex"
+              data-handoff-id="header-menu-victor-sections"
+              transferAll
+            >
               <HeaderMenu className={menuClassName} label="Sections">
                 <HeaderMenuLink href="#">Editorial desk</HeaderMenuLink>
                 <HeaderMenuLink href="#">Latest edition</HeaderMenuLink>
                 <HeaderMenuLink href="#">Correspondence</HeaderMenuLink>
               </HeaderMenu>
-            </span>
-            <span className="inline-flex">
+            </HandoffElement>
+            <HandoffElement
+              className="inline-flex"
+              data-handoff-id="header-menu-victor-editions"
+              transferAll
+            >
               <HeaderMenu className={menuClassName} label="Editions">
                 <HeaderMenuLink href="#">Morning edition</HeaderMenuLink>
                 <HeaderMenuLink href="#">Weekend edition</HeaderMenuLink>
                 <HeaderMenuLink href="#">Special reports</HeaderMenuLink>
               </HeaderMenu>
-            </span>
-            <span className="inline-flex">
+            </HandoffElement>
+            <HandoffElement
+              className="inline-flex"
+              data-handoff-id="header-menu-victor-studio"
+              transferAll
+            >
               <HeaderMenu className={menuClassName} label="Studio">
                 <HeaderMenuLink href="#">Projects</HeaderMenuLink>
                 <HeaderMenuLink href="#">People</HeaderMenuLink>
                 <HeaderMenuLink href="#">Contact</HeaderMenuLink>
               </HeaderMenu>
-            </span>
+            </HandoffElement>
           </nav>
         </div>
       </SharedHeader>
-      <HandoffElement
-        aria-label="Sites"
-        as="nav"
-        className="flex h-12 items-center gap-2 border-be border-white/25 px-6 font-(family-name:--font-geist-mono) text-xs font-black tracking-[0.3em] uppercase *:flex *:items-center sm:gap-4"
-        data-handoff-id="sites-nav"
-        transfer={{ bounds: true }}
-      >
-        {sites.map((site) =>
-          site.name === "Victor" ? (
-            <span aria-current="page" className="px-3 py-2" key={site.name}>
-              <HandoffElement
-                className="items-[inherit] inline-flex gap-[inherit] underline decoration-wavy"
+      <div className="flow-root" data-handoff-scope suppressHydrationWarning>
+        <HandoffElement
+          aria-label="Sites"
+          as="nav"
+          className="flex h-12 items-center gap-2 border-be border-white/25 px-6 font-(family-name:--font-geist-mono) text-xs font-black tracking-[0.3em] uppercase *:flex *:items-center sm:gap-4"
+          data-handoff-id="sites-nav"
+          transfer={{ bounds: true }}
+        >
+          {sites.map((site) =>
+            site.name === "Victor" ? (
+              <span aria-current="page" className="px-3 py-2" key={site.name}>
+                <HandoffElement
+                  className="items-[inherit] inline-flex gap-[inherit] underline decoration-wavy"
+                  data-handoff-id={`site-nav-link-${site.name.toLowerCase()}`}
+                  transferAll
+                >
+                  {site.name}
+                </HandoffElement>
+              </span>
+            ) : (
+              <HandoffLink
+                className="px-3 py-2 hover:opacity-70 hover:*:underline hover:*:decoration-wavy focus-visible:outline-2 focus-visible:outline-offset-2"
                 data-handoff-id={`site-nav-link-${site.name.toLowerCase()}`}
+                href={site.href}
+                key={site.name}
                 transferAll
               >
                 {site.name}
-              </HandoffElement>
-            </span>
-          ) : (
-            <HandoffLink
-              className="px-3 py-2 hover:opacity-70 hover:*:underline hover:*:decoration-wavy focus-visible:outline-2 focus-visible:outline-offset-2"
-              data-handoff-id={`site-nav-link-${site.name.toLowerCase()}`}
-              href={site.href}
-              key={site.name}
-              transferAll
-            >
-              {site.name}
-            </HandoffLink>
-          ),
-        )}
-      </HandoffElement>
+              </HandoffLink>
+            ),
+          )}
+        </HandoffElement>
+      </div>
     </>
   );
 }

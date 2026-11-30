@@ -10,9 +10,6 @@ export default function Home() {
           className="grid gap-x-12 gap-y-10 py-12 sm:py-16 md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] md:items-center lg:py-[clamp(5rem,8vw,10rem)]"
         >
           <div>
-            <p className="mbe-5 text-xs font-semibold tracking-[0.12em] text-white/65 uppercase sm:mbe-7">
-              International Code of Signals
-            </p>
             <h1
               className="ms-[-0.062em] text-[clamp(4.75rem,14.8vw,18rem)] leading-[0.86] font-extrabold tracking-[-0.055em]"
               id="uniform-title"

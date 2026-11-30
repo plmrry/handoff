@@ -2,6 +2,7 @@
 
 import { Menu } from "@base-ui/react/menu";
 import type React from "react";
+import "./menu.css";
 
 export function HeaderMenu(props: {
   children: React.ReactNode;
@@ -10,12 +11,8 @@ export function HeaderMenu(props: {
 }) {
   return (
     <Menu.Root modal={false}>
-      <Menu.Trigger className="group flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+      <Menu.Trigger className="header-menu-trigger min-h-11 cursor-pointer whitespace-nowrap underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
         {props.label}
-        <span
-          aria-hidden="true"
-          className="size-1.5 -translate-y-px rotate-45 border-e border-be group-aria-expanded:translate-y-px group-aria-expanded:rotate-225"
-        />
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner

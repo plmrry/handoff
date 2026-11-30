@@ -11,9 +11,6 @@ export default function Home() {
           id="edition"
         >
           <div>
-            <p className="mbe-5 flex items-center gap-3 font-sans text-[11px] font-bold tracking-[0.2em] text-white uppercase before:h-px before:w-8 before:bg-current">
-              The signal book
-            </p>
             <h1
               className="text-[clamp(6.25rem,14vw,15rem)] leading-[0.88] font-medium tracking-[-0.08em]"
               id="edition-title"
@@ -36,7 +33,6 @@ export default function Home() {
               </div>
             </div>
             <figcaption className="mbs-3 flex items-baseline justify-between gap-4 text-sm text-white/65">
-              <span className="italic">International Code of Signals</span>
               <span className="font-sans text-[10px] tracking-[0.14em] uppercase">
                 Flag V
               </span>
