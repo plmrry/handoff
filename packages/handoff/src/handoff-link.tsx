@@ -1,41 +1,30 @@
 "use client";
 
-import React from "react";
+import type React from "react";
 import HandoffElement from "./handoff-element";
-import type {} from "./handoff-elements.d.ts";
 
 export default function HandoffLink(props: {
   "aria-current"?: React.AriaAttributes["aria-current"];
   children: React.ReactNode;
   className?: string;
+  "data-handoff-id": string;
   href: string;
-  viewTransitionName: string;
 }) {
-  async function handleHandoff(
-    event: React.MouseEvent<HTMLElement> | React.TouchEvent<HTMLElement>,
-  ) {
-    console.debug("Handoff event triggered:", {
-      event,
-      viewTransitionName: props.viewTransitionName,
-    });
-  }
-
   return (
-    <handoff-link
+    <a
       aria-current={props["aria-current"]}
       className={props.className}
       data-handoff-link
       href={props.href}
-      onClick={handleHandoff}
-      onTouchStart={handleHandoff}
+      is="handoff-link"
     >
       <HandoffElement
         className="inline-flex items-[inherit] gap-[inherit]"
-        viewTransitionName={props.viewTransitionName}
+        data-handoff-id={props["data-handoff-id"]}
       >
         {props.children}
       </HandoffElement>
-    </handoff-link>
+    </a>
   );
 }
 export type HandoffLink = typeof HandoffLink;

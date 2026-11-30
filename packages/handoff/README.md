@@ -40,11 +40,14 @@ import HandoffLink from "@package/handoff/handoff-link";
 export default function Header() {
   return (
     <header>
-      <HandoffElement viewTransitionName="header-logo">Whiskey</HandoffElement>
+      <HandoffElement data-handoff-id="header-logo">Whiskey</HandoffElement>
       <HandoffExit>
         <nav aria-label="Radio menu">Radio controls</nav>
       </HandoffExit>
-      <HandoffLink href="https://victor.localhost/" viewTransitionName="Victor">
+      <HandoffLink
+        data-handoff-id="header-site-name"
+        href="https://victor.localhost/"
+      >
         Victor
       </HandoffLink>
     </header>
@@ -60,13 +63,11 @@ export type Header = typeof Header;
   - Installs the runtime through an inline script and imports the stylesheet.
 - [`HandoffElement`](./src/handoff-element.tsx), imported from
   `@package/handoff/handoff-element`:
-  - Requires `children` and `viewTransitionName`.
-  - Renders a `<handoff-element>` and accepts `className`.
-  - Sets the DOM element's CSS `view-transition-name`.
-  - Use the same `viewTransitionName` on the source and destination to pair
-    elements. It is both the registry key and the CSS name for native view
-    transitions. Use a valid CSS custom identifier that is unique on each page,
-    such as `header-logo` or `Victor`.
+  - Requires `children` and an app-supplied `data-handoff-id`.
+  - Renders a `<span is="handoff-element">` and accepts `className`.
+  - Use the same ID for corresponding elements on the source and destination.
+    Keep it unique within each handoff, such as `header-logo` or
+    `header-site-name`.
   - During a handoff, the runtime temporarily assigns generated snapshot names.
 - [`HandoffExit`](./src/handoff-exit.tsx), imported from `@package/handoff/handoff-exit`:
   - Requires only `children`.
@@ -79,21 +80,24 @@ export type Header = typeof Header;
   - Adds no shared-element registration, coordinates, or arrival animation.
     Shared elements explicitly nested inside it retain their own registration.
 - [`HandoffLink`](./src/handoff-link.tsx), imported from `@package/handoff/handoff-link`:
-  - Requires `children`, a string `href`, and `viewTransitionName`.
+  - Requires `children`, a string `href`, and an app-supplied `data-handoff-id`.
   - Accepts `className` and `aria-current`.
-  - Wraps its children in a `<handoff-element>` with the required CSS
-    `viewTransitionName`.
-  - Renders a `<handoff-link>` containing a native anchor for navigation.
+  - Wraps its children in a `<span is="handoff-element">` with the supplied
+    `data-handoff-id`.
+  - When links share a label ID, the clicked link supplies its label's rectangle.
+  - Renders an `<a is="handoff-link">` with native click and touch event listeners.
 
 ## Navigation sequence
 
 1. The source measures registered elements with `getBoundingClientRect()`, storing
-   each key's viewport-relative `left`, `top`, `width`, and `height`. Disconnected
+   each key's viewport-relative `top`, `left`, `bottom`, and `right` in that order. Disconnected
    elements are excluded. If registered elements are nested, only the innermost
    registered elements participate.
 2. The link writes those measurements into a fragment beginning with
-   `#__::handoff::&`. When measurements exist, this replaces the destination's
-   original fragment. The link blocks duplicate activations while navigation is
+   `#__::handoff::`. Each entry uses a URL-encoded ID and comma-separated
+   coordinates, such as `header-logo=16,24,56,144`. The link joins entries with
+   `|`. When measurements exist, this replaces the destination's original
+   fragment. The link blocks duplicate activations while navigation is
    pending.
 3. Visible direct children of `HandoffExit` wrappers fade out. Navigation waits for
    the exit transition to finish, then loads the destination document.
@@ -118,9 +122,8 @@ phases are separate transitions.
 ## Native transitions and runtime behavior
 
 The [stylesheet](./src/handoff-head/handoff-styles.css) also opts into eligible native navigation
-transitions with `@view-transition { navigation: auto; }`. Elements with a stable
-`viewTransitionName` can participate in those transitions. This is separate from
-the custom fragment-based handoff.
+transitions with `@view-transition { navigation: auto; }`. Native transitions
+use CSS `view-transition-name` for named participants.
 
 The custom animation calls `document.startViewTransition()` and uses constructable
 stylesheets directly, without browser compatibility detection or an optional

@@ -16,7 +16,7 @@ export default function Header(props) {
         >
           <HandoffElement
             className={`${GeistPixelGrid.className} flex items-center gap-3 text-xl font-bold tracking-[-0.055em]`}
-            viewTransitionName="header-logo"
+            data-handoff-id="header-logo"
           >
             <Logo />
             Uniform
@@ -56,9 +56,9 @@ export default function Header(props) {
           ) : (
             <HandoffLink
               className="px-3 py-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
+              data-handoff-id="header-site-name"
               href={site.href}
               key={site.name}
-              viewTransitionName={site.name}
             >
               {site.name}
             </HandoffLink>

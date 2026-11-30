@@ -12,11 +12,11 @@ Three local sites share one 20 × 20 px hexagon logo. Uniform places it at the l
 ## How the cross-domain handoff works
 
 1. Each app renders `HandoffHead` in its document head to install the runtime.
-   `HandoffElement` registers content under a required `viewTransitionName`.
-   Matching names identify corresponding elements on the two sites.
+   `HandoffElement` registers content with an app-supplied `data-handoff-id`.
+   Matching IDs identify corresponding elements on the two sites.
 2. A `HandoffLink` measures registered elements and encodes
    their viewport rectangles in the destination URL fragment, beginning with
-   `#__::handoff::&`. Its label is also a registered element. When measurements
+   `#__::handoff::` and separating entries with `|`. Its label is also a registered element. When measurements
    exist, the payload replaces any original destination fragment.
 3. `HandoffExit` optionally fades its direct child elements and their descendants
    over 240 ms before the link loads the destination with `location.assign()`.
@@ -83,6 +83,6 @@ To start Victor on its own at the same Portless hostname, run `corepack pnpm --d
 
 ## Try the transitions
 
-- **Cross-domain handoff.** Use the site switcher to navigate between any pair of Uniform, Victor, and Whiskey. The shared logo and switcher labels participate through matching `viewTransitionName` values. Whiskey's radio menu uses `HandoffExit`. The custom runtime calls the browser APIs directly, without compatibility detection.
+- **Cross-domain handoff.** Use the site switcher to navigate between any pair of Uniform, Victor, and Whiskey. The shared logo and switcher labels use app-supplied `data-handoff-id` values. Whiskey's radio menu uses `HandoffExit`. The custom runtime calls the browser APIs directly, without compatibility detection.
 
 The original standalone demo is archived in [`.archive/demo.mjs`](./.archive/demo.mjs).

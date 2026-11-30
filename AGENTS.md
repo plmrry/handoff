@@ -27,18 +27,21 @@
 - [HandoffHead](./packages/handoff/src/handoff-head/handoff-head.tsx) initializes the runtime
   through an early inline script and imports the stylesheet.
 - [HandoffElement](./packages/handoff/src/handoff-element.tsx) sets the
-  `viewTransitionName` on its DOM element.
-  - `viewTransitionName` is required and is the registry key and stable CSS name.
-    Match names between sites and keep them unique within each document.
+  app-supplied `data-handoff-id` on its DOM element.
+  - Use the same ID for corresponding elements across sites and keep IDs unique
+    within each handoff. When links share a label ID, the clicked link supplies
+    its label's rectangle.
   - Do not add `transitionKey` or a fallback to `href`.
   - Only innermost nested registered elements participate; disconnected elements
     are excluded.
 - [HandoffLink](./packages/handoff/src/handoff-link.tsx) wraps its label in a
-  `<handoff-element>`. It measures participants and performs
+  `<span is="handoff-element">`. It measures participants and performs
   full document navigation.
-  - Measurements contain viewport-relative `left`, `top`, `width`, and `height`.
-  - They are encoded using `URLSearchParams` in a destination fragment beginning
-    with `#__::handoff::&`. A payload replaces the destination's existing fragment.
+  - Measurements contain viewport-relative `top`, `left`, `bottom`, and `right`
+    in that order.
+  - The destination fragment begins with `#__::handoff::` and separates rectangle
+    entries with `|`. Each entry uses a URL-encoded ID followed by `=` and its
+    comma-separated coordinates. A payload replaces the existing fragment.
   - Optional exit fades finish before `location.assign()` loads the destination.
 - [The destination runtime](./packages/handoff/src/handoff-head/handoff-head-script.ts) reads the fragment,
   waits for visibility and element registration, and pairs elements by name.

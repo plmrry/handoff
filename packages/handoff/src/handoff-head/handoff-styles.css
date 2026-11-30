@@ -1,10 +1,6 @@
 @view-transition {
   navigation: auto;
 }
-
-handoff-link {
-  display: contents;
-}
 /* ::view-transition-group(header-logo) {
   animation-duration: 320ms;
 }

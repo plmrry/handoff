@@ -15,7 +15,7 @@ export default function Header() {
             <div className="w-40" />
             <HandoffElement
               className="flex items-center gap-2 self-center text-xl font-normal tracking-tight sm:gap-3 sm:text-2xl"
-              viewTransitionName="header-logo"
+              data-handoff-id="header-logo"
             >
               <span className="grid size-8 shrink-0 place-items-center sm:size-9">
                 <Logo />
@@ -60,9 +60,9 @@ export default function Header() {
           ) : (
             <HandoffLink
               className="px-3 py-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
+              data-handoff-id="header-site-name"
               href={site.href}
               key={site.name}
-              viewTransitionName={site.name}
             >
               {site.name}
             </HandoffLink>
