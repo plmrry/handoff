@@ -21,6 +21,12 @@ export default defineConfig({
       },
     },
     {
+      files: ["apps/playground/**/*"],
+      options: {
+        sortTailwindcss: { stylesheet: "./apps/playground/src/app/globals.css" },
+      },
+    },
+    {
       excludes: ["**/*.json", "**/*.jsonc"],
       files: [
         "**/*.cjs",

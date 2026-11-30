@@ -1,0 +1,31 @@
+{
+  "name": "@cross-origin-view-transitions/playground",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "scripts": {
+    ".oxfmt": "oxfmt --write",
+    ".oxlint": "oxlint --fix --fix-dangerously",
+    "build": "next build",
+    "dev": "portless playground --app-port 4324 next dev",
+    "format": "pnpm .oxfmt && pnpm .oxlint",
+    "start": "portless playground --app-port 4324 next start"
+  },
+  "dependencies": {
+    "@vercel/config": "latest",
+    "next": "canary",
+    "react": "19",
+    "react-dom": "19"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "latest",
+    "postcss": "latest",
+    "tailwindcss": "latest"
+  },
+  "engines": {
+    "node": "26.x"
+  },
+  "packageManager": "pnpm@12.23.0"
+}

@@ -1,0 +1,25 @@
+import { Geist } from "next/font/google";
+import "./globals.css";
+import type React from "react";
+
+const geist = Geist({
+  subsets: ["latin"],
+});
+
+export const metadata = {
+  title: "Playground",
+};
+
+export const viewport = {
+  colorScheme: "dark",
+  themeColor: "#000000",
+};
+
+export default function RootLayout(props: { children: React.ReactNode }) {
+  return (
+    <html className={geist.className} lang="en">
+      <body className="bg-background text-foreground">{props.children}</body>
+    </html>
+  );
+}
+export type RootLayout = typeof RootLayout;

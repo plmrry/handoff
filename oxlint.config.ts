@@ -97,6 +97,10 @@ export default defineConfig({
           files: "apps/whiskey/**/*",
           use: "./apps/whiskey/src/app/globals.css",
         },
+        {
+          files: "apps/playground/**/*",
+          use: "./apps/playground/src/app/globals.css",
+        },
       ],
     },
   },
