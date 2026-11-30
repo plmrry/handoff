@@ -24,9 +24,8 @@
     [the site switcher](./packages/sites-nav/index.tsx).
   - Shared transition behavior lives in [handoff](./packages/handoff/). Read its
     [README](./packages/handoff/README.md) for component usage and details.
-- [HandoffHead](./packages/handoff/src/handoff-head.tsx) installs `window.handoff`
-  through an early inline script in each app's document head and imports the
-  stylesheet.
+- [HandoffHead](./packages/handoff/src/handoff-head.tsx) initializes the runtime
+  through an early inline script and imports the stylesheet.
 - [HandoffElement](./packages/handoff/src/handoff-element.tsx) registers its DOM
   element through [a callback-ref hook](./packages/handoff/src/use-handoff-element.ts).
   - `viewTransitionName` is required and is the registry key and stable CSS name.

@@ -9,7 +9,7 @@ layout.
 ## Usage
 
 Render `HandoffHead` once inside the root layout's `<body>` on every participating
-site. It imports the package stylesheet and installs `window.handoff` before
+site. It imports the package stylesheet and initializes the runtime before
 React registers elements.
 
 ```tsx
