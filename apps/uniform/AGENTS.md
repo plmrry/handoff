@@ -1,4 +1,4 @@
-# Uniform
+# Uniform · Handoff demo
 
 - Portless serves [Uniform](https://uniform.localhost/) from app port `4321`. The [root README](../../README.md) covers starting all three sites.
 - The [root layout](./src/app/layout.tsx) renders `HandoffHead` first in the body and passes every URL from the [shared site list](../../packages/sites/index.ts). The [home page](./src/app/page.tsx) renders the header before the signal-flag content.

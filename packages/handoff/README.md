@@ -8,7 +8,7 @@ unrelated production domains is a separate verification step. [Cross-domain data
 
 ## Usage
 
-Register the handoff package's `src` directory in each site's Tailwind v4
+Register the Handoff package's `src` directory in each site's Tailwind v4
 stylesheet so it generates the utilities for handoff elements and temporary
 previews. The demo apps use this path relative to their stylesheet. [Tailwind source detection](https://tailwindcss.com/docs/detecting-classes-in-source-files#explicitly-registering-sources)
 

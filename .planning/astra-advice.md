@@ -1,4 +1,4 @@
-# The first visible frame of a cross-domain handoff
+# The first visible frame in Handoff
 
 Uniform, Victor, and Whiskey serve their headers as HTML. The current runtime can stage the shared logo, site name, and Sites navigation as soon as their respective scopes finish parsing. The outstanding question is what a visitor sees between the last frame on Uniform and the first frame on Victor. [Victor header](../apps/victor/src/app/header.tsx) · [Handoff runtime](../packages/handoff/src/initialize-handoff.ts)
 

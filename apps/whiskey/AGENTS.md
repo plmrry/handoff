@@ -1,4 +1,4 @@
-# Whiskey
+# Whiskey · Handoff demo
 
 - Portless serves [Whiskey](https://whiskey.localhost/) from app port `4323`. The [root README](../../README.md) covers starting all three sites.
 - The [root layout](./src/app/layout.tsx) renders `HandoffHead` first in the body and passes every URL from the [shared site list](../../packages/sites/index.ts). The [home page](./src/app/page.tsx) renders the header before the signal-flag content.

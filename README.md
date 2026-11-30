@@ -1,8 +1,8 @@
-# Cross-origin view transitions
+# Handoff
 
-Uniform, Victor, and Whiskey are three independent Next.js sites with different header layouts. Click a site name below the header to navigate. Each site registers six shared elements and three site-specific menu triggers. The shared hexagon and site name move between headers, and the Sites navigation bar resizes while its three labels move inside it.
+Handoff demonstrates shared-element transitions across three independent Next.js sites, Uniform, Victor, and Whiskey, with different header layouts. Click a site name below the header to navigate. Each site registers six shared elements and three site-specific menu triggers. The shared hexagon and site name move between headers, and the Sites navigation bar resizes while its three labels move inside it.
 
-The goal is a first visit between unrelated domains such as `https://uniform.site` and `https://victor.cafe`. Each site renders its own page and installs the handoff runtime. The local demo uses three HTTPS hostnames under `.localhost`. Testing between unrelated production domains is a separate step in the [cross-domain data plan](./.planning/cross-domain-data.md).
+The goal is a first visit between unrelated domains such as `https://uniform.site` and `https://victor.cafe`. Each site renders its own page and installs the Handoff runtime. The local demo uses three HTTPS hostnames under `.localhost`. Testing between unrelated production domains is a separate step in the [cross-domain data plan](./.planning/cross-domain-data.md).
 
 ## Run the demo
 
@@ -32,7 +32,7 @@ Open Uniform and click **Victor** in the site switcher. In a browser with custom
 - **Sites bar.** The bar shrinks from 4 rem to 3 rem. Its three labels move independently, and the page content follows its bottom border. Continue to Whiskey to see the bar expand to 6 rem and the labels change to italic serif.
 - **Menus.** Uniform’s “Catalogue”, “Resources”, and “Community” labels and chevrons fade out at their old positions. Victor’s “Sections”, “Editions”, and “Studio” triggers fade in where they belong. Open Victor directly to see its menus immediately.
 
-## How the handoff works
+## How Handoff works
 
 1. **Send measurements on click.** A `HandoffLink` measures the registered elements on the departing page. The logo sends its rectangle, the site name and labels send their bounds, text, and typography, and the Sites bar sends just its bounds. The link writes the encoded entries into the destination fragment after `#__::handoff::`, clears any handoff fragment from the departing history entry, and calls `location.assign()`.
 2. **Prepare each scope as its HTML arrives.** The destination’s `HandoffHead` emits a native inline script that reads the fragment and leaves it in the URL. Participating spans register as the parser reaches them. A hidden `handoff-ready` span immediately after the header and another after the Sites navigation tell the runtime when it can measure each complete scope. Until then, pending spans stay hidden but occupy their layout boxes.

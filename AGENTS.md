@@ -1,4 +1,4 @@
-# Project guidance
+# Handoff contributor guide
 
 ## Goal
 

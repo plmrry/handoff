@@ -1,4 +1,4 @@
-# Sending element layout and rendered views across domains
+# Cross-domain data in Handoff
 
 The goal is a first visit to a cooperating site through one link in the same tab, even when the two sites use unrelated domains such as `https://uniform.site` and `https://victor.cafe`. Uniform, Victor, and Whiskey use `.localhost` hostnames in the demo. [Demo destinations](../packages/sites/index.ts)
 
