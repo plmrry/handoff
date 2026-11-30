@@ -1,7 +1,6 @@
 "use client";
 
 import type React from "react";
-import useHandoffElement from "./use-handoff-element";
 
 export default function HandoffElement(props: {
   as?: "div" | "span";
@@ -10,13 +9,11 @@ export default function HandoffElement(props: {
   viewTransitionName: string;
 }) {
   const Element = props.as ?? "div";
-  const ref = useHandoffElement(props.viewTransitionName);
 
   return (
     <Element
       className={props.className}
       data-handoff-element=""
-      ref={ref}
       style={{ viewTransitionName: props.viewTransitionName }}
     >
       {props.children}

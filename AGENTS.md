@@ -26,8 +26,8 @@
     [README](./packages/handoff/README.md) for component usage and details.
 - [HandoffHead](./packages/handoff/src/handoff-head.tsx) initializes the runtime
   through an early inline script and imports the stylesheet.
-- [HandoffElement](./packages/handoff/src/handoff-element.tsx) registers its DOM
-  element through [a callback-ref hook](./packages/handoff/src/use-handoff-element.ts).
+- [HandoffElement](./packages/handoff/src/handoff-element.tsx) sets the
+  `viewTransitionName` on its DOM element.
   - `viewTransitionName` is required and is the registry key and stable CSS name.
     Match names between sites and keep them unique within each document.
   - Do not add `transitionKey` or a fallback to `href`.

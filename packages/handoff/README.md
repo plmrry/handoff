@@ -66,8 +66,7 @@ export type Header = typeof Header;
   `@package/handoff/element`:
   - Requires `children` and `viewTransitionName`.
   - Accepts `as` (`"div"` or `"span"`, defaulting to `"div"`) and `className`.
-  - Registers its DOM element through a React callback ref and unregisters it when
-    the ref is detached.
+  - Sets the DOM element's CSS `view-transition-name`.
   - Use the same `viewTransitionName` on the source and destination to pair
     elements. It is both the registry key and the CSS name for native view
     transitions. Use a valid CSS custom identifier that is unique on each page,
@@ -143,6 +142,6 @@ errors trigger cleanup; an exit transition error still allows navigation.
 
 The package also exports the initializer through `@package/handoff/handoff`, the
 fragment prefix through `@package/handoff/constants`, and its stylesheet through
-`@package/handoff/styles.css`. The callback-ref hook is internal. There is no public
+`@package/handoff/styles.css`. There is no public
 arrival-fade component; the runtime's arrival-fade attribute handling is separate
 from `HandoffExit`.

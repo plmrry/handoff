@@ -14,7 +14,7 @@ export default function Header(props) {
           data-guide={props.guide || undefined}
         >
           <HandoffElement
-            className="flex items-center gap-3 text-xl font-bold tracking-[-0.055em]"
+            className="flex items-center gap-3 text-xl font-bold tracking-[-0.055em] font-mono"
             viewTransitionName="header-logo"
           >
             <Logo />
