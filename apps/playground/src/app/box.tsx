@@ -10,11 +10,16 @@ export function Box() {
   return (
     <section
       className="grid place-items-center w-20 aspect-square cursor-pointer outline-2 outline-amber-500"
-      onClick={(_event: React.MouseEvent<HTMLElement>) => {
-        setClicked(true);
+      onClick={(event: React.MouseEvent<HTMLElement>) => {
+        event.target.startViewTransition(() => {
+          setClicked(true);
+        });
       }}
     >
-      <div className="bg-red-200 size-full" data-clicked={clicked} />
+      <div
+        className="bg-red-200 size-full data-clicked:translate-x-20"
+        data-clicked={clicked ? true : undefined}
+      />
     </section>
   );
 }
