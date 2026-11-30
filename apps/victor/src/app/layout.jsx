@@ -3,7 +3,7 @@ import HandoffHead from "@package/handoff";
 import "./globals.css";
 
 export const metadata = {
-  title: "Victor — The Signal Book",
+  title: "Victor",
 };
 
 export const viewport = {

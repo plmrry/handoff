@@ -3,6 +3,7 @@
 import Link from "next/link";
 import React from "react";
 import type initializeHandoff from "./handoff";
+import HandoffElement from "./handoff-element";
 
 export default function HandoffLink(props: {
   "aria-current"?: React.AriaAttributes["aria-current"];
@@ -10,6 +11,7 @@ export default function HandoffLink(props: {
   className?: string;
   handoff?: boolean;
   href?: string;
+  transitionKey?: string;
   viewTransitionName?: string;
 }) {
   async function handleHandoff(
@@ -41,10 +43,8 @@ export default function HandoffLink(props: {
     }
 
     const rectangles = new URLSearchParams();
-    for (const element of document.querySelectorAll<HTMLElement | SVGElement>(
-      "[data-transition-key]",
-    )) {
-      const key = element.dataset.transitionKey;
+    for (const [element, key] of runtime.elements) {
+      if (!element.isConnected) continue;
       const { height, left, top, width } = element.getBoundingClientRect();
       if (key && width && height)
         rectangles.set(key, [left, top, width, height].join(","));
@@ -55,11 +55,12 @@ export default function HandoffLink(props: {
     event.preventDefault();
     runtime.pendingNavigation = destination;
     const run = runtime.createRun("exit");
-    const fades = Array.from(
-      document.querySelectorAll<HTMLElement | SVGElement>(
-        "[data-handoff-fade-out]",
-      ),
-    ).filter((element) => element.getClientRects().length);
+    const fades = Array.from(runtime.elements.keys()).filter(
+      (element) =>
+        element.isConnected &&
+        element.matches("[data-handoff-fade-out]") &&
+        element.getClientRects().length,
+    );
     try {
       if (runtime.canAnimate() && fades.length) {
         runtime.setStyle(
@@ -89,14 +90,21 @@ export default function HandoffLink(props: {
     <Link
       aria-current={props["aria-current"]}
       className={props.className}
-      data-handoff-link={props.handoff ? "" : undefined}
       href={props.href ?? "/"}
       onClick={handleHandoff}
       onTouchStart={handleHandoff}
       prefetch={true}
       style={{ viewTransitionName: props.viewTransitionName }}
     >
-      {props.children}
+      <HandoffElement
+        as="span"
+        className="handoff-link-content"
+        transitionKey={
+          props.transitionKey ?? props.viewTransitionName ?? props.href ?? "/"
+        }
+      >
+        {props.children}
+      </HandoffElement>
     </Link>
   );
 }

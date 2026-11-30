@@ -70,6 +70,10 @@ export default defineConfig({
     tailwindcss: {
       entryPoint: [
         {
+          files: "packages/handoff/**/*",
+          use: "./apps/uniform/src/app/globals.css",
+        },
+        {
           files: "packages/sites-nav/**/*",
           use: "./apps/uniform/src/app/globals.css",
         },

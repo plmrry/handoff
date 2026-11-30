@@ -16,7 +16,7 @@ type HandoffRun = {
 };
 
 export default function initializeHandoff() {
-  const selector = "[data-transition-key]";
+  const elements = new Map<HTMLElement, string>();
   const fragmentPrefix = "#handoff&";
   const root = document.documentElement;
   let activeRun: HandoffRun | undefined;
@@ -24,6 +24,20 @@ export default function initializeHandoff() {
   let arrivalConsumed = false;
   let revealRequested = false;
   let leaving = false;
+
+  function getElements() {
+    const connected = Array.from(elements).filter(
+      ([element]) => element.isConnected,
+    );
+    return new Map(
+      connected.filter(
+        ([element]) =>
+          !connected.some(
+            ([other]) => other !== element && element.contains(other),
+          ),
+      ),
+    );
+  }
 
   function clearPending() {
     delete root.dataset.handoffPending;
@@ -157,6 +171,7 @@ export default function initializeHandoff() {
       document.readyState === "loading"
     )
       return;
+    if (readRectangles().size && !elements.size) return;
     arrivalConsumed = true;
     const rectangles = readRectangles();
     if (location.hash.startsWith(fragmentPrefix)) {
@@ -182,10 +197,10 @@ export default function initializeHandoff() {
       clearPending();
       setStyle(run, root, "view-transition-name", "none");
 
-      for (const element of document.querySelectorAll<HTMLElement | SVGElement>(
-        selector,
-      )) {
-        const source = rectangles.get(element.dataset.transitionKey ?? "");
+      const participants = getElements();
+      for (const [element, key] of participants) {
+        if (!element.isConnected) continue;
+        const source = rectangles.get(key);
         if (!source) continue;
         const target = element.getBoundingClientRect();
         if (!target.width || !target.height) continue;
@@ -196,9 +211,9 @@ export default function initializeHandoff() {
         update.push(setStyle(run, element, "transform-box", "border-box"));
       }
 
-      for (const element of document.querySelectorAll<HTMLElement | SVGElement>(
-        "[data-handoff-fade-in]",
-      )) {
+      for (const element of participants.keys()) {
+        if (!element.isConnected || !element.matches("[data-handoff-fade-in]"))
+          continue;
         if (!element.getClientRects().length) continue;
         nameSnapshot(run, element, "fade");
         update.push(setStyle(run, element, "opacity", "0"));
@@ -263,6 +278,9 @@ export default function initializeHandoff() {
   return {
     canAnimate,
     createRun,
+    get elements() {
+      return getElements();
+    },
     finishRun,
     get leaving() {
       return leaving;
@@ -273,6 +291,13 @@ export default function initializeHandoff() {
     },
     set pendingNavigation(value: undefined | URL) {
       pendingNavigation = value;
+    },
+    registerElement(element: HTMLElement, transitionKey: string) {
+      elements.set(element, transitionKey);
+      if (revealRequested) queueMicrotask(() => void reveal());
+      return () => {
+        if (elements.get(element) === transitionKey) elements.delete(element);
+      };
     },
     setStyle,
   };

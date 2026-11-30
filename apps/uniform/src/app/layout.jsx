@@ -3,7 +3,7 @@ import HandoffHead from "@package/handoff";
 import "./globals.css";
 
 export const metadata = {
-  title: "Uniform · Hexagon transitions",
+  title: "Uniform",
 };
 
 export const viewport = {

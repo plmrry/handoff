@@ -1,5 +1,4 @@
-import HandoffLink from "@package/handoff/link";
-import React from "react";
+import type React from "react";
 
 const sites = [
   { href: "https://uniform.localhost/", name: "Uniform" },
@@ -8,22 +7,12 @@ const sites = [
 ];
 
 export default function SitesNav(props: {
+  children: (site: (typeof sites)[number]) => React.ReactNode;
   className: string;
-  current: "Uniform" | "Victor" | "Whiskey";
 }) {
   return (
     <nav aria-label="Sites" className={props.className}>
-      {sites.map((site) => (
-        <HandoffLink
-          aria-current={site.name === props.current ? "page" : undefined}
-          className="px-3 py-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 aria-[current=page]:underline"
-          handoff={site.name !== props.current}
-          href={site.name === props.current ? "/" : site.href}
-          key={site.name}
-        >
-          {site.name}
-        </HandoffLink>
-      ))}
+      {sites.map((site) => props.children(site))}
     </nav>
   );
 }

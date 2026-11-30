@@ -4,7 +4,12 @@
 ::view-transition-group(header-logo) {
   animation-duration: 320ms;
 }
-[data-handoff-pending] [data-transition-key] {
+.handoff-link-content {
+  display: inline-flex;
+  align-items: inherit;
+  gap: inherit;
+}
+[data-handoff-pending] .handoff-element {
   visibility: hidden;
 }
 [data-handoff-fade-pending] [data-handoff-fade-in] {
