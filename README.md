@@ -26,6 +26,8 @@ at their old positions. Victor’s “Sections”, “Editions”, and “Studio
 
 ## How Handoff works
 
+**An insane URL fragment.** When you click a link, the departing page (Old) packs the shared elements’ IDs, bounds, text, and typography into one huge URL fragment and appends it to the receiving page’s URL. That’s how Old sends its layout to New. New reads the fragment in the browser and uses it to reconstruct the starting frame.
+
 1. **Send measurements on click.** A `HandoffLink` measures the registered elements on the departing page. The logo sends its rectangle, the site name and labels send their bounds, text, and typography, and the Sites bar sends just its bounds. The link writes the encoded entries into the destination fragment after `#__::handoff::`, clears any handoff fragment from the departing history entry, and calls `location.assign()`.
 2. **Prepare each scope as its HTML arrives.** The destination’s `HandoffHead` emits a native inline script that reads the fragment and leaves it in the URL. Participating spans register as the parser reaches them. A hidden `handoff-ready` span immediately after the header and another after the Sites navigation tell the runtime when it can measure each complete scope. Until then, pending spans stay hidden but occupy their layout boxes.
 3. **Animate the destination document.** Each scope calls `Element.startViewTransition()` once. For the old snapshot, matched elements use the incoming geometry and typography. The callback restores their destination styles and includes the arriving menu triggers in the new snapshot. The Sites bar and its three labels each get a snapshot group. A transparent `::before` on the navigation scope supplies an animated height in normal flow.
