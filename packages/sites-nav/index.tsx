@@ -1,10 +1,10 @@
 import type React from "react";
 
-const sites = [
+export const sites = [
   { href: "https://uniform.localhost/", name: "Uniform" },
   { href: "https://victor.localhost/", name: "Victor" },
   { href: "https://whiskey.localhost/", name: "Whiskey" },
-];
+] as const;
 
 export default function SitesNav(props: {
   children: (site: (typeof sites)[number]) => React.ReactNode;
