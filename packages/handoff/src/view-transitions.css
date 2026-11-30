@@ -6,49 +6,12 @@
   animation-duration: calc(var(--view-transition-duration-ms) * 1ms);
 }
 
-[data-handoff-running] {
-  view-transition-name: none;
+[data-handoff-fade-id]::view-transition-group(*) {
+  animation-duration: 100ms;
 }
 
-[data-handoff-snapshot] {
-  view-transition-name: match-element;
-}
-
-[data-handoff-flow] {
-  position: relative;
-}
-
-[data-handoff-flow] > [data-handoff-snapshot] {
-  view-transition-class: handoff-container;
-}
-
-[data-handoff-flow]::view-transition-old(.handoff-container),
-[data-handoff-flow]::view-transition-new(.handoff-container) {
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
-}
-
-[data-handoff-flow]::before {
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: 1px;
-  height: var(--handoff-flow-size);
-  content: "";
-  pointer-events: none;
-  view-transition-name: handoff-flow-size;
-}
-
-[data-handoff-flow]::view-transition {
-  position: relative;
-  inset: auto;
-  display: block;
-  height: auto;
-  margin-top: calc(-1 * var(--handoff-flow-end));
-}
-
-[data-handoff-flow]::view-transition-group(handoff-flow-size) {
-  position: relative;
-  inset: auto;
-  display: block;
+@layer base {
+  :where([data-handoff-axis="block"]) {
+    display: block;
+  }
 }

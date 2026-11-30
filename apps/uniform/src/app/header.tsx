@@ -16,10 +16,14 @@ export default function Header(props: { guide?: boolean }) {
           data-guide={props.guide || undefined}
         >
           <span className="flex items-center gap-3">
-            <HandoffElement data-handoff-id="header-logo">
+            <HandoffElement axis="inline" data-handoff-id="header-logo">
               <Logo />
             </HandoffElement>
-            <HandoffElement data-handoff-id="header-site-name" transferAll>
+            <HandoffElement
+              axis="inline"
+              data-handoff-id="header-site-name"
+              transferAll
+            >
               Uniform
             </HandoffElement>
           </span>
@@ -28,6 +32,7 @@ export default function Header(props: { guide?: boolean }) {
             className="flex items-center gap-7"
           >
             <HandoffElement
+              axis="inline"
               className="inline-flex"
               data-handoff-id="header-menu-uniform-catalogue"
               transferAll
@@ -39,6 +44,7 @@ export default function Header(props: { guide?: boolean }) {
               </HeaderMenu>
             </HandoffElement>
             <HandoffElement
+              axis="inline"
               className="inline-flex"
               data-handoff-id="header-menu-uniform-resources"
               transferAll
@@ -50,6 +56,7 @@ export default function Header(props: { guide?: boolean }) {
               </HeaderMenu>
             </HandoffElement>
             <HandoffElement
+              axis="inline"
               className="inline-flex"
               data-handoff-id="header-menu-uniform-community"
               transferAll
@@ -63,13 +70,9 @@ export default function Header(props: { guide?: boolean }) {
           </nav>
         </div>
       </SharedHeader>
-      <nav
-        aria-label="Sites"
-        className="flow-root"
-        data-handoff-scope
-        suppressHydrationWarning
-      >
+      <nav aria-label="Sites">
         <HandoffElement
+          axis="block"
           className="flex h-16 items-center gap-2 border-be border-white/25 px-6 font-(family-name:--font-geist-pixel) text-lg tracking-widest uppercase *:flex *:items-center sm:gap-4 sm:text-xl"
           data-handoff-id="sites-nav"
           transfer={{ bounds: true }}
@@ -78,6 +81,7 @@ export default function Header(props: { guide?: boolean }) {
             site.name === "Uniform" ? (
               <span aria-current="page" className="px-3 py-2" key={site.name}>
                 <HandoffElement
+                  axis="inline"
                   className="items-[inherit] inline-flex gap-[inherit] underline decoration-wavy"
                   data-handoff-id={`site-nav-link-${site.name.toLowerCase()}`}
                   transferAll

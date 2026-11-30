@@ -57,18 +57,18 @@ import HandoffLink from "@packages/handoff/handoff-link";
 export default function Header() {
   return (
     <>
-      <header data-handoff-scope suppressHydrationWarning>
-        <HandoffElement data-handoff-id="header-site-name" transferAll>
+      <header>
+        <HandoffElement
+          axis="inline"
+          data-handoff-id="header-site-name"
+          transferAll
+        >
           Whiskey
         </HandoffElement>
       </header>
-      <nav
-        aria-label="Sites"
-        className="flow-root"
-        data-handoff-scope
-        suppressHydrationWarning
-      >
+      <nav aria-label="Sites">
         <HandoffElement
+          axis="block"
           className="flex items-center *:flex *:items-center"
           data-handoff-id="sites-nav"
           transfer={{ bounds: true }}
@@ -90,8 +90,7 @@ export type Header = typeof Header;
 
 ## Choosing what to transfer
 
-`HandoffElement` renders a customized span. The Sites navigation uses a native
-`nav` as the transition scope and a flex handoff span for the resizing bar.
+`HandoffElement` renders a customized span. Its required `axis` prop declares inline-level or block-level participation. Use the same axis for the same ID on both pages. A block participant can still lay out its children with flex or grid. HandoffLink labels use the inline axis.
 `HandoffElement` accepts `children`, a required
 `data-handoff-id`, optional `className` and `aria-label` props, and the transfer options below.
 `HandoffLink` takes `children`, `data-handoff-id`, the transfer options, and a
@@ -135,19 +134,7 @@ bounds-only JSON and the older `top,left,bottom,right` coordinate string.
 
 ## What animates on arrival
 
-Use `data-handoff-scope` on an ancestor to group participants. The nearest scope calls `Element.startViewTransition()` once for its pending batch. In the demo, the shared header groups the hexagon, site name, and arriving menu triggers. The native Sites navigation groups the resizing span and its three labels. Both scope elements use `suppressHydrationWarning` because the runtime sets temporary attributes before React hydrates them. Without an explicit scope, the runtime looks above the outermost participating element for a parent whose display is neither `inline` nor `contents`.
-
-- **Matched elements.** The runtime measures the destination boxes in a scope before staging its participants. For a match with bounds or typography, it assigns `view-transition-name: match-element`, applies the incoming fields, and restores the destination styles in the update callback. Both snapshots contain the destination children, so the site name on Whiskey → Victor reads “Victor” throughout. A text-only match appears immediately. A fragmented inline label keeps its destination line breaks and typography and uses only the incoming position.
-- **Resizing navigation.** Make the bounds-only bar the sole direct child of a `flow-root` scope, with registered labels inside the bar. The bar and each label get separate snapshot groups. The bar returns to its destination size in the update callback. The scope’s transparent `::before` pseudo-element captures its two heights. Its snapshot group, `handoff-flow-size`, animates in normal flow so the content below follows the moving bottom border.
-- **Destination-only ID.** On a handoff, a participant whose ID is absent from the payload stays hidden during the scope’s old capture. In the update callback it becomes visible and gets its own named group, which fades in at its final position. The demo’s three arriving menu triggers enter with the header’s transition. Each trigger has a site-specific ID and uses `transferAll`. Its Base UI popup and items render in a portal outside the handoff.
-- **Source-only ID.** If an ID is still missing from the destination at `DOMContentLoaded`, its incoming bounds and nonblank text can create a temporary, `aria-hidden` preview. The runtime positions the preview at the incoming rectangle, applies any transferred typography, and fades the label out in the preview’s own element-scoped transition. The demo’s menu stylesheet draws the live trigger’s chevron on `header-menu-<site>-<menu>` previews, so it fades with the label. Completion, failure, a late match, or `pagehide` removes the preview. [Menu styles](../header/menu.css)
-
-During parsing, pending participants stay hidden but retain their layout boxes.
-At `DOMContentLoaded`, the runtime starts any remaining scopes, checks for
-source-only previews, and stops accepting destination-only entrances. A
-destination-only element added later appears immediately. A late match can
-still use its incoming bounds or typography. If `pagehide` interrupts
-preparation, the runtime reveals pending participants and discards that arrival.
+After parsing, the registered spans share one element-scoped transition on the body. Matching IDs with compatible axes animate from the incoming bounds and typography to the destination layout. An axis mismatch uses the destination layout immediately. Older payloads without an axis still match by ID. Destination-only participants fade in. A source-only participant with transferred text gets a temporary preview that fades out over 100ms.
 
 The stylesheet sets the unitless `--view-transition-duration-ms` to `800`.
 Direct visits show the ordinary page immediately. The animation requires

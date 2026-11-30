@@ -21,6 +21,7 @@ export default function HandoffLink(props: {
       is="handoff-link"
     >
       <HandoffElement
+        axis="inline"
         className="inline-flex items-[inherit] gap-[inherit]"
         data-handoff-id={props["data-handoff-id"]}
         transfer={props.transfer}

@@ -14,6 +14,7 @@ const transferableStyles = [
 
 export default function HandoffElement(props: {
   "aria-label"?: string;
+  axis: "block" | "inline";
   children: React.ReactNode;
   className?: string;
   "data-handoff-id": string;
@@ -40,6 +41,7 @@ export default function HandoffElement(props: {
     <span
       aria-label={props["aria-label"]}
       className={props.className}
+      data-handoff-axis={props.axis}
       data-handoff-element
       data-handoff-id={props["data-handoff-id"]}
       data-handoff-transfer-bounds={

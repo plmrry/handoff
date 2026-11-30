@@ -1,7 +1,7 @@
 import Script from "next/script";
 import HandoffBootstrap from "./handoff-bootstrap";
 import initializeHandoff from "./initialize-handoff";
-import initializeHandoffSimple from "./initialize-handoff.simple";
+import initializeHandoffSimple from "./initialize-handoff";
 import "./view-transitions.css";
 
 const initializeHandoffScript = `(${initializeHandoff.toString()})();`;
