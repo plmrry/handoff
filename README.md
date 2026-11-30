@@ -1,8 +1,4 @@
-# 🤝
-
-# Handoff
-
-## Cross-domain View Transitions
+# 🤝 Handoff: Cross-Domain View Transitions
 
 ## What
 
