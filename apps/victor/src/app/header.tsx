@@ -47,18 +47,26 @@ export default function Header(props: { guide?: boolean }) {
         </div>
       </SharedHeader>
       <SitesNav className="flex h-12 items-center gap-2 border-be border-white/25 px-6 font-(family-name:--font-geist-mono) text-xs font-black tracking-[0.3em] uppercase sm:gap-4">
-        {(site) => (
-          <HandoffLink
-            aria-current={site.name === "Victor" ? "page" : undefined}
-            className="px-3 py-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 aria-[current=page]:underline"
-            handoff={site.name !== "Victor"}
-            href={site.name === "Victor" ? "/" : site.href}
-            key={site.name}
-            viewTransitionName={site.name}
-          >
-            {site.name}
-          </HandoffLink>
-        )}
+        {(site) =>
+          site.name === "Victor" ? (
+            <span
+              aria-current="page"
+              className="px-3 py-2 underline"
+              key={site.name}
+            >
+              {site.name}
+            </span>
+          ) : (
+            <HandoffLink
+              className="px-3 py-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
+              href={site.href}
+              key={site.name}
+              viewTransitionName={site.name}
+            >
+              {site.name}
+            </HandoffLink>
+          )
+        }
       </SitesNav>
     </>
   );

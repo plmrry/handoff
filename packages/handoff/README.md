@@ -44,11 +44,7 @@ export default function Header() {
       <HandoffExit>
         <nav aria-label="Radio menu">Radio controls</nav>
       </HandoffExit>
-      <HandoffLink
-        handoff
-        href="https://victor.localhost/"
-        viewTransitionName="Victor"
-      >
+      <HandoffLink href="https://victor.localhost/" viewTransitionName="Victor">
         Victor
       </HandoffLink>
     </header>
@@ -84,16 +80,9 @@ export type Header = typeof Header;
     Shared elements explicitly nested inside it retain their own registration.
 - [`HandoffLink`](./src/handoff-link.tsx), imported from `@package/handoff/link`:
   - Requires `children`, a string `href`, and `viewTransitionName`.
-  - Accepts `handoff`, `className`, and `aria-current`.
-  - Enable interception with `handoff={true}`. Without it, the component retains
-    ordinary Next.js Link navigation.
-  - Automatically wraps its children in a span registered under the required
-    `viewTransitionName`, with that CSS name applied only to the span. Registration
-    also happens when `handoff` is disabled. There is no fallback to `href`.
-  - Handles ordinary primary clicks and single-finger touch starts. Modified
-    clicks and non-primary mouse clicks are not intercepted.
-  - Measures all registered participants, waits for exit fades, and navigates
-    with `location.assign()`. Exit fades work without shared-element measurements.
+  - Accepts `className` and `aria-current`.
+  - Wraps its children in a span with the required CSS `viewTransitionName`.
+  - Uses Next.js Link for navigation.
 
 ## Navigation sequence
 

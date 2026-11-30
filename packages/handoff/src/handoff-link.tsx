@@ -8,16 +8,15 @@ export default function HandoffLink(props: {
   "aria-current"?: React.AriaAttributes["aria-current"];
   children: React.ReactNode;
   className?: string;
-  handoff?: boolean;
   href: string;
   viewTransitionName: string;
 }) {
   async function handleHandoff(
-    _event:
+    event:
       | React.MouseEvent<HTMLAnchorElement>
       | React.TouchEvent<HTMLAnchorElement>,
   ) {
-    console.debug("Handoff event triggered:", _event);
+    console.debug("Handoff event triggered:", { event, viewTransitionName: props.viewTransitionName });
   }
 
   return (

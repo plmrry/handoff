@@ -2,8 +2,6 @@ function createHandoff() {
   const HANDOFF_HASH_PREFIX = "#__::handoff::&";
 
   function initializeHandoff() {
-    console.debug("Initializing handoff", { HANDOFF_HASH_PREFIX })
-    ;
     const root = document.documentElement;
 
     function clearPending() {
@@ -16,7 +14,7 @@ function createHandoff() {
     window.addEventListener("pageswap", () => {});
     window.addEventListener("pagehide", () => {});
     document.addEventListener("prerenderingchange", () => {});
-    document.addEventListener("DOMContentLoaded", () => {}, { once: true });
+
     return {
       canAnimate: () => undefined,
       createRun: () => undefined,

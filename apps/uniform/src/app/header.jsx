@@ -1,3 +1,4 @@
+import { GeistPixelGrid } from "@package/fonts/uniform";
 import HandoffElement from "@package/handoff/element";
 import HandoffLink from "@package/handoff/link";
 import SharedHeader from "@package/header";
@@ -14,7 +15,7 @@ export default function Header(props) {
           data-guide={props.guide || undefined}
         >
           <HandoffElement
-            className="flex items-center gap-3 text-xl font-bold tracking-[-0.055em] font-mono"
+            className={`${GeistPixelGrid.className} flex items-center gap-3 text-xl font-bold tracking-[-0.055em]`}
             viewTransitionName="header-logo"
           >
             <Logo />
@@ -43,18 +44,26 @@ export default function Header(props) {
         </div>
       </SharedHeader>
       <SitesNav className="flex h-16 items-center gap-2 border-be border-white/25 px-6 font-(family-name:--font-geist-pixel) text-lg tracking-widest uppercase sm:gap-4 sm:text-xl">
-        {(site) => (
-          <HandoffLink
-            aria-current={site.name === "Uniform" ? "page" : undefined}
-            className="px-3 py-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 aria-[current=page]:underline"
-            handoff={site.name !== "Uniform"}
-            href={site.name === "Uniform" ? "/" : site.href}
-            key={site.name}
-            viewTransitionName={site.name}
-          >
-            {site.name}
-          </HandoffLink>
-        )}
+        {(site) =>
+          site.name === "Uniform" ? (
+            <span
+              aria-current="page"
+              className="px-3 py-2 underline"
+              key={site.name}
+            >
+              {site.name}
+            </span>
+          ) : (
+            <HandoffLink
+              className="px-3 py-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
+              href={site.href}
+              key={site.name}
+              viewTransitionName={site.name}
+            >
+              {site.name}
+            </HandoffLink>
+          )
+        }
       </SitesNav>
     </>
   );

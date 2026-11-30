@@ -1,4 +1,4 @@
-import { fontVariables } from "@package/fonts";
+import { fontVariables } from "@package/fonts/victor";
 import HandoffHead from "@package/handoff";
 import type React from "react";
 import "./globals.css";

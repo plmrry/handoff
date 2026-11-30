@@ -14,7 +14,7 @@ Three local sites share one 20 × 20 px hexagon logo. Uniform places it at the l
 1. Each app renders `HandoffHead` in its document head to install the runtime.
    `HandoffElement` registers content under a required `viewTransitionName`.
    Matching names identify corresponding elements on the two sites.
-2. A `HandoffLink` with `handoff={true}` measures registered elements and encodes
+2. A `HandoffLink` measures registered elements and encodes
    their viewport rectangles in the destination URL fragment, beginning with
    `#__::handoff::&`. Its label is also a registered element. When measurements
    exist, the payload replaces any original destination fragment.

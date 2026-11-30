@@ -13,7 +13,6 @@ export default function HandoffElement(props: {
   return (
     <Element
       className={props.className}
-      data-handoff-element=""
       style={{ viewTransitionName: props.viewTransitionName }}
     >
       {props.children}

@@ -34,7 +34,7 @@
   - Only innermost nested registered elements participate; disconnected elements
     are excluded.
 - [HandoffLink](./packages/handoff/src/handoff-link.tsx) wraps its label in a
-  registered span. With `handoff={true}`, it measures participants and performs
+  registered span. It measures participants and performs
   full document navigation.
   - Measurements contain viewport-relative `left`, `top`, `width`, and `height`.
   - They are encoded using `URLSearchParams` in a destination fragment beginning
