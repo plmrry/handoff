@@ -273,6 +273,9 @@ importers:
       fonts:
         specifier: workspace:*
         version: link:../../packages/fonts
+      handoff:
+        specifier: workspace:*
+        version: link:../../packages/handoff
       header:
         specifier: workspace:*
         version: link:../../packages/header
@@ -313,6 +316,9 @@ importers:
       fonts:
         specifier: workspace:*
         version: link:../../packages/fonts
+      handoff:
+        specifier: workspace:*
+        version: link:../../packages/handoff
       header:
         specifier: workspace:*
         version: link:../../packages/header
@@ -365,6 +371,9 @@ importers:
       geist:
         specifier: latest
         version: 1.9.2(next@16.5.0-canary.72(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+      handoff:
+        specifier: workspace:*
+        version: link:../../packages/handoff
       header:
         specifier: workspace:*
         version: link:../../packages/header
@@ -403,6 +412,16 @@ importers:
       next:
         specifier: canary
         version: 16.5.0-canary.72(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+
+  packages/handoff:
+    dependencies:
+      react:
+        specifier: '19'
+        version: 19.3.1
+    devDependencies:
+      '@types/react':
+        specifier: '19'
+        version: 19.3.3
 
   packages/header:
     dependencies:

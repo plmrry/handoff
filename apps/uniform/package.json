@@ -16,6 +16,7 @@
   "dependencies": {
     "@vercel/config": "latest",
     "fonts": "workspace:*",
+    "handoff": "workspace:*",
     "header": "workspace:*",
     "logo": "workspace:*",
     "next": "canary",

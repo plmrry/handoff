@@ -17,6 +17,7 @@
     "@vercel/config": "latest",
     "fonts": "workspace:*",
     "geist": "latest",
+    "handoff": "workspace:*",
     "header": "workspace:*",
     "logo": "workspace:*",
     "next": "canary",

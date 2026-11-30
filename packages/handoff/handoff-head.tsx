@@ -1,3 +1,4 @@
+import React from "react";
 import initializeHandoff from "./handoff";
 
 const handoffScript = `(${initializeHandoff.toString()})();`;
@@ -22,3 +23,4 @@ export default function HandoffHead() {
     </>
   );
 }
+export type HandoffHead = typeof HandoffHead;

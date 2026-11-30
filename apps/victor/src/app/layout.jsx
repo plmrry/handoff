@@ -1,5 +1,5 @@
 import { fontVariables } from "fonts";
-import HandoffHead from "logo/handoff";
+import HandoffHead from "handoff";
 import "./globals.css";
 
 export const metadata = {
