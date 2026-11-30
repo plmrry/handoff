@@ -1,24 +1,14 @@
 import Script from "next/script";
 import HandoffBootstrap from "./handoff-bootstrap";
 import initializeHandoff from "./initialize-handoff";
-import initializeHandoffSimple from "./initialize-handoff";
 import "./view-transitions.css";
 
 const initializeHandoffScript = `(${initializeHandoff.toString()})();`;
-const initializeHandoffSimpleScript = `(${initializeHandoffSimple.toString()})();`;
 
-export default function HandoffHead(props: {
-  simple?: boolean;
-  urls: readonly string[];
-}) {
-  const simple = props.simple ?? true;
+export default function HandoffHead(props: { urls: readonly string[] }) {
   return (
     <>
-      <HandoffBootstrap
-        source={
-          simple ? initializeHandoffSimpleScript : initializeHandoffScript
-        }
-      />
+      <HandoffBootstrap source={initializeHandoffScript} />
       {props.urls.length > 0 ? (
         <Script id="handoff-speculation-rules" type="speculationrules">
           {JSON.stringify({
