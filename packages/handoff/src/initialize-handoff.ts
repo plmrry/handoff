@@ -58,81 +58,36 @@ export default function initializeHandoff() {
       return this.dataset.handoffId ?? this.id;
     }
 
-    static async arrive() {
-      // const scope = document.body;
-      // const styles = new Map<HandoffElement, null | string>();
-      // function restore() {
-      //   for (const [element, style] of styles) {
-      //     if (style === null) element.removeAttribute("style");
-      //     else element.setAttribute("style", style);
-      //   }
-      // }
-      // try {
-      //   for (const [id, element] of newElements) {
-      //     const source = oldElements.get(id);
-      //     if (source?.axis && source.axis !== element.axis) continue;
-      //     styles.set(element, element.getAttribute("style"));
-      //     if (!source) {
-      //       element.style.visibility = "hidden";
-      //       continue;
-      //     }
-      //     const { bounds } = source;
-      //     Object.assign(element.style, source.styles, {
-      //       height: bounds.bottom - bounds.top + "px",
-      //       width: bounds.right - bounds.left + "px",
-      //     });
-      //     element.style.viewTransitionName = "match-element";
-      //     if (
-      //       element.axis !== "block" &&
-      //       getComputedStyle(element).display === "inline"
-      //     )
-      //       element.style.display = "inline-block";
-      //     element.style.boxSizing = "border-box";
-      //   }
-      //   for (const element of styles.keys()) {
-      //     const bounds = oldElements.get(element.handoffId)?.bounds;
-      //     if (!bounds) continue;
-      //     const box = element.getBoundingClientRect();
-      //     element.style.translate = `${bounds.left - box.left}px ${bounds.top - box.top}px`;
-      //   }
-      //   const transition = scope.startViewTransition(() => {
-      //     restore();
-      //     for (const element of styles.keys())
-      //       element.style.viewTransitionName = "match-element";
-      //   });
-      //   await Promise.allSettled([transition.ready, transition.finished]);
-      // } catch {
-      //   return;
-      // } finally {
-      //   restore();
-      // }
-    }
-
-    async arriveNew() {
-      const destinationStyle = this.getAttribute("style") ?? "";
-      const old = oldElements.get(this.handoffId);
-      if (!old) return;
-      const bounds = old.bounds;
-      Object.assign(this.style, old.styles, {
-        height: bounds.bottom - bounds.top + "px",
-        width: bounds.right - bounds.left + "px",
-      });
-      this.style.viewTransitionName = "handoff";
-      if (this.axis !== "block" && getComputedStyle(this).display === "inline")
-        this.style.display = "inline-block";
-      this.style.boxSizing = "border-box";
-      const box = this.getBoundingClientRect();
-      this.style.translate = `${bounds.left - box.left}px ${bounds.top - box.top}px`;
-      const transition = this.startViewTransition(() => {
-        this.setAttribute("style", destinationStyle);
-      });
-      await Promise.allSettled([transition.ready, transition.finished]);
-      // const transition = scope.startViewTransition(() => {
-      //   restore();
-      //   for (const element of styles.keys())
-      //     element.style.viewTransitionName = "match-element";
-      // });
-      // await Promise.allSettled([transition.ready, transition.finished]);
+    async arriveNew(old: Participant, destination: DOMRect) {
+      const destinationStyle = this.getAttribute("style");
+      const { bounds } = old;
+      const offsetX = bounds.left - destination.left + "px";
+      const offsetY = bounds.top - destination.top + "px";
+      const restore = () => {
+        if (destinationStyle === null) this.removeAttribute("style");
+        else this.setAttribute("style", destinationStyle);
+      };
+      const setOffsets = () => {
+        this.style.setProperty("--handoff-offset-x", offsetX);
+        this.style.setProperty("--handoff-offset-y", offsetY);
+      };
+      try {
+        if (getComputedStyle(this).display === "inline")
+          this.style.display = "inline-block";
+        Object.assign(this.style, old.styles, {
+          boxSizing: "border-box",
+          height: bounds.bottom - bounds.top + "px",
+          width: bounds.right - bounds.left + "px",
+        });
+        setOffsets();
+        const transition = this.startViewTransition(() => {
+          restore();
+          setOffsets();
+        });
+        await Promise.allSettled([transition.ready, transition.finished]);
+      } finally {
+        restore();
+      }
     }
 
     connectedCallback() {
@@ -140,15 +95,14 @@ export default function initializeHandoff() {
       if (!id) return;
       newElements.set(id, this);
       // HandoffElement.previews.get(id)?.();
-      // if (!oldElements.size) return;
-      // if (HandoffElement.scheduled) return;
-      // HandoffElement.scheduled = true;
-      const root = document.documentElement;
+      if (!oldElements.size || HandoffElement.scheduled) return;
+      HandoffElement.scheduled = true;
       // root.setAttribute("data-handoff-pending", "");
       // const prepare = () => {
       // root.removeAttribute("data-handoff-pending");
-      // void HandoffElement.arrive();
-      void this.arriveNew();
+      window.addEventListener("pagereveal", HandoffElement.arrive, {
+        once: true,
+      });
       // };
       // window.addEventListener("pagereveal", prepare, {
       //   once: true,

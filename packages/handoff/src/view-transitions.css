@@ -14,40 +14,18 @@ body {
   animation-duration: calc(var(--view-transition-duration-ms) * 1ms);
 }
 
-[data-handoff-fade-id]::view-transition-group(*) {
-  animation-duration: 100ms;
+[data-handoff-element]::view-transition-image-pair(root) {
+  animation-duration: calc(var(--view-transition-duration-ms) * 1ms);
+  animation-fill-mode: both;
+  animation-name: handoff;
 }
 
-@layer base {
-  :where([data-handoff-axis="block"]) {
-    display: block;
-  }
-}
-
-::view-transition-old(handoff) {
-  animation: rotate-out 0.3s 1 both linear;
-}
-
-::view-transition-new(handoff) {
-  animation: rotate-in 0.3s 0.3s 1 both linear;
-}
-
-@keyframes rotate-out {
+@keyframes handoff {
   from {
-    rotate: 0deg x;
+    translate: var(--handoff-offset-x) var(--handoff-offset-y);
   }
 
   to {
-    rotate: 90deg x;
-  }
-}
-
-@keyframes rotate-in {
-  from {
-    rotate: -90deg x;
-  }
-
-  to {
-    rotate: 0deg x;
+    translate: 0 0;
   }
 }
