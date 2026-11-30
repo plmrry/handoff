@@ -36,6 +36,27 @@ storage, or workers, and does not require the domains to be related.
 See the [handoff package README](./packages/handoff/README.md) for component props
 and the detailed lifecycle, and [AGENTS.md](./AGENTS.md) for project guidance.
 
+## Planned source-content handoff
+
+The [cross-domain data plan](./.planning/cross-domain-data.md) explores how to
+carry the source appearance into the destination transition. Its first proposed
+experiment adds the actual source label to each named rectangle in the URL
+fragment. The destination would render a temporary copy using that text and the
+shared logo, then transition to its own label and layout. For example, the old
+snapshot could show “Uniform & Co. ✦” and the new snapshot “Victor”.
+
+This is planned work. The current runtime sends rectangles only. The experiment
+should preserve compatibility with rectangle-only senders, distinguish missing
+text from an empty label, and clean up temporary content on completion, errors,
+and history restoration. Artwork IDs and bitmap payloads are later options when
+shared assets and text cannot reproduce the source appearance.
+
+Validation should begin with one same-tab click on a fresh destination visit and
+then repeat between actual unrelated HTTPS domains, including different viewport
+sizes and reduced motion. An iframe preview can display data while both documents
+are alive, but the subsequent top-level destination still needs its own payload.
+A persistent iframe shell retains the shell's origin in the address bar.
+
 ## Run the demo
 
 The pnpm workspace contains three independent Next.js apps and uses Node.js 26
@@ -44,8 +65,8 @@ HTTPS hostname and forwards requests to the corresponding Next.js server. These
 `.localhost` hostnames are development stand-ins for independent domains; the
 handoff mechanism does not depend on their shared suffix.
 
-- [Uniform](https://uniform.localhost/) uses backend port 4321 and serves the source header and the same-origin guide.
-- [Victor](https://victor.localhost/) uses backend port 4322 and serves the cross-origin destination and its guide.
+- [Uniform](https://uniform.localhost/) uses backend port 4321 and serves the signal catalogue.
+- [Victor](https://victor.localhost/) uses backend port 4322 and serves the editorial destination.
 - [Whiskey](https://whiskey.localhost/) uses backend port 4323 and links to Uniform and Victor.
 
 From the repository root, install the pinned pnpm version and start all three apps with Turborepo.
@@ -63,6 +84,5 @@ To start Victor on its own at the same Portless hostname, run `corepack pnpm --d
 ## Try the transitions
 
 - **Cross-domain handoff.** Use the site switcher to navigate between any pair of Uniform, Victor, and Whiskey. The shared logo and switcher labels participate through matching `viewTransitionName` values. Whiskey's radio menu uses `HandoffExit`. The custom runtime calls the browser APIs directly, without compatibility detection.
-- **Same-origin comparison.** Follow **Transition guide** in Uniform’s header or Catalogue menu. On wide screens the guide centers its header inside a 1448 px container. Eligible native navigations animate the shared logo and the guide reports whether the browser supplied a native view transition. This status measures the native same-origin transition, not the custom handoff. Native cross-document transitions require same-origin navigation; the custom handoff above implements the cross-domain experiment. See [CSS View Transitions Level 2](https://drafts.csswg.org/css-view-transitions-2/#navigation-can-trigger-a-cross-document-view-transition).
 
 The original standalone demo is archived in [`.archive/demo.mjs`](./.archive/demo.mjs).

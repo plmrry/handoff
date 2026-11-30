@@ -64,10 +64,29 @@
     not implemented as handoff transports.
 - [The stylesheet](./packages/handoff/handoff-styles.css) also enables native
   eligible same-origin transitions with `@view-transition { navigation: auto; }`.
-  - The guide's native transition status reports `pagereveal.viewTransition`;
-    it does not report custom handoff success.
   - The custom runtime uses browser APIs directly without compatibility checks.
     Preserve lifecycle guards and transition-error cleanup.
+
+## Planned experiments
+
+- Read [the cross-domain data plan](./.planning/cross-domain-data.md) before
+  changing the payload or arrival rendering. It describes proposals, not shipped
+  runtime behavior.
+- The next proposed experiment sends the actual source label alongside its named
+  rectangle in the URL fragment. The destination would render a temporary source
+  label for the old snapshot and reveal its own content in the update callback.
+  - Preserve rectangle-only arrivals from older senders and distinguish a missing
+    text field from an explicitly empty label.
+  - Preserve React-owned destination content and include temporary elements and
+    styles in lifecycle and transition-error cleanup.
+  - Use the shared logo artwork already shipped by both sites; artwork IDs and
+    bitmap payloads remain later options.
+- Evaluate a first-click, same-tab navigation on a fresh destination visit, then
+  repeat between actual unrelated HTTPS domains. Include changed source text,
+  different viewport sizes, missing and empty text fields, and reduced motion.
+- An iframe preview does not deliver data to a subsequent top-level document.
+  A persistent iframe shell keeps its own origin in the address bar and does not
+  satisfy the ordinary top-level navigation goal.
 
 ## Working in this repository
 

@@ -8,7 +8,7 @@ layout.
 
 ## Usage
 
-Render `HandoffHead` once inside the root layout's `<head>` on every participating
+Render `HandoffHead` once inside the root layout's `<body>` on every participating
 site. It imports the package stylesheet and installs `window.handoff` before
 React registers elements.
 
@@ -19,10 +19,10 @@ import type React from "react";
 export default function RootLayout(props: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
+      <body>
         <HandoffHead />
-      </head>
-      <body>{props.children}</body>
+        {props.children}
+      </body>
     </html>
   );
 }
@@ -62,8 +62,6 @@ export type Header = typeof Header;
 - [`HandoffHead`](./handoff-head.tsx), imported from `@package/handoff`:
   - Accepts no props.
   - Installs the runtime through an inline script and imports the stylesheet.
-  - Defines the demo's `native-transition-status` custom element, which reports
-    whether the browser supplied a view transition through `pagereveal`.
 - [`HandoffElement`](./handoff-element.tsx), imported from
   `@package/handoff/element`:
   - Requires `children` and `viewTransitionName`.
@@ -133,8 +131,7 @@ phases are separate transitions.
 The [stylesheet](./handoff-styles.css) also opts into eligible native navigation
 transitions with `@view-transition { navigation: auto; }`. Elements with a stable
 `viewTransitionName` can participate in those transitions. This is separate from
-the custom fragment-based handoff; a native status of `No` does not indicate that
-the custom handoff failed.
+the custom fragment-based handoff.
 
 The custom animation calls `document.startViewTransition()` and uses constructable
 stylesheets directly, without browser compatibility detection or an optional

@@ -11,6 +11,14 @@ export default defineConfig({
     typeAware: true,
     typeCheck: true,
   },
+  overrides: [
+    {
+      files: ["packages/handoff/handoff-head.tsx"],
+      rules: {
+        "nextjs/no-before-interactive-script-outside-document": "off",
+      },
+    },
+  ],
   plugins: [
     "eslint",
     "import",

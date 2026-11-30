@@ -1,3 +1,5 @@
+import { HANDOFF_HASH_PREFIX } from "./constants";
+
 type HandoffRectangle = {
   height: number;
   left: number;
@@ -303,6 +305,8 @@ export default function initializeHandoff(fragmentPrefix: string) {
   };
 }
 export type initializeHandoff = typeof initializeHandoff;
+
+export const handoffScript = `window.handoff = (${initializeHandoff.toString()})(${JSON.stringify(HANDOFF_HASH_PREFIX)});`;
 
 declare global {
   interface Window {
