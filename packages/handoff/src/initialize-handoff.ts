@@ -16,13 +16,15 @@ export default function initializeHandoff() {
   >;
   type HandoffMeasurement = {
     bounds?: HandoffBounds;
-    menu?: boolean;
     text?: string;
   } & HandoffStyles;
 
   type HandoffElementStyles = {
-    display?: string;
-  } & Omit<HandoffMeasurement, "menu" | "text">;
+    bounds: HandoffBounds;
+    display: string;
+    marginBottom: string;
+    marginRight: string;
+  } & HandoffStyles;
 
   const incomingMeasurements = new Map<string, HandoffMeasurement>();
   const hash = location.hash;
@@ -43,7 +45,6 @@ export default function initializeHandoff() {
           } = JSON.parse(value);
           bounds = payload.bounds;
           if (typeof payload.text === "string") measurement.text = payload.text;
-          if (payload.menu === true) measurement.menu = true;
           for (const property of transferableStyles) {
             const style = payload[property];
             if (typeof style === "string" && style.trim()) {
@@ -90,6 +91,37 @@ export default function initializeHandoff() {
 
   const elements = new Set<HTMLElement>();
   const unmatchedFades = new Map<string, Animation>();
+  const pendingVisibility = new Set<HTMLElement>();
+  let revealDeadline: number;
+
+  function hasVisualStyles(measurement: HandoffMeasurement) {
+    return (
+      measurement.bounds || transferableStyles.some((key) => measurement[key])
+    );
+  }
+
+  function revealElement(element: HTMLElement) {
+    if (!pendingVisibility.delete(element)) return;
+    element.removeAttribute("data-handoff-pending");
+    if (pendingVisibility.size) return;
+    clearTimeout(revealDeadline);
+    window.removeEventListener("pagehide", abandonArrival);
+  }
+
+  function abandonArrival() {
+    incomingMeasurements.clear();
+    for (const element of pendingVisibility) revealElement(element);
+  }
+
+  function stageElement(element: HTMLElement) {
+    if (!pendingVisibility.size) {
+      revealDeadline = window.setTimeout(abandonArrival, 250);
+      window.addEventListener("pagehide", abandonArrival, { once: true });
+    }
+    pendingVisibility.add(element);
+    element.classList.add("data-handoff-pending:invisible");
+    element.setAttribute("data-handoff-pending", "");
+  }
 
   function getTransitionDuration() {
     return Number(
@@ -112,10 +144,6 @@ export default function initializeHandoff() {
     });
   }
 
-  function isHandoffMenu(element: HTMLElement) {
-    return element.firstElementChild?.matches('button[aria-haspopup="menu"]');
-  }
-
   document.addEventListener("register-handoff-element", (event) => {
     if (event instanceof CustomEvent && event.detail instanceof HTMLElement) {
       elements.add(event.detail);
@@ -125,46 +153,31 @@ export default function initializeHandoff() {
   });
 
   function fadeUnmatchedElements() {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const renderedIds = new Set<string>();
+    if (!incomingMeasurements.size) return;
     const renderedElements = document.querySelectorAll<HTMLElement>(
       "[data-handoff-element][data-handoff-id]",
     );
+    const renderedIds = new Set(
+      Array.from(renderedElements, (element) => element.dataset.handoffId),
+    );
     const duration = getTransitionDuration();
 
-    for (const element of renderedElements) {
-      const { handoffId } = element.dataset;
-      if (!handoffId) continue;
-      renderedIds.add(handoffId);
-      if (incomingMeasurements.has(handoffId) || !isHandoffMenu(element))
-        continue;
-
-      element.animate(
-        { opacity: [0, 1] },
-        { duration, easing: "ease", fill: "backwards" },
-      );
-    }
-
-    for (const [
-      id,
-      { bounds, menu, text, ...styles },
-    ] of incomingMeasurements) {
+    for (const [id, { bounds, text, ...styles }] of incomingMeasurements) {
       if (renderedIds.has(id) || !bounds || !text?.trim()) continue;
 
       const preview = document.createElement("span");
+      preview.className =
+        "pointer-events-none flex items-center whitespace-nowrap select-none";
       preview.dataset.handoffFadeId = id;
-      preview.toggleAttribute("data-handoff-menu", menu === true);
       preview.setAttribute("aria-hidden", "true");
       preview.textContent = text;
       applyBounds(preview, bounds);
       Object.assign(preview.style, styles);
-      document.body.append(preview);
-
       const animation = preview.animate(
         { opacity: [1, 0] },
         { duration, easing: "ease", fill: "forwards" },
       );
+      document.body.append(preview);
       unmatchedFades.set(id, animation);
       const removePreview = () => {
         preview.remove();
@@ -184,32 +197,34 @@ export default function initializeHandoff() {
     }
   }
 
-  if (incomingMeasurements.size) {
-    const scheduleUnmatchedFades = () =>
-      requestAnimationFrame(fadeUnmatchedElements);
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", scheduleUnmatchedFades, {
-        once: true,
-      });
-    } else {
-      scheduleUnmatchedFades();
-    }
-  }
-
+  if (!window.customElements) return;
   if (!customElements.get("handoff-element")) {
     const pendingArrivals = new Set<HandoffElement>();
 
     function renderArrivals() {
-      const arrivals = [...pendingArrivals];
+      const arrivals = [...pendingArrivals].filter((element) =>
+        pendingVisibility.has(element),
+      );
+      if (arrivals.length && document.readyState === "loading") {
+        let lastNode: Node = document.documentElement;
+        while (lastNode.lastChild) lastNode = lastNode.lastChild;
+        if (arrivals.some((element) => element.contains(lastNode))) {
+          requestAnimationFrame(renderArrivals);
+          return;
+        }
+      }
       pendingArrivals.clear();
-      for (const element of arrivals) element.captureNewStyles();
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      for (const element of arrivals) element.transitionToNewStyles();
+      try {
+        for (const element of arrivals) element.captureNewStyles();
+        for (const element of arrivals) element.transitionToNewStyles();
+      } finally {
+        for (const element of arrivals) revealElement(element);
+      }
     }
 
     class HandoffElement extends HTMLSpanElement {
       newStyles?: HandoffElementStyles;
-      oldStyles?: HandoffElementStyles;
+      oldStyles?: Omit<HandoffMeasurement, "text">;
 
       constructor() {
         super();
@@ -223,6 +238,8 @@ export default function initializeHandoff() {
         const styles: HandoffElementStyles = {
           bounds: { bottom, left, right, top },
           display: computed.display,
+          marginBottom: computed.marginBottom,
+          marginRight: computed.marginRight,
         };
         for (const property of transferableStyles) {
           styles[property] = computed[property];
@@ -240,19 +257,56 @@ export default function initializeHandoff() {
           }),
         );
 
-        const measurement = incomingMeasurements.get(
-          this.dataset.handoffId ?? "",
-        );
-        if (!measurement || this.newStyles || pendingArrivals.has(this)) return;
+        const id = this.dataset.handoffId;
+        if (!id || !incomingMeasurements.size) return;
+        const measurement = incomingMeasurements.get(id);
+        if (
+          !measurement ||
+          !hasVisualStyles(measurement) ||
+          !("startViewTransition" in this) ||
+          typeof this.startViewTransition !== "function" ||
+          this.newStyles ||
+          pendingArrivals.has(this)
+        )
+          return;
 
-        const { menu: _menu, text: _text, ...styles } = measurement;
+        const { text: _text, ...styles } = measurement;
         this.oldStyles = styles;
+        stageElement(this);
         pendingArrivals.add(this);
         if (pendingArrivals.size !== 1) return;
         if (document.readyState === "loading") {
           requestAnimationFrame(renderArrivals);
         } else {
           queueMicrotask(renderArrivals);
+        }
+      }
+
+      prepareInlineScope() {
+        const baseline = document.createElement("span");
+        baseline.style.cssText =
+          "display:inline-block;width:0;height:0;vertical-align:baseline";
+        try {
+          this.after(baseline);
+          const lineBaseline = baseline.getBoundingClientRect().top;
+          this.append(baseline);
+          const textBaseline = baseline.getBoundingClientRect().top;
+          this.classList.add(
+            "data-handoff-inline-scope:inline-block",
+            "data-handoff-inline-scope:contain-layout",
+            "data-handoff-inline-scope:align-(--handoff-baseline,baseline)",
+          );
+          this.toggleAttribute("data-handoff-inline-scope", true);
+          const box = this.getBoundingClientRect();
+          const baselineOffset =
+            baseline.getBoundingClientRect().top - box.bottom;
+          this.style.setProperty(
+            "--handoff-baseline",
+            `${baselineOffset + lineBaseline - textBaseline}px`,
+          );
+          return box;
+        } finally {
+          baseline.remove();
         }
       }
 
@@ -269,66 +323,148 @@ export default function initializeHandoff() {
           return;
         }
 
-        const inlineStyles = this.getAttribute("style");
-        const setInlineStyles = (value: null | string) => {
+        const target = this.newStyles.bounds;
+        const fragments = this.getClientRects();
+        if (!fragments.length) return;
+        let width = target.right - target.left;
+        let height = target.bottom - target.top;
+        if (width <= 0 || height <= 0) return;
+
+        const inline = this.newStyles.display === "inline";
+        if (inline && fragments.length > 1) {
+          const source = this.oldStyles.bounds;
+          if (source && typeof this.animate === "function") {
+            this.animate(
+              {
+                left: [`${source.left - target.left}px`, "0px"],
+                position: ["relative", "relative"],
+                top: [`${source.top - target.top}px`, "0px"],
+              },
+              {
+                duration: getTransitionDuration(),
+                easing: "ease",
+                fill: "backwards",
+              },
+            );
+          }
+          revealElement(this);
+          return;
+        }
+        const original = this.getAttribute("style");
+        const restore = (value: null | string) => {
           if (value === null) this.removeAttribute("style");
           else this.setAttribute("style", value);
         };
-        const inlineScope = this.newStyles.display === "inline";
-        const display = this.style.display;
-        const displayPriority = this.style.getPropertyPriority("display");
-        if (inlineScope) this.style.display = "inline-block";
-        const destinationStyles = inlineScope
-          ? this.getAttribute("style")
-          : inlineStyles;
 
-        const { bounds, ...styles } = this.oldStyles;
-        if (bounds) applyBounds(this, bounds);
-        Object.assign(this.style, styles);
-        const oldPosition = inlineScope ? this.getBoundingClientRect() : bounds;
+        const clearInlineScope = () => {
+          this.removeAttribute("data-handoff-inline-scope");
+          this.style.removeProperty("--handoff-baseline");
+          if (original === null && !this.style.length)
+            this.removeAttribute("style");
+        };
 
         try {
-          const transition = scope.startViewTransition(() =>
-            setInlineStyles(destinationStyles),
-          );
-
-          void transition.ready
-            .then(() => {
-              if (!oldPosition || !this.isConnected) return;
-              const { left, top } = this.getBoundingClientRect();
-              const x = oldPosition.left - left;
-              const y = oldPosition.top - top;
-              if (x || y) {
-                this.animate(
-                  { translate: [`${x}px ${y}px`, "0px 0px"] },
-                  {
-                    duration: getTransitionDuration(),
-                    easing: "ease",
-                    pseudoElement: "::view-transition",
-                  },
-                );
-              }
-            })
-            .catch(() => {});
-
-          if (inlineScope) {
-            const restoreDisplay = () => {
-              this.style.setProperty("display", display, displayPriority);
-              if (inlineStyles === null && !this.style.length) {
-                this.removeAttribute("style");
-              }
-            };
-            void transition.finished.then(restoreDisplay, restoreDisplay);
+          if (inline) {
+            const box = this.prepareInlineScope();
+            width = box.width;
+            height = box.height;
           }
+          const destination = this.getAttribute("style");
+          const { bounds, ...typography } = this.oldStyles;
+          const source = bounds ?? target;
+          const sourceWidth = source.right - source.left;
+          const sourceHeight = source.bottom - source.top;
+          Object.assign(this.style, typography, {
+            boxSizing: "border-box",
+            marginBottom: `calc(${this.newStyles.marginBottom} + ${height - sourceHeight}px)`,
+            marginRight: `calc(${this.newStyles.marginRight} + ${width - sourceWidth}px)`,
+            maxHeight: `${sourceHeight}px`,
+            maxWidth: `${sourceWidth}px`,
+            minHeight: `${sourceHeight}px`,
+            minWidth: `${sourceWidth}px`,
+            translate: "none",
+          });
+
+          const box = this.getBoundingClientRect();
+          const x = source.left - box.left;
+          const y = source.top - box.top;
+          this.style.translate = `${x}px ${y}px`;
+          revealElement(this);
+
+          let staged = true;
+          let movement: Animation | undefined;
+          const restoreDestination = () => {
+            if (!staged) return;
+            staged = false;
+            restore(destination);
+          };
+          const transition = scope.startViewTransition(() => {
+            if (!staged) return;
+            restoreDestination();
+            if (!this.isConnected || typeof this.animate !== "function") return;
+            movement = this.animate(
+              {
+                translate: [
+                  `${source.left - target.left}px ${source.top - target.top}px`,
+                  "0px 0px",
+                ],
+              },
+              {
+                composite: "add",
+                duration: getTransitionDuration(),
+                easing: "ease",
+                fill: "both",
+              },
+            );
+            movement.pause();
+            movement.currentTime = 0;
+          });
+          const finish = () => {
+            restoreDestination();
+            movement?.cancel();
+            movement = undefined;
+            if (inline) clearInlineScope();
+            window.removeEventListener("pagehide", skip);
+          };
+          const skip = () => {
+            transition.skipTransition();
+            finish();
+          };
+          window.addEventListener("pagehide", skip, { once: true });
+          void transition.finished.then(finish, finish);
+          void transition.ready.then(() => movement?.play(), finish);
         } catch {
-          setInlineStyles(inlineStyles);
+          if (inline) clearInlineScope();
+          restore(original);
         }
       }
     }
 
-    customElements.define("handoff-element", HandoffElement, {
-      extends: "span",
-    });
+    try {
+      customElements.define("handoff-element", HandoffElement, {
+        extends: "span",
+      });
+    } catch {
+      return;
+    }
+  }
+
+  if (
+    incomingMeasurements.size &&
+    typeof Element.prototype.animate === "function"
+  ) {
+    const span = document.createElement("span", { is: "handoff-element" });
+    const constructor = customElements.get("handoff-element");
+    if (!constructor || !(span instanceof constructor)) return;
+    const scheduleUnmatchedFades = () =>
+      requestAnimationFrame(fadeUnmatchedElements);
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", scheduleUnmatchedFades, {
+        once: true,
+      });
+    } else {
+      scheduleUnmatchedFades();
+    }
   }
 
   if (!customElements.get("handoff-link")) {
@@ -380,10 +516,7 @@ export default function initializeHandoff() {
                 element.dataset.handoffTransferText === "false"
                   ? undefined
                   : element.textContent;
-              if (text?.trim()) {
-                measurement.text = text;
-                if (isHandoffMenu(element)) measurement.menu = true;
-              }
+              if (text?.trim()) measurement.text = text;
 
               const requestedStyles =
                 element.dataset.handoffTransferStyles?.split(" ");
@@ -421,13 +554,6 @@ export default function initializeHandoff() {
       },
       { extends: "a" },
     );
-  }
-
-  const root = document.documentElement;
-
-  function clearPending() {
-    delete root.dataset.handoffPending;
-    delete root.dataset.handoffFadePending;
   }
 
   window.addEventListener("pagereveal", () => {});

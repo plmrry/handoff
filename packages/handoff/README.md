@@ -7,9 +7,17 @@ matching elements and fades out labels that exist only on the source.
 
 ## Usage
 
-Render `HandoffHead` once in each site's root layout. It imports the
-package stylesheet and installs the runtime using an inline Next.js script
-with the `beforeInteractive` strategy. [Next.js Script documentation](https://nextjs.org/docs/app/api-reference/components/script#beforeinteractive)
+Register the handoff package's `src` directory in each site's Tailwind v4
+stylesheet so it generates the utilities for handoff elements and temporary
+previews. The demo apps use this path relative to their stylesheet.
+
+```css
+@source "../../../../packages/handoff/src";
+```
+
+Render `HandoffHead` once at the start of the root layout's body. It imports
+the package stylesheet and emits a native inline script so the browser
+registers the custom elements before parsing the header. [HandoffHead](./src/handoff-head.tsx)
 
 Pass a required `urls` array. The prerender rule matches anchors with
 `data-handoff-link` whose destinations match the supplied URLs.
@@ -74,8 +82,6 @@ wraps its label in a `HandoffElement`. [HandoffElement](./src/handoff-element.ts
 - Pass `transferAll` to send bounds, nonblank text, and all seven computed
   typography properties (`fontFamily`, `fontSize`, `fontStyle`, `fontWeight`,
   `letterSpacing`, `lineHeight`, and `textTransform`).
-- When sending text, the runtime adds `menu: true` if the wrapper's first
-  element child matches `button[aria-haspopup="menu"]`.
 
 ## Fragment format and navigation
 
@@ -101,24 +107,34 @@ bounds-only JSON and the older `top,left,bottom,right` coordinate string.
 
 ## What animates on arrival
 
-- **Matching ID.** Each connecting span looks up its incoming measurement.
-  The runtime captures the destination bounds and styles for the pending batch,
-  applies the incoming bounds and typography, then calls the span's
-  `startViewTransition()`. The update callback restores its destination styles,
-  and the scoped snapshot moves to its destination position. Both snapshots
-  use the destination's children. For example, a Whiskey-to-Victor handoff
-  shows “Victor” at Whiskey's starting position and in its incoming typography.
+- **Matching ID.** The runtime measures each batch of hidden spans in their
+  destination layout. It applies the incoming size and typography, adjusts the
+  margins to reserve each span's space, and reveals it at the source position.
+  Calling the span's `startViewTransition()` captures that appearance.
+  The update callback restores the destination styles and pauses an additive
+  translation on the span at time zero. This holds it at the source position for
+  the new snapshot too. When `transition.ready` resolves, the translation plays
+  to zero and the span reaches its measured destination. Both snapshots use the
+  destination's children, so a Whiskey-to-Victor handoff shows “Victor” in both.
+  A multiline inline label preserves its line breaks and animates only its
+  position when the sender provides bounds.
 - **Source-only ID.** An entry with bounds and nonblank text becomes a
   temporary, `aria-hidden` label at the incoming rectangle. The label uses the
-  transferred typography and fades out. The menu flag adds a CSS chevron.
+  transferred typography and fades out.
   A matching element registering late or a `pagehide` cancels the fade.
   Completion and cancellation both remove the temporary label.
-- **Destination-only menu.** On a handoff arrival, a destination wrapper whose
-  first element child is a menu trigger fades in if its ID is absent from the
-  payload. Other destination-only elements appear in their normal layout.
+- **Destination-only ID.** A span whose ID is absent from the payload appears
+  in its normal layout.
+
+Pending wrappers retain their layout boxes. If the HTML parser is still
+inside a matched span, the runtime waits another frame before measuring the
+batch. This gives streamed children, such as the logo SVG, time to supply the
+span's dimensions. If preparation exceeds 250 ms or a `pagehide` interrupts it,
+the runtime reveals the wrappers and discards the pending arrival. Later
+children appear in their normal positions.
 
 The stylesheet sets the unitless `--view-transition-duration-ms` to `800` for
-the scoped transitions and fades. Reduced motion skips both. Matched elements
+the scoped transitions and fades. Matched elements
 keep their normal appearance when the element-scoped API is unavailable. The
 unmatched fades run independently through the Web Animations API.
 [Transition styles](./src/view-transitions.css)

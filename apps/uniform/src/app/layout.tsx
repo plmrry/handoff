@@ -1,6 +1,6 @@
 import { fontsClassName } from "@packages/fonts";
 import HandoffHead from "@packages/handoff/handoff-head";
-import { sites } from "@packages/sites-nav";
+import sites from "@packages/sites";
 import type React from "react";
 import "./globals.css";
 

@@ -3,7 +3,7 @@ import HandoffLink from "@packages/handoff/handoff-link";
 import SharedHeader from "@packages/header";
 import { HeaderMenu, HeaderMenuLink } from "@packages/header/menu";
 import Logo from "@packages/logo";
-import SitesNav from "@packages/sites-nav";
+import sites from "@packages/sites";
 
 export default function Header() {
   return (
@@ -11,12 +11,11 @@ export default function Header() {
       <SharedHeader className="sticky inset-bs-0 z-20 border-be border-white/25 bg-black">
         <div className="flex min-h-16 flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2 text-xl font-normal tracking-tight sm:gap-x-5 sm:text-2xl">
           <span className="flex items-center gap-2 sm:gap-3">
-            <HandoffElement
-              className="grid size-8 shrink-0 place-items-center sm:size-9"
-              data-handoff-id="header-logo"
-            >
-              <Logo />
-            </HandoffElement>
+            <span className="grid size-8 shrink-0 place-items-center sm:size-9">
+              <HandoffElement data-handoff-id="header-logo">
+                <Logo />
+              </HandoffElement>
+            </span>
             <HandoffElement data-handoff-id="header-site-name" transferAll>
               Whiskey
             </HandoffElement>
@@ -25,50 +24,40 @@ export default function Header() {
             aria-label="Radio menu"
             className="flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-7"
           >
-            <HandoffElement
-              className="inline-flex"
-              data-handoff-id="header-menu-whiskey-tuner"
-              transferAll
-            >
+            <span className="inline-flex">
               <HeaderMenu className="z-50 font-sans" label="Tuner">
                 <HeaderMenuLink href="#">Night frequency</HeaderMenuLink>
                 <HeaderMenuLink href="#">Coastal relay</HeaderMenuLink>
                 <HeaderMenuLink href="#">Weather channel</HeaderMenuLink>
               </HeaderMenu>
-            </HandoffElement>
-            <HandoffElement
-              className="inline-flex"
-              data-handoff-id="header-menu-whiskey-stations"
-              transferAll
-            >
+            </span>
+            <span className="inline-flex">
               <HeaderMenu className="z-50 font-sans" label="Stations">
                 <HeaderMenuLink href="#">North station</HeaderMenuLink>
                 <HeaderMenuLink href="#">South station</HeaderMenuLink>
                 <HeaderMenuLink href="#">Local station</HeaderMenuLink>
               </HeaderMenu>
-            </HandoffElement>
-            <HandoffElement
-              className="inline-flex"
-              data-handoff-id="header-menu-whiskey-broadcasts"
-              transferAll
-            >
+            </span>
+            <span className="inline-flex">
               <HeaderMenu className="z-50 font-sans" label="Broadcasts">
                 <HeaderMenuLink href="#">Live sessions</HeaderMenuLink>
                 <HeaderMenuLink href="#">Upcoming shows</HeaderMenuLink>
                 <HeaderMenuLink href="#">Past recordings</HeaderMenuLink>
               </HeaderMenu>
-            </HandoffElement>
+            </span>
           </nav>
         </div>
       </SharedHeader>
-      <SitesNav className="flex h-24 items-center gap-2 border-be border-white/25 px-6 font-(family-name:--font-geist-serif-regular) text-2xl font-normal tracking-tight italic sm:gap-4 sm:px-10 sm:text-4xl lg:px-16">
-        {(site) =>
+      <HandoffElement
+        aria-label="Sites"
+        as="nav"
+        className="flex h-24 items-center gap-2 border-be border-white/25 px-6 font-(family-name:--font-geist-serif-regular) text-2xl font-normal tracking-tight italic sm:gap-4 sm:px-10 sm:text-4xl lg:px-16"
+        data-handoff-id="sites-nav"
+        transfer={{ bounds: true }}
+      >
+        {sites.map((site) =>
           site.name === "Whiskey" ? (
-            <span
-              aria-current="page"
-              className="px-3 py-2"
-              key={site.name}
-            >
+            <span aria-current="page" className="px-3 py-2" key={site.name}>
               <HandoffElement
                 className="items-[inherit] inline-flex gap-[inherit] underline decoration-wavy"
                 data-handoff-id={`site-nav-link-${site.name.toLowerCase()}`}
@@ -87,9 +76,9 @@ export default function Header() {
             >
               {site.name}
             </HandoffLink>
-          )
-        }
-      </SitesNav>
+          ),
+        )}
+      </HandoffElement>
     </>
   );
 }

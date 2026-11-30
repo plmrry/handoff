@@ -5,22 +5,3 @@
 ::view-transition-group(*) {
   animation-duration: calc(var(--view-transition-duration-ms) * 1ms);
 }
-
-[data-handoff-fade-id] {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  pointer-events: none;
-  user-select: none;
-  white-space: nowrap;
-}
-
-[data-handoff-fade-id][data-handoff-menu]::after {
-  width: 0.375rem;
-  height: 0.375rem;
-  flex: none;
-  border-inline-end: 1px solid currentColor;
-  border-block-end: 1px solid currentColor;
-  content: "";
-  transform: translateY(-1px) rotate(45deg);
-}

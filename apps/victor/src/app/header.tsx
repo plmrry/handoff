@@ -3,7 +3,7 @@ import HandoffLink from "@packages/handoff/handoff-link";
 import SharedHeader from "@packages/header";
 import { HeaderMenu, HeaderMenuLink } from "@packages/header/menu";
 import Logo from "@packages/logo";
-import SitesNav from "@packages/sites-nav";
+import sites from "@packages/sites";
 
 const menuClassName = "z-50 font-(family-name:--font-geist-mono)";
 
@@ -31,52 +31,42 @@ export default function Header(props: { guide?: boolean }) {
             aria-label="Victor navigation"
             className="flex items-center gap-7 text-xl/5 font-semibold"
           >
-            <HandoffElement
-              className="inline-flex"
-              data-handoff-id="header-menu-victor-sections"
-              transferAll
-            >
+            <span className="inline-flex">
               <HeaderMenu className={menuClassName} label="Sections">
                 <HeaderMenuLink href="#">Editorial desk</HeaderMenuLink>
                 <HeaderMenuLink href="#">Latest edition</HeaderMenuLink>
                 <HeaderMenuLink href="#">Correspondence</HeaderMenuLink>
               </HeaderMenu>
-            </HandoffElement>
-            <HandoffElement
-              className="inline-flex"
-              data-handoff-id="header-menu-victor-editions"
-              transferAll
-            >
+            </span>
+            <span className="inline-flex">
               <HeaderMenu className={menuClassName} label="Editions">
                 <HeaderMenuLink href="#">Morning edition</HeaderMenuLink>
                 <HeaderMenuLink href="#">Weekend edition</HeaderMenuLink>
                 <HeaderMenuLink href="#">Special reports</HeaderMenuLink>
               </HeaderMenu>
-            </HandoffElement>
-            <HandoffElement
-              className="inline-flex"
-              data-handoff-id="header-menu-victor-studio"
-              transferAll
-            >
+            </span>
+            <span className="inline-flex">
               <HeaderMenu className={menuClassName} label="Studio">
                 <HeaderMenuLink href="#">Projects</HeaderMenuLink>
                 <HeaderMenuLink href="#">People</HeaderMenuLink>
                 <HeaderMenuLink href="#">Contact</HeaderMenuLink>
               </HeaderMenu>
-            </HandoffElement>
+            </span>
           </nav>
         </div>
       </SharedHeader>
-      <SitesNav className="flex h-12 items-center gap-2 border-be border-white/25 px-6 font-(family-name:--font-geist-mono) text-xs font-black tracking-[0.3em] uppercase sm:gap-4">
-        {(site) =>
+      <HandoffElement
+        aria-label="Sites"
+        as="nav"
+        className="flex h-12 items-center gap-2 border-be border-white/25 px-6 font-(family-name:--font-geist-mono) text-xs font-black tracking-[0.3em] uppercase sm:gap-4"
+        data-handoff-id="sites-nav"
+        transfer={{ bounds: true }}
+      >
+        {sites.map((site) =>
           site.name === "Victor" ? (
-            <span
-              aria-current="page"
-              className="px-3 py-2"
-              key={site.name}
-            >
+            <span aria-current="page" className="px-3 py-2" key={site.name}>
               <HandoffElement
-                className="inline-flex items-[inherit] gap-[inherit] underline decoration-wavy"
+                className="items-[inherit] inline-flex gap-[inherit] underline decoration-wavy"
                 data-handoff-id={`site-nav-link-${site.name.toLowerCase()}`}
                 transferAll
               >
@@ -93,9 +83,9 @@ export default function Header(props: { guide?: boolean }) {
             >
               {site.name}
             </HandoffLink>
-          )
-        }
-      </SitesNav>
+          ),
+        )}
+      </HandoffElement>
     </>
   );
 }

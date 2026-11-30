@@ -7,9 +7,7 @@ const initializeHandoffScript = `(${initializeHandoff.toString()})();`;
 export default function HandoffHead(props: { urls: readonly string[] }) {
   return (
     <>
-      <Script id="handoff" strategy="beforeInteractive">
-        {initializeHandoffScript}
-      </Script>
+      <script id="handoff">{initializeHandoffScript}</script>
       {props.urls.length > 0 ? (
         <Script id="handoff-speculation-rules" type="speculationrules">
           {JSON.stringify({

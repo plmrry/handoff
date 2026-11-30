@@ -18,7 +18,7 @@
     "@packages/handoff": "workspace:*",
     "@packages/header": "workspace:*",
     "@packages/logo": "workspace:*",
-    "@packages/sites-nav": "workspace:*",
+    "@packages/sites": "workspace:*",
     "@vercel/config": "latest",
     "next": "canary",
     "react": "19",

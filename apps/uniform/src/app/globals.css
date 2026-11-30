@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
+@source "../../../../packages/handoff/src";
 @source "../../../../packages/header";
-@source "../../../../packages/sites-nav";
 
 @theme inline {
   --font-sans: var(--font-geist-sans);

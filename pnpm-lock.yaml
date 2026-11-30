@@ -291,9 +291,9 @@ importers:
       react-dom:
         specifier: '19'
         version: 19.3.1(react@19.3.1)
-      '@packages/sites-nav':
+      '@packages/sites':
         specifier: workspace:*
-        version: link:../../packages/sites-nav
+        version: link:../../packages/sites
     devDependencies:
       '@tailwindcss/postcss':
         specifier: latest
@@ -334,9 +334,9 @@ importers:
       react-dom:
         specifier: '19'
         version: 19.3.1(react@19.3.1)
-      '@packages/sites-nav':
+      '@packages/sites':
         specifier: workspace:*
-        version: link:../../packages/sites-nav
+        version: link:../../packages/sites
     devDependencies:
       '@tailwindcss/postcss':
         specifier: latest
@@ -389,9 +389,9 @@ importers:
       react-dom:
         specifier: '19'
         version: 19.3.1(react@19.3.1)
-      '@packages/sites-nav':
+      '@packages/sites':
         specifier: workspace:*
-        version: link:../../packages/sites-nav
+        version: link:../../packages/sites
     devDependencies:
       '@tailwindcss/postcss':
         specifier: latest
@@ -451,21 +451,7 @@ importers:
         specifier: '19'
         version: 19.3.1
 
-  packages/sites-nav:
-    dependencies:
-      react:
-        specifier: '19'
-        version: 19.3.1
-      react-dom:
-        specifier: '19'
-        version: 19.3.1(react@19.3.1)
-    devDependencies:
-      '@types/react':
-        specifier: '19'
-        version: 19.3.3
-      next:
-        specifier: canary
-        version: 16.5.0-canary.72(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+  packages/sites: {}
 
 packages:
 
