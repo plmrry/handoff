@@ -23,3 +23,31 @@ body {
     display: block;
   }
 }
+
+::view-transition-old(handoff) {
+  animation: rotate-out 0.3s 1 both linear;
+}
+
+::view-transition-new(handoff) {
+  animation: rotate-in 0.3s 0.3s 1 both linear;
+}
+
+@keyframes rotate-out {
+  from {
+    rotate: 0deg x;
+  }
+
+  to {
+    rotate: 90deg x;
+  }
+}
+
+@keyframes rotate-in {
+  from {
+    rotate: -90deg x;
+  }
+
+  to {
+    rotate: 0deg x;
+  }
+}
