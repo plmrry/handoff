@@ -24,7 +24,7 @@
     [the site switcher](./packages/sites-nav/index.tsx).
   - Shared transition behavior lives in [handoff](./packages/handoff/). Read its
     [README](./packages/handoff/README.md) for component usage and details.
-- [HandoffHead](./packages/handoff/src/handoff-head.tsx) initializes the runtime
+- [HandoffHead](./packages/handoff/src/handoff-head/handoff-head.tsx) initializes the runtime
   through an early inline script and imports the stylesheet.
 - [HandoffElement](./packages/handoff/src/handoff-element.tsx) sets the
   `viewTransitionName` on its DOM element.
@@ -34,13 +34,13 @@
   - Only innermost nested registered elements participate; disconnected elements
     are excluded.
 - [HandoffLink](./packages/handoff/src/handoff-link.tsx) wraps its label in a
-  registered span. It measures participants and performs
+  `<handoff-element>`. It measures participants and performs
   full document navigation.
   - Measurements contain viewport-relative `left`, `top`, `width`, and `height`.
   - They are encoded using `URLSearchParams` in a destination fragment beginning
     with `#__::handoff::&`. A payload replaces the destination's existing fragment.
   - Optional exit fades finish before `location.assign()` loads the destination.
-- [The destination runtime](./packages/handoff/src/handoff.ts) reads the fragment,
+- [The destination runtime](./packages/handoff/src/handoff-head/handoff-head-script.ts) reads the fragment,
   waits for visibility and element registration, and pairs elements by name.
   - It places destination elements at the incoming rectangles with translation
     and scaling, then calls `document.startViewTransition()` within the destination
@@ -61,7 +61,7 @@
     them. This is not a continuous native cross-document transition across domains.
   - Cookies, workers, snapshot payloads, iframe relays, and POST navigation are
     not implemented as handoff transports.
-- [The stylesheet](./packages/handoff/src/handoff-styles.css) also enables native
+- [The stylesheet](./packages/handoff/src/handoff-head/handoff-styles.css) also enables native
   eligible same-origin transitions with `@view-transition { navigation: auto; }`.
   - The custom runtime uses browser APIs directly without compatibility checks.
     Preserve lifecycle guards and transition-error cleanup.
@@ -89,7 +89,7 @@
 
 ## Working in this repository
 
-- Treat the active [handoff runtime](./packages/handoff/src/handoff.ts) and its exported
+- Treat the active [handoff runtime](./packages/handoff/src/handoff-head/handoff-head-script.ts) and its exported
   components as the source of truth. Treat files ending in `.<number>.ts` or
   `.<number>.tsx` as archived versions. Ignore them when explaining or updating
   the current implementation, and do not edit them.

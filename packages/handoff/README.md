@@ -13,7 +13,7 @@ site. It imports the package stylesheet and initializes the runtime before
 React registers elements.
 
 ```tsx
-import HandoffHead from "@package/handoff";
+import HandoffHead from "@package/handoff/handoff-head";
 import type React from "react";
 
 export default function RootLayout(props: { children: React.ReactNode }) {
@@ -33,9 +33,9 @@ Use `HandoffElement` for content that should move between pages, `HandoffExit` f
 content that should fade before leaving, and `HandoffLink` to start navigation.
 
 ```tsx
-import HandoffElement from "@package/handoff/element";
-import HandoffExit from "@package/handoff/exit";
-import HandoffLink from "@package/handoff/link";
+import HandoffElement from "@package/handoff/handoff-element";
+import HandoffExit from "@package/handoff/handoff-exit";
+import HandoffLink from "@package/handoff/handoff-link";
 
 export default function Header() {
   return (
@@ -55,20 +55,20 @@ export type Header = typeof Header;
 
 ## Components
 
-- [`HandoffHead`](./src/handoff-head.tsx), imported from `@package/handoff`:
+- [`HandoffHead`](./src/handoff-head/handoff-head.tsx), imported from `@package/handoff/handoff-head`:
   - Accepts no props.
   - Installs the runtime through an inline script and imports the stylesheet.
 - [`HandoffElement`](./src/handoff-element.tsx), imported from
-  `@package/handoff/element`:
+  `@package/handoff/handoff-element`:
   - Requires `children` and `viewTransitionName`.
-  - Accepts `as` (`"div"` or `"span"`, defaulting to `"div"`) and `className`.
+  - Renders a `<handoff-element>` and accepts `className`.
   - Sets the DOM element's CSS `view-transition-name`.
   - Use the same `viewTransitionName` on the source and destination to pair
     elements. It is both the registry key and the CSS name for native view
     transitions. Use a valid CSS custom identifier that is unique on each page,
     such as `header-logo` or `Victor`.
   - During a handoff, the runtime temporarily assigns generated snapshot names.
-- [`HandoffExit`](./src/handoff-exit.tsx), imported from `@package/handoff/exit`:
+- [`HandoffExit`](./src/handoff-exit.tsx), imported from `@package/handoff/handoff-exit`:
   - Requires only `children`.
   - Renders a `display: contents` wrapper so its children retain their layout in
     the parent.
@@ -78,11 +78,12 @@ export type Header = typeof Header;
     without rendered boxes are not selected for a fade.
   - Adds no shared-element registration, coordinates, or arrival animation.
     Shared elements explicitly nested inside it retain their own registration.
-- [`HandoffLink`](./src/handoff-link.tsx), imported from `@package/handoff/link`:
+- [`HandoffLink`](./src/handoff-link.tsx), imported from `@package/handoff/handoff-link`:
   - Requires `children`, a string `href`, and `viewTransitionName`.
   - Accepts `className` and `aria-current`.
-  - Wraps its children in a span with the required CSS `viewTransitionName`.
-  - Uses Next.js Link for navigation.
+  - Wraps its children in a `<handoff-element>` with the required CSS
+    `viewTransitionName`.
+  - Renders a `<handoff-link>` containing a native anchor for navigation.
 
 ## Navigation sequence
 
@@ -116,7 +117,7 @@ phases are separate transitions.
 
 ## Native transitions and runtime behavior
 
-The [stylesheet](./src/handoff-styles.css) also opts into eligible native navigation
+The [stylesheet](./src/handoff-head/handoff-styles.css) also opts into eligible native navigation
 transitions with `@view-transition { navigation: auto; }`. Elements with a stable
 `viewTransitionName` can participate in those transitions. This is separate from
 the custom fragment-based handoff.
@@ -129,8 +130,8 @@ measurements, rather than reloads or history navigations. Animation is suppresse
 while prerendering, when the document is hidden, or while leaving. Transition
 errors trigger cleanup; an exit transition error still allows navigation.
 
-The package also exports the initializer through `@package/handoff/handoff`, the
-fragment prefix through `@package/handoff/constants`, and its stylesheet through
-`@package/handoff/styles.css`. There is no public
+The package also exports the inline script through
+`@package/handoff/handoff-head-script` and its stylesheet through
+`@package/handoff/handoff-styles.css`. There is no public
 arrival-fade component; the runtime's arrival-fade attribute handling is separate
 from `HandoffExit`.

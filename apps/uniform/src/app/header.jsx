@@ -1,6 +1,6 @@
 import { GeistPixelGrid } from "@package/fonts/uniform";
-import HandoffElement from "@package/handoff/element";
-import HandoffLink from "@package/handoff/link";
+import HandoffElement from "@package/handoff/handoff-element";
+import HandoffLink from "@package/handoff/handoff-link";
 import SharedHeader from "@package/header";
 import { HeaderMenu, HeaderMenuLink } from "@package/header/menu";
 import Logo from "@package/logo";

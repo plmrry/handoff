@@ -1,6 +1,6 @@
-import HandoffElement from "@package/handoff/element";
-import HandoffExit from "@package/handoff/exit";
-import HandoffLink from "@package/handoff/link";
+import HandoffElement from "@package/handoff/handoff-element";
+import HandoffExit from "@package/handoff/handoff-exit";
+import HandoffLink from "@package/handoff/handoff-link";
 import SharedHeader from "@package/header";
 import { HeaderMenu, HeaderMenuLink } from "@package/header/menu";
 import Logo from "@package/logo";

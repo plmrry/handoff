@@ -4,13 +4,12 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/handoff-head.tsx",
-    "./constants": "./src/constants.ts",
-    "./element": "./src/handoff-element.tsx",
-    "./exit": "./src/handoff-exit.tsx",
-    "./handoff": "./src/handoff.ts",
-    "./link": "./src/handoff-link.tsx",
-    "./styles.css": "./src/handoff-styles.css"
+    "./handoff-head": "./src/handoff-head/handoff-head.tsx",
+    "./handoff-element": "./src/handoff-element.tsx",
+    "./handoff-exit": "./src/handoff-exit.tsx",
+    "./handoff-head-script": "./src/handoff-head/handoff-head-script.ts",
+    "./handoff-link": "./src/handoff-link.tsx",
+    "./handoff-styles.css": "./src/handoff-head/handoff-styles.css"
   },
   "scripts": {
     ".oxfmt": "oxfmt --write",

@@ -13,7 +13,7 @@ export default defineConfig({
   },
   overrides: [
     {
-      files: ["packages/handoff/src/handoff-head.tsx"],
+      files: ["packages/handoff/src/handoff-head/handoff-head.tsx"],
       rules: {
         "nextjs/no-before-interactive-script-outside-document": "off",
       },

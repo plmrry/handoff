@@ -1,14 +1,16 @@
-import "@package/handoff/styles.css";
+import "@package/handoff/handoff-styles.css";
 import Script from "next/script";
 import Debug from "./debug";
-import { handoffScript } from "./handoff";
+import initializeHandoff from "./initialize-handoff";
+
+const initializeHandoffScript = `(${initializeHandoff.toString()})();`;
 
 export default function HandoffHead() {
   return (
     <>
       <Debug />
       <Script id="handoff" strategy="beforeInteractive">
-        {handoffScript}
+        {initializeHandoffScript}
       </Script>
     </>
   );

@@ -1,5 +1,5 @@
 import { fontVariables } from "@package/fonts/whiskey";
-import HandoffHead from "@package/handoff";
+import HandoffHead from "@package/handoff/handoff-head";
 import type React from "react";
 import "./globals.css";
 
