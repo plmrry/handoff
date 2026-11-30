@@ -81,7 +81,6 @@ export default function initializeHandoff() {
   const cancelPreviews = new Map<string, () => void>();
   const pendingVisibility = new Set<HTMLElement>();
   let acceptingEntrances = incomingMeasurements.size > 0;
-  let revealDeadline: number;
 
   function hasVisualStyles(measurement: HandoffMeasurement) {
     return (
@@ -93,7 +92,6 @@ export default function initializeHandoff() {
     if (!pendingVisibility.delete(element)) return;
     element.removeAttribute("data-handoff-pending");
     if (pendingVisibility.size) return;
-    clearTimeout(revealDeadline);
     window.removeEventListener("pagehide", abandonArrival);
   }
 
@@ -105,7 +103,6 @@ export default function initializeHandoff() {
 
   function stageElement(element: HTMLElement) {
     if (!pendingVisibility.size) {
-      revealDeadline = window.setTimeout(abandonArrival, 250);
       window.addEventListener("pagehide", abandonArrival, { once: true });
     }
     pendingVisibility.add(element);

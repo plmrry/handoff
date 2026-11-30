@@ -1,15 +1,16 @@
 # Handoff
 
-`@packages/handoff` animates elements across full-page navigations between
-cooperating sites, including sites on unrelated domains. The source sends
-measurements in the destination URL fragment. The destination animates its own
-matching elements. In the demo, it also fades out the departing menu triggers and fades in the arriving triggers.
+`@packages/handoff` carries element measurements in the URL fragment on a
+same-tab navigation between cooperating sites. On the first click, the
+destination has what it needs to animate its own elements from the source
+positions. The demo uses three local HTTPS hosts. A first visit between
+unrelated production domains is a separate verification step. [Cross-domain data plan](../../.planning/cross-domain-data.md)
 
 ## Usage
 
 Register the handoff package's `src` directory in each site's Tailwind v4
 stylesheet so it generates the utilities for handoff elements and temporary
-previews. The demo apps use this path relative to their stylesheet.
+previews. The demo apps use this path relative to their stylesheet. [Tailwind source detection](https://tailwindcss.com/docs/detecting-classes-in-source-files#explicitly-registering-sources)
 
 ```css
 @source "../../../../packages/handoff/src";
@@ -21,8 +22,10 @@ inline script per document. The parser registers the custom elements before
 reaching the header. Client remounts reuse the installed runtime.
 [HandoffHead](./src/handoff-head.tsx) · [HandoffBootstrap](./src/handoff-bootstrap.tsx)
 
-Pass a required `urls` array. The prerender rule matches anchors with
-`data-handoff-link` whose destinations match the supplied URLs.
+The required `urls` array controls prerender hints. A nonempty array emits
+an immediate prerender rule for `a[data-handoff-link]` anchors whose `href`
+matches a supplied URL. Pass `urls={[]}` to use the handoff without a hint.
+The demo layouts pass all three site URLs.
 
 ```tsx
 import HandoffHead from "@packages/handoff/handoff-head";
@@ -41,7 +44,8 @@ export default function RootLayout(props: { children: React.ReactNode }) {
 export type RootLayout = typeof RootLayout;
 ```
 
-Give corresponding elements the same `data-handoff-id` on both sites. For
+Give each participant an explicit ID, unique on the page, and reuse that
+`data-handoff-id` for the corresponding element on the other sites. For
 example, Whiskey and Victor each render their own site name as
 `header-site-name`. Clicking a `HandoffLink` sends measurements for all
 eligible elements on the source page.
@@ -66,7 +70,7 @@ export default function Header() {
         suppressHydrationWarning
       >
         <HandoffElement
-          className="flex"
+          className="flex items-center *:flex *:items-center"
           data-handoff-id="sites-nav"
           transfer={{ bounds: true }}
         >
@@ -91,7 +95,7 @@ export type Header = typeof Header;
 `HandoffElement` renders a customized span. The Sites navigation uses a native
 `nav` as the transition scope and a flex handoff span for the resizing bar.
 `HandoffElement` accepts `children`, a required
-`data-handoff-id`, an optional `className`, and the transfer options below.
+`data-handoff-id`, optional `className` and `aria-label` props, and the transfer options below.
 `HandoffLink` takes `children`, `data-handoff-id`, the transfer options, and a
 required string `href`. It applies its optional `className` and `aria-current`
 to the anchor and wraps its label in a `HandoffElement` span. [HandoffElement](./src/handoff-element.tsx) · [HandoffLink](./src/handoff-link.tsx)
@@ -99,7 +103,8 @@ to the anchor and wraps its label in a `HandoffElement` span. [HandoffElement](.
 - Omit both transfer props to send viewport bounds and nonblank `textContent`.
 - Pass a `transfer` object to select individual fields. For example,
   `transfer={{ bounds: true, fontSize: true }}` sends geometry and computed
-  font size. Unspecified fields are omitted.
+  font size. A field is sent only when selected. An empty `transfer={{}}`
+  makes the element receive-only.
 - Pass `transferAll` to send bounds, nonblank text, and all seven computed
   typography properties (`fontFamily`, `fontSize`, `fontStyle`, `fontWeight`,
   `letterSpacing`, `lineHeight`, and `textTransform`).
@@ -132,17 +137,23 @@ bounds-only JSON and the older `top,left,bottom,right` coordinate string.
 
 ## What animates on arrival
 
-Use `data-handoff-scope` on an ancestor to group participants into one element-scoped transition. In the demo, the shared header is the scope for the hexagon and site name. The native Sites navigation is the `flow-root` scope for its resizing span and three labels. Both scope elements use `suppressHydrationWarning` because the runtime sets temporary attributes before React hydrates them. Without an explicit scope, the runtime looks above the outermost registered ancestor for a parent whose display is neither `inline` nor `contents`.
+Use `data-handoff-scope` on an ancestor to group participants. The nearest scope calls `Element.startViewTransition()` once for its pending batch. In the demo, the shared header groups the hexagon, site name, and arriving menu triggers. The native Sites navigation groups the resizing span and its three labels. Both scope elements use `suppressHydrationWarning` because the runtime sets temporary attributes before React hydrates them. Without an explicit scope, the runtime looks above the outermost participating element for a parent whose display is neither `inline` nor `contents`.
 
-- **Matched elements.** The runtime measures the destination boxes before changing layout and applies `view-transition-name: match-element` to each matched node. It stages the incoming size, position, and typography, reserving each leaf’s destination space with margins. The scope calls `Element.startViewTransition()` once for the batch. Its update callback restores the destination styles. The browser animates each named group from the staged appearance to the destination appearance. Both snapshots contain the destination children, so Whiskey → Victor shows “Victor” in both. A fragmented inline label keeps its line breaks and uses only the incoming position.
-- **Resizing navigation.** Make the bounds-only navigation the sole direct child of its scope, with registered labels inside it. The navigation and each label get separate snapshot groups. The live nav takes its destination size in the update callback. The scope’s transparent `::before` pseudo-element supplies the two wrapper heights. Its snapshot group, `handoff-flow-size`, animates in normal flow so the content below tracks the visible bottom border.
-- **Source-only ID.** An entry with bounds and nonblank text becomes a temporary, `aria-hidden` preview at the incoming rectangle, styled with the transferred typography. For a `header-menu-<site>-<menu>` ID, the demo’s menu stylesheet draws the same chevron beside the preview text as it does on the live trigger. The preview fades out in its own element-scoped transition. It is removed when the transition finishes or fails. A late match or `pagehide` cancels and removes it.
-- **Destination-only ID.** On a valid handoff, a registered participant whose ID is absent from the payload fades in at its final position within its element-scoped transition. The demo’s three menu triggers use site-specific IDs and `transferAll`, so they enter this way on every site switch. Base UI handles their popups and items. Direct visits show all participants immediately. A destination-only participant added after `DOMContentLoaded` also appears immediately.
+- **Matched elements.** The runtime measures the destination boxes in a scope before staging its participants. For a match with bounds or typography, it assigns `view-transition-name: match-element`, applies the incoming fields, and restores the destination styles in the update callback. Both snapshots contain the destination children, so the site name on Whiskey → Victor reads “Victor” throughout. A text-only match appears immediately. A fragmented inline label keeps its destination line breaks and typography and uses only the incoming position.
+- **Resizing navigation.** Make the bounds-only bar the sole direct child of a `flow-root` scope, with registered labels inside the bar. The bar and each label get separate snapshot groups. The bar returns to its destination size in the update callback. The scope’s transparent `::before` pseudo-element captures its two heights. Its snapshot group, `handoff-flow-size`, animates in normal flow so the content below follows the moving bottom border.
+- **Destination-only ID.** On a handoff, a participant whose ID is absent from the payload stays hidden during the scope’s old capture. In the update callback it becomes visible and gets its own named group, which fades in at its final position. The demo’s three arriving menu triggers enter with the header’s transition. Each trigger has a site-specific ID and uses `transferAll`. Its Base UI popup and items render in a portal outside the handoff.
+- **Source-only ID.** If an ID is still missing from the destination at `DOMContentLoaded`, its incoming bounds and nonblank text can create a temporary, `aria-hidden` preview. The runtime positions the preview at the incoming rectangle, applies any transferred typography, and fades the label out in the preview’s own element-scoped transition. The demo’s menu stylesheet draws the live trigger’s chevron on `header-menu-<site>-<menu>` previews, so it fades with the label. Completion, failure, a late match, or `pagehide` removes the preview. [Menu styles](../header/menu.css)
 
-Pending participants retain their layout boxes. Place a hidden `<span is="handoff-ready">` immediately after each scope. Its connection starts that scope’s transition as soon as its markup is complete. At `DOMContentLoaded`, any pending scopes without a marker start and source-only previews begin fading. If preparation exceeds 250 ms or a `pagehide` interrupts it,
-the runtime reveals the wrappers and discards the pending arrival. Later
-children appear in their normal positions.
+Place a hidden `<span is="handoff-ready">` immediately after each scope.
+When the marker connects, it starts the previous sibling’s pending batch.
+Until then, pending participants stay hidden but retain their layout boxes.
+At `DOMContentLoaded`, the runtime starts any remaining scopes, checks for
+source-only previews, and stops accepting destination-only entrances. A
+destination-only element added later appears immediately. A late match can
+still use its incoming bounds or typography. If `pagehide` interrupts
+preparation, the runtime reveals pending participants and discards that arrival.
 
 The stylesheet sets the unitless `--view-transition-duration-ms` to `800`.
-All animations use `Element.startViewTransition()`. Browsers without this API
-show the ordinary destination page. [Transition styles](./src/view-transitions.css) · [Element-scoped view transitions](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using_element-scoped)
+Direct visits show the ordinary page immediately. The animation requires
+customized built-in elements and `Element.startViewTransition()`. Browsers
+without those capabilities still display the destination page. [Transition styles](./src/view-transitions.css) · [Element-scoped view transitions](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using_element-scoped)

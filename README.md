@@ -16,7 +16,7 @@ From the repository root, install the pinned pnpm version and start all three ap
 
 ```sh
 corepack install
-corepack pnpm install
+corepack pnpm install --frozen-lockfile
 corepack pnpm dev
 ```
 
@@ -26,16 +26,19 @@ To start Victor on its own at the same Portless hostname, run `corepack pnpm --d
 
 ## What to look for
 
-Open Uniform and click **Victor** in the site switcher. The two headers use `header-site-name` for their respective names. On arrival, “Victor” starts in the position and typography of “Uniform”, then settles into Victor’s layout. Both snapshots show “Victor”. The switcher shrinks from Uniform’s 4 rem height to Victor’s 3 rem height, moving its bottom border and the content below. The three labels move inside the resizing bar. Uniform’s “Catalogue”, “Resources”, and “Community” labels and chevrons fade out where they appeared on Uniform. Victor’s “Sections”, “Editions”, and “Studio” triggers fade in at their final positions. Open Victor directly and the triggers appear immediately.
+Open Uniform and click **Victor** in the site switcher. In a browser with customized built-in elements and element-scoped view transitions, look for three changes.
+
+- **Site name and hexagon.** “Victor” starts at the position of “Uniform”, using Uniform’s typography, then settles beside the hexagon in Victor’s header. Both snapshots read “Victor”.
+- **Sites bar.** The bar shrinks from 4 rem to 3 rem. Its three labels move independently, and the page content follows its bottom border. Continue to Whiskey to see the bar expand to 6 rem and the labels change to italic serif.
+- **Menus.** Uniform’s “Catalogue”, “Resources”, and “Community” labels and chevrons fade out at their old positions. Victor’s “Sections”, “Editions”, and “Studio” triggers fade in where they belong. Open Victor directly to see its menus immediately.
 
 ## How the handoff works
 
-1. Each root layout renders `HandoffHead` at the start of its body. `HandoffElement` registers a span under an app-supplied ID. The Sites navigation landmark acts as the transition scope for the resizing bar and its labels. `HandoffLink` renders an anchor with a registered label.
-2. On click, the link collects viewport bounds, nonblank text, and computed typography according to each participant’s transfer options. It measures connected innermost participants and includes their container when it explicitly transfers only bounds. The bar sends its `sites-nav` rectangle and each label sends its own entry. Each nonempty measurement becomes a URL-encoded ID and JSON value in a fragment beginning with `#__::handoff::`. The payload replaces the destination fragment. The link clears the departing page’s handoff fragment from its current history entry, then calls `location.assign()`. All handoff animation runs in that new document.
-3. The destination reads the fragment and leaves it in the URL, measures its final layout, and stages the matched elements at their incoming positions. The shared header and the Sites navigation landmark each call `Element.startViewTransition()`. Inside each scope, `view-transition-name: match-element` gives every participant its own snapshot group. The update callback restores the destination styles, and the browser animates the groups between the two layouts.
-4. The Sites navigation takes its final height in the callback. The browser animates the bar and its three labels independently. The wrapper’s transparent `::before` provides a sizing group that changes height in normal flow so the page content follows the bar’s visible bottom border.
-5. An incoming ID with bounds and nonblank text but no destination match gets a temporary label that fades out in its own element-scoped transition. For a menu trigger, the preview includes the chevron. The arriving site’s triggers fade in place through an element-scoped transition. Base UI handles their popups and menu items. The default duration is 800 ms. Browsers without element-scoped transitions show the ordinary destination page.
+1. **Send measurements on click.** A `HandoffLink` measures the registered elements on the departing page. The logo sends its rectangle, the site name and labels send their bounds, text, and typography, and the Sites bar sends just its bounds. The link writes the encoded entries into the destination fragment after `#__::handoff::`, clears any handoff fragment from the departing history entry, and calls `location.assign()`.
+2. **Prepare each scope as its HTML arrives.** The destination’s `HandoffHead` emits a native inline script that reads the fragment and leaves it in the URL. Participating spans register as the parser reaches them. A hidden `handoff-ready` span immediately after the header and another after the Sites navigation tell the runtime when it can measure each complete scope. Until then, pending spans stay hidden but occupy their layout boxes.
+3. **Animate the destination document.** Each scope calls `Element.startViewTransition()` once. For the old snapshot, matched elements use the incoming geometry and typography. The callback restores their destination styles and includes the arriving menu triggers in the new snapshot. The Sites bar and its three labels each get a snapshot group. A transparent `::before` on the navigation scope supplies an animated height in normal flow.
+4. **Fade the departed labels.** At the end of parsing, the runtime starts any remaining scopes and creates temporary previews for incoming IDs with bounds, nonblank text, and no destination element. Each preview fades out in its own transition. The demo’s menu stylesheet draws the chevrons. The default animation duration is 800 ms. Browsers without element-scoped transitions show the ordinary destination page.
 
-The [package README](./packages/handoff/README.md) documents the transfer props and fragment format. The [planning notes](./.planning/cross-domain-data.md) describe the remaining experiment of showing the actual outgoing text in a matched element’s old snapshot. Contributor guidance lives in [AGENTS.md](./AGENTS.md).
+For component examples and the fragment format, see the [handoff package README](./packages/handoff/README.md). The next rendering experiment is to show the outgoing text in a matched element’s old snapshot. The planning notes cover that experiment and how to measure the first visible frame. [Cross-domain data plan](./.planning/cross-domain-data.md) · [First-frame timing notes](./.planning/astra-advice.md) · [Contributor guidance](./AGENTS.md)
 
 The original experiment was inspired by the different header layouts on [Vercel Workflows](https://vercel.com/docs/workflows) and the [Workflow SDK AI guide](https://workflow-sdk.dev/docs/ai).

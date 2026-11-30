@@ -2,3 +2,4 @@
 *.*.ts
 *.*.css
 !/debug-elements.d.ts
+!*.simple.ts

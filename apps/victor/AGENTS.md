@@ -1,3 +1,10 @@
+# Victor
+
+- Portless serves [Victor](https://victor.localhost/) from app port `4322`. The [root README](../../README.md) covers starting all three sites.
+- The [root layout](./src/app/layout.tsx) renders `HandoffHead` first in the body and passes every URL from the [shared site list](../../packages/sites/index.ts). The [home page](./src/app/page.tsx) renders the header before the signal-flag content.
+- The [app header](./src/app/header.tsx) owns the layout and menu labels. The sticky header uses Geist Mono and offsets the logo and site name from the left edge. Keep the Sections, Editions, and Studio trigger IDs under `header-menu-victor-*`. The 3rem Sites row uses small, widely spaced uppercase labels.
+- Keep a hidden `handoff-ready` span immediately after the shared header and another immediately after the Sites landmark. Each marker starts its preceding scope when the parser reaches it. The Sites landmark has one direct child, the bounds-only `sites-nav` span. Its Victor item carries `aria-current="page"` and the other two items use `HandoffLink`. See the [repository guidance](../../AGENTS.md) for the shared IDs and transfer fields.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

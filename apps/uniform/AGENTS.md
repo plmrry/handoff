@@ -1,3 +1,10 @@
+# Uniform
+
+- Portless serves [Uniform](https://uniform.localhost/) from app port `4321`. The [root README](../../README.md) covers starting all three sites.
+- The [root layout](./src/app/layout.tsx) renders `HandoffHead` first in the body and passes every URL from the [shared site list](../../packages/sites/index.ts). The [home page](./src/app/page.tsx) renders the header before the signal-flag content.
+- The [app header](./src/app/header.tsx) owns the layout and menu labels. The sticky header uses Geist Pixel Grid. Keep the Catalogue, Resources, and Community trigger IDs under `header-menu-uniform-*`. The 4rem Sites row uses uppercase Geist Pixel labels.
+- Keep a hidden `handoff-ready` span immediately after the shared header and another immediately after the Sites landmark. Each marker starts its preceding scope when the parser reaches it. The Sites landmark has one direct child, the bounds-only `sites-nav` span. Its Uniform item carries `aria-current="page"` and the other two items use `HandoffLink`. See the [repository guidance](../../AGENTS.md) for the shared IDs and transfer fields.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
