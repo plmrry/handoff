@@ -18,14 +18,32 @@ body {
   animation-duration: calc(var(--view-transition-duration-ms) * 1ms);
   animation-fill-mode: both;
   animation-name: handoff;
+  transform-origin: top left;
 }
 
 @keyframes handoff {
   from {
-    translate: var(--handoff-offset-x) var(--handoff-offset-y);
+    scale: var(--handoff-scale);
+    translate: var(--handoff-translate);
   }
 
   to {
+    scale: 1;
     translate: 0 0;
   }
+}
+
+[data-handoff-capture] {
+  color: transparent;
+}
+
+[data-handoff-capture] > :not([data-handoff-capture-label]) {
+  visibility: hidden;
+}
+
+[data-handoff-capture-label] {
+  position: absolute;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+  white-space: nowrap;
 }

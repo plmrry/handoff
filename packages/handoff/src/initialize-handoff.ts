@@ -47,8 +47,6 @@ export default function initializeHandoff() {
   const newElements = new Map<string, HandoffElement>();
 
   class HandoffElement extends HTMLSpanElement {
-    static previews = new Map<string, () => void>();
-    static scheduled = false;
     get axis() {
       const axis = this.dataset.handoffAxis;
       return axis === "block" || axis === "inline" ? axis : undefined;
@@ -58,31 +56,41 @@ export default function initializeHandoff() {
       return this.dataset.handoffId ?? this.id;
     }
 
-    async arriveNew(old: Participant, destination: DOMRect) {
+    async arriveNew() {
+      const old = oldElements.get(this.handoffId);
+      if (!old?.bounds || (old.axis && old.axis !== this.axis)) return;
+      const destination = this.getBoundingClientRect();
+      if (!destination.width || !destination.height) return;
       const destinationStyle = this.getAttribute("style");
       const { bounds } = old;
-      const offsetX = bounds.left - destination.left + "px";
-      const offsetY = bounds.top - destination.top + "px";
+      const translate = `${bounds.left - destination.left}px ${bounds.top - destination.top}px`;
+      const scale = `${(bounds.right - bounds.left) / destination.width} ${(bounds.bottom - bounds.top) / destination.height}`;
+      const label = document.createElement("span");
       const restore = () => {
+        label.remove();
+        this.removeAttribute("data-handoff-capture");
         if (destinationStyle === null) this.removeAttribute("style");
         else this.setAttribute("style", destinationStyle);
       };
-      const setOffsets = () => {
-        this.style.setProperty("--handoff-offset-x", offsetX);
-        this.style.setProperty("--handoff-offset-y", offsetY);
+      const setGeometry = () => {
+        this.style.setProperty("--handoff-translate", translate);
+        this.style.setProperty("--handoff-scale", scale);
       };
       try {
-        if (getComputedStyle(this).display === "inline")
-          this.style.display = "inline-block";
-        Object.assign(this.style, old.styles, {
-          boxSizing: "border-box",
-          height: bounds.bottom - bounds.top + "px",
-          width: bounds.right - bounds.left + "px",
-        });
-        setOffsets();
+        if (old.text && Object.keys(old.styles).length) {
+          const computed = getComputedStyle(this);
+          label.textContent = this.textContent?.trim() ?? "";
+          label.setAttribute("aria-hidden", "true");
+          label.setAttribute("data-handoff-capture-label", "");
+          Object.assign(label.style, { color: computed.color }, old.styles);
+          if (computed.position === "static") this.style.position = "relative";
+          this.setAttribute("data-handoff-capture", "");
+          this.append(label);
+        }
+        setGeometry();
         const transition = this.startViewTransition(() => {
           restore();
-          setOffsets();
+          setGeometry();
         });
         await Promise.allSettled([transition.ready, transition.finished]);
       } finally {
@@ -94,19 +102,7 @@ export default function initializeHandoff() {
       const id = this.handoffId;
       if (!id) return;
       newElements.set(id, this);
-      // HandoffElement.previews.get(id)?.();
-      if (!oldElements.size || HandoffElement.scheduled) return;
-      HandoffElement.scheduled = true;
-      // root.setAttribute("data-handoff-pending", "");
-      // const prepare = () => {
-      // root.removeAttribute("data-handoff-pending");
-      window.addEventListener("pagereveal", HandoffElement.arrive, {
-        once: true,
-      });
-      // };
-      // window.addEventListener("pagereveal", prepare, {
-      //   once: true,
-      // });
+      void this.arriveNew();
     }
     disconnectedCallback() {
       const id = this.handoffId;
