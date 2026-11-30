@@ -1,5 +1,6 @@
 :root {
   --view-transition-duration-ms: 800;
+  --view-transition-fade-out-duration-ms: 200;
 }
 
 @layer base {
@@ -58,9 +59,12 @@
   view-transition-name: handoff;
 }
 
-[data-handoff-element]::view-transition-group(handoff),
-[data-handoff-fade-id]::view-transition-group(handoff) {
+[data-handoff-element]::view-transition-group(handoff) {
   animation-duration: calc(var(--view-transition-duration-ms) * 1ms);
+}
+
+[data-handoff-fade-id]::view-transition-group(handoff) {
+  animation-duration: calc(var(--view-transition-fade-out-duration-ms) * 1ms);
 }
 
 [data-handoff-phase]::view-transition {
