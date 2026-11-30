@@ -59,10 +59,10 @@ export type Header = typeof Header;
 
 ## Components
 
-- [`HandoffHead`](./handoff-head.tsx), imported from `@package/handoff`:
+- [`HandoffHead`](./src/handoff-head.tsx), imported from `@package/handoff`:
   - Accepts no props.
   - Installs the runtime through an inline script and imports the stylesheet.
-- [`HandoffElement`](./handoff-element.tsx), imported from
+- [`HandoffElement`](./src/handoff-element.tsx), imported from
   `@package/handoff/element`:
   - Requires `children` and `viewTransitionName`.
   - Accepts `as` (`"div"` or `"span"`, defaulting to `"div"`) and `className`.
@@ -73,7 +73,7 @@ export type Header = typeof Header;
     transitions. Use a valid CSS custom identifier that is unique on each page,
     such as `header-logo` or `Victor`.
   - During a handoff, the runtime temporarily assigns generated snapshot names.
-- [`HandoffExit`](./handoff-exit.tsx), imported from `@package/handoff/exit`:
+- [`HandoffExit`](./src/handoff-exit.tsx), imported from `@package/handoff/exit`:
   - Requires only `children`.
   - Renders a `display: contents` wrapper so its children retain their layout in
     the parent.
@@ -83,7 +83,7 @@ export type Header = typeof Header;
     without rendered boxes are not selected for a fade.
   - Adds no shared-element registration, coordinates, or arrival animation.
     Shared elements explicitly nested inside it retain their own registration.
-- [`HandoffLink`](./handoff-link.tsx), imported from `@package/handoff/link`:
+- [`HandoffLink`](./src/handoff-link.tsx), imported from `@package/handoff/link`:
   - Requires `children`, a string `href`, and `viewTransitionName`.
   - Accepts `handoff`, `className`, and `aria-current`.
   - Enable interception with `handoff={true}`. Without it, the component retains
@@ -128,7 +128,7 @@ phases are separate transitions.
 
 ## Native transitions and runtime behavior
 
-The [stylesheet](./handoff-styles.css) also opts into eligible native navigation
+The [stylesheet](./src/handoff-styles.css) also opts into eligible native navigation
 transitions with `@view-transition { navigation: auto; }`. Elements with a stable
 `viewTransitionName` can participate in those transitions. This is separate from
 the custom fragment-based handoff.

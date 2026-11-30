@@ -24,24 +24,24 @@
     [the site switcher](./packages/sites-nav/index.tsx).
   - Shared transition behavior lives in [handoff](./packages/handoff/). Read its
     [README](./packages/handoff/README.md) for component usage and details.
-- [HandoffHead](./packages/handoff/handoff-head.tsx) installs `window.handoff`
+- [HandoffHead](./packages/handoff/src/handoff-head.tsx) installs `window.handoff`
   through an early inline script in each app's document head and imports the
   stylesheet.
-- [HandoffElement](./packages/handoff/handoff-element.tsx) registers its DOM
-  element through [a callback-ref hook](./packages/handoff/use-handoff-element.ts).
+- [HandoffElement](./packages/handoff/src/handoff-element.tsx) registers its DOM
+  element through [a callback-ref hook](./packages/handoff/src/use-handoff-element.ts).
   - `viewTransitionName` is required and is the registry key and stable CSS name.
     Match names between sites and keep them unique within each document.
   - Do not add `transitionKey` or a fallback to `href`.
   - Only innermost nested registered elements participate; disconnected elements
     are excluded.
-- [HandoffLink](./packages/handoff/handoff-link.tsx) wraps its label in a
+- [HandoffLink](./packages/handoff/src/handoff-link.tsx) wraps its label in a
   registered span. With `handoff={true}`, it measures participants and performs
   full document navigation.
   - Measurements contain viewport-relative `left`, `top`, `width`, and `height`.
   - They are encoded using `URLSearchParams` in a destination fragment beginning
     with `#__::handoff::&`. A payload replaces the destination's existing fragment.
   - Optional exit fades finish before `location.assign()` loads the destination.
-- [The destination runtime](./packages/handoff/handoff.ts) reads the fragment,
+- [The destination runtime](./packages/handoff/src/handoff.ts) reads the fragment,
   waits for visibility and element registration, and pairs elements by name.
   - It places destination elements at the incoming rectangles with translation
     and scaling, then calls `document.startViewTransition()` within the destination
@@ -50,7 +50,7 @@
     styles and its adopted stylesheet.
   - Arrival runs for fresh document navigation. Lifecycle handling prevents stale
     work during departure, prerendering, and back/forward-cache restoration.
-- [HandoffExit](./packages/handoff/handoff-exit.tsx) uses a `display: contents`
+- [HandoffExit](./packages/handoff/src/handoff-exit.tsx) uses a `display: contents`
   wrapper to fade its visible direct DOM children and their descendants over
   240 ms before departure.
   - It adds no registration, geometry, or arrival animation. Explicitly nested
@@ -62,7 +62,7 @@
     them. This is not a continuous native cross-document transition across domains.
   - Cookies, workers, snapshot payloads, iframe relays, and POST navigation are
     not implemented as handoff transports.
-- [The stylesheet](./packages/handoff/handoff-styles.css) also enables native
+- [The stylesheet](./packages/handoff/src/handoff-styles.css) also enables native
   eligible same-origin transitions with `@view-transition { navigation: auto; }`.
   - The custom runtime uses browser APIs directly without compatibility checks.
     Preserve lifecycle guards and transition-error cleanup.
@@ -90,7 +90,7 @@
 
 ## Working in this repository
 
-- Treat the active [handoff runtime](./packages/handoff/handoff.ts) and its exported
+- Treat the active [handoff runtime](./packages/handoff/src/handoff.ts) and its exported
   components as the source of truth. Ignore `handoff.v1.ts` when explaining or
   updating the current implementation.
 - Read applicable app-level agent instructions before editing an app.
