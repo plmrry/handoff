@@ -96,13 +96,13 @@ export default function initializeHandoff() {
   const cancelTransitions = new Set<() => void>();
 
   function runArrival(
-    element: HandoffElement,
-    update: () => void,
-    cleanup: () => void,
+    element: Pick<HandoffElement, "startViewTransition">,
+    update?: () => void,
+    cleanup?: () => void,
   ) {
     let transition: ViewTransition | undefined;
     const finish = () => {
-      if (cancelTransitions.delete(cancel)) cleanup();
+      if (cancelTransitions.delete(cancel)) cleanup?.();
     };
     const cancel = () => {
       finish();
@@ -111,10 +111,11 @@ export default function initializeHandoff() {
     cancelTransitions.add(cancel);
     try {
       transition = element.startViewTransition(() => {
-        if (cancelTransitions.has(cancel)) update();
+        if (cancelTransitions.has(cancel)) update?.();
       });
       void transition.ready.catch(() => {});
       void transition.finished.then(finish, finish);
+      return transition;
     } catch {
       finish();
     }
@@ -376,6 +377,24 @@ export default function initializeHandoff() {
     }
   }
 
+  window.addEventListener("pagehide", () => {
+    for (const cancel of cancelTransitions) cancel();
+  });
+  const [navigation] = performance.getEntriesByType(
+    "navigation",
+  ) as PerformanceNavigationTiming[];
+  window.addEventListener("pageshow", (event) => {
+    if (
+      (!event.persisted && navigation?.type !== "back_forward") ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    const body = document.body as HTMLElement &
+      Pick<HandoffElement, "startViewTransition">;
+    if (typeof body.startViewTransition !== "function") return;
+    runArrival(body)?.types.add("handoff-restore");
+  });
+
   if (
     oldElements.size &&
     typeof HandoffElement.prototype.startViewTransition === "function"
@@ -384,7 +403,6 @@ export default function initializeHandoff() {
       "pagehide",
       () => {
         oldElements.clear();
-        for (const cancel of cancelTransitions) cancel();
         for (const element of document.querySelectorAll(
           "[data-handoff-element]",
         )) {

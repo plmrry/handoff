@@ -110,3 +110,23 @@
   animation-fill-mode: both;
   animation-timing-function: linear;
 }
+
+body:active-view-transition-type(handoff-restore)::view-transition-old(root) {
+  animation: none;
+  opacity: 0;
+}
+
+body:active-view-transition-type(handoff-restore)::view-transition-new(root) {
+  animation: handoff-restore 200ms ease-out both;
+}
+
+@keyframes handoff-restore {
+  from {
+    opacity: 0.75;
+    translate: -24px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
