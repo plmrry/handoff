@@ -101,6 +101,9 @@ export default function initializeHandoff() {
         }
       }
 
+      /**
+       * Reads the incoming handoff measurements.
+       */
       static readHash() {
         const incoming = new Map<string, Measurement>();
         if (!location.hash.startsWith(prefix)) return incoming;
