@@ -58,7 +58,7 @@ export default function Header(props: { guide?: boolean }) {
       <HandoffElement
         aria-label="Sites"
         as="nav"
-        className="flex h-12 items-center gap-2 border-be border-white/25 px-6 font-(family-name:--font-geist-mono) text-xs font-black tracking-[0.3em] uppercase sm:gap-4"
+        className="flex h-12 items-center gap-2 border-be border-white/25 px-6 font-(family-name:--font-geist-mono) text-xs font-black tracking-[0.3em] uppercase *:flex *:items-center sm:gap-4"
         data-handoff-id="sites-nav"
         transfer={{ bounds: true }}
       >

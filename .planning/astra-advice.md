@@ -4,7 +4,7 @@
 
 ## Implementation update, November 30, 2026
 
-The click trace and proposals below describe the earlier Next.js bootstrap and a demo that registered the menu triggers. Each demo now registers five elements (the hexagon, site name, and three switcher labels). Base UI renders the menu triggers and popups independently. The current runtime registers the elements with a native inline script before the header. It reserves each matched span's space and holds the span at the source position through both scoped captures. When the transition is ready, the span moves to its measured destination. [HandoffHead](../packages/handoff/src/handoff-head.tsx) · [Arrival behavior](../packages/handoff/README.md#what-animates-on-arrival)
+The click trace and proposals below describe the earlier Next.js bootstrap and a demo that registered the menu triggers. Each demo now registers six elements (the hexagon, site name, Sites navigation, and its three labels). Base UI renders the menu triggers and popups independently. The native inline script runs before the header. The `sites-nav` landmark sends only its bounds. The live bar changes size in flow and carries its labels with it. The five leaves keep their own scoped transitions. Each label’s translation accounts for the position it inherits from the moving bar. [HandoffHead](../packages/handoff/src/handoff-head.tsx) · [Arrival behavior](../packages/handoff/README.md#what-animates-on-arrival)
 
 ## What happened on the earlier build
 

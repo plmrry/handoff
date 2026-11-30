@@ -13,6 +13,8 @@ const transferableStyles = [
 ] as const;
 
 export default function HandoffElement(props: {
+  "aria-label"?: string;
+  as?: keyof HTMLElementTagNameMap & keyof React.JSX.IntrinsicElements;
   children: React.ReactNode;
   className?: string;
   "data-handoff-id": string;
@@ -29,6 +31,7 @@ export default function HandoffElement(props: {
   };
   transferAll?: boolean;
 }) {
+  const Tag = props.as ?? "span";
   const transfer = props.transfer;
   const transferAll = props.transferAll;
   const transferStyles = transferableStyles
@@ -36,7 +39,8 @@ export default function HandoffElement(props: {
     .join(" ");
 
   return (
-    <span
+    <Tag
+      aria-label={props["aria-label"]}
       className={props.className}
       data-handoff-element
       data-handoff-id={props["data-handoff-id"]}
@@ -47,11 +51,11 @@ export default function HandoffElement(props: {
       data-handoff-transfer-text={
         transferAll || (transfer && (transfer.text ?? false))
       }
-      is="handoff-element"
+      is={Tag === "span" ? "handoff-element" : `handoff-element-${Tag}`}
       suppressHydrationWarning
     >
       {props.children}
-    </span>
+    </Tag>
   );
 }
 export type HandoffElement = typeof HandoffElement;
