@@ -1,4 +1,5 @@
 import HandoffElement from "@package/handoff/element";
+import HandoffExit from "@package/handoff/exit";
 import HandoffLink from "@package/handoff/link";
 import SharedHeader from "@package/header";
 import { HeaderMenu, HeaderMenuLink } from "@package/header/menu";
@@ -14,7 +15,6 @@ export default function Header() {
             <div className="w-40" />
             <HandoffElement
               className="flex items-center gap-2 self-center text-xl font-normal tracking-tight sm:gap-3 sm:text-2xl"
-              transitionKey="header-brand"
               viewTransitionName="header-logo"
             >
               <span className="grid size-8 shrink-0 place-items-center sm:size-9">
@@ -23,26 +23,28 @@ export default function Header() {
               Whiskey
             </HandoffElement>
           </>
-          <nav
-            aria-label="Radio menu"
-            className="flex items-center gap-3 pe-4 font-sans text-xs sm:gap-7 sm:pe-8 sm:text-sm"
-          >
-            <HeaderMenu className="z-50 font-sans" label="Tuner">
-              <HeaderMenuLink href="#">Night frequency</HeaderMenuLink>
-              <HeaderMenuLink href="#">Coastal relay</HeaderMenuLink>
-              <HeaderMenuLink href="#">Weather channel</HeaderMenuLink>
-            </HeaderMenu>
-            <HeaderMenu className="z-50 font-sans" label="Stations">
-              <HeaderMenuLink href="#">North station</HeaderMenuLink>
-              <HeaderMenuLink href="#">South station</HeaderMenuLink>
-              <HeaderMenuLink href="#">Local station</HeaderMenuLink>
-            </HeaderMenu>
-            <HeaderMenu className="z-50 font-sans" label="Broadcasts">
-              <HeaderMenuLink href="#">Live sessions</HeaderMenuLink>
-              <HeaderMenuLink href="#">Upcoming shows</HeaderMenuLink>
-              <HeaderMenuLink href="#">Past recordings</HeaderMenuLink>
-            </HeaderMenu>
-          </nav>
+          <HandoffExit>
+            <nav
+              aria-label="Radio menu"
+              className="flex items-center gap-3 pe-4 font-sans text-xs sm:gap-7 sm:pe-8 sm:text-sm"
+            >
+              <HeaderMenu className="z-50 font-sans" label="Tuner">
+                <HeaderMenuLink href="#">Night frequency</HeaderMenuLink>
+                <HeaderMenuLink href="#">Coastal relay</HeaderMenuLink>
+                <HeaderMenuLink href="#">Weather channel</HeaderMenuLink>
+              </HeaderMenu>
+              <HeaderMenu className="z-50 font-sans" label="Stations">
+                <HeaderMenuLink href="#">North station</HeaderMenuLink>
+                <HeaderMenuLink href="#">South station</HeaderMenuLink>
+                <HeaderMenuLink href="#">Local station</HeaderMenuLink>
+              </HeaderMenu>
+              <HeaderMenu className="z-50 font-sans" label="Broadcasts">
+                <HeaderMenuLink href="#">Live sessions</HeaderMenuLink>
+                <HeaderMenuLink href="#">Upcoming shows</HeaderMenuLink>
+                <HeaderMenuLink href="#">Past recordings</HeaderMenuLink>
+              </HeaderMenu>
+            </nav>
+          </HandoffExit>
         </div>
       </SharedHeader>
       <SitesNav className="flex h-24 items-center gap-2 border-be border-white/25 px-6 font-(family-name:--font-geist-serif-regular) text-2xl font-normal tracking-tight italic sm:gap-4 sm:px-10 sm:text-4xl lg:px-16">
@@ -53,7 +55,7 @@ export default function Header() {
             handoff={site.name !== "Whiskey"}
             href={site.name === "Whiskey" ? "/" : site.href}
             key={site.name}
-            transitionKey={site.href}
+            viewTransitionName={site.name}
           >
             {site.name}
           </HandoffLink>

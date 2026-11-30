@@ -1,10 +1,48 @@
 # Cross-origin view transitions
 
+This project explores shared-element transitions between cooperating sites on
+**unrelated domains**, such as `https://uniform.site` and `https://victor.cafe`.
+Each site serves its own document and installs the shared handoff runtime. Matching
+element names connect the layouts across navigation; no common origin or parent
+domain is required. Those domains illustrate the goal, rather than existing
+deployments of this demo.
+
 Three local sites share one 20 × 20 px hexagon logo. Uniform places it at the left of a Swiss-style signal catalogue, Victor centers it in an editorial masthead, and Whiskey insets it from the left beside the radio station name. The original experiment was inspired by the different header layouts on [Vercel Workflows](https://vercel.com/docs/workflows) and the [Workflow SDK AI guide](https://workflow-sdk.dev/docs/ai).
+
+## How the cross-domain handoff works
+
+1. Each app renders `HandoffHead` in its document head to install the runtime.
+   `HandoffElement` registers content under a required `viewTransitionName`.
+   Matching names identify corresponding elements on the two sites.
+2. A `HandoffLink` with `handoff={true}` measures registered elements and encodes
+   their viewport rectangles in the destination URL fragment, beginning with
+   `#__::handoff::&`. Its label is also a registered element. When measurements
+   exist, the payload replaces any original destination fragment.
+3. `HandoffExit` optionally fades its direct child elements and their descendants
+   over 240 ms before the link loads the destination with `location.assign()`.
+4. The destination reads the fragment and waits until it can reveal registered
+   elements. It temporarily translates and scales matching elements to the source
+   rectangles, then uses `document.startViewTransition()` within its own document
+   to animate them into their normal positions over 320 ms.
+5. The runtime removes the handoff fragment and temporary styles. Reloads and
+   history navigations do not replay the custom arrival animation.
+
+The fragment carries **geometry, not a rendered snapshot**. Both arrival snapshots
+show the destination's content, so a changed label or image does not crossfade from
+the source's actual appearance. Departure and arrival are separate animations with
+a document load between them. The implementation does not use shared cookies,
+storage, or workers, and does not require the domains to be related.
+
+See the [handoff package README](./packages/handoff/README.md) for component props
+and the detailed lifecycle, and [AGENTS.md](./AGENTS.md) for project guidance.
 
 ## Run the demo
 
-The pnpm workspace contains three independent Next.js apps. Portless serves each app on its own local HTTPS hostname and forwards requests to the corresponding Next.js server.
+The pnpm workspace contains three independent Next.js apps and uses Node.js 26
+with pnpm 12.23.0 pinned through Corepack. Portless serves each app on its own local
+HTTPS hostname and forwards requests to the corresponding Next.js server. These
+`.localhost` hostnames are development stand-ins for independent domains; the
+handoff mechanism does not depend on their shared suffix.
 
 - [Uniform](https://uniform.localhost/) uses backend port 4321 and serves the source header and the same-origin guide.
 - [Victor](https://victor.localhost/) uses backend port 4322 and serves the cross-origin destination and its guide.
@@ -24,7 +62,7 @@ To start Victor on its own at the same Portless hostname, run `corepack pnpm --d
 
 ## Try the transitions
 
-- **Cross-origin.** Use the site switcher to navigate between any pair of Uniform, Victor, and Whiskey. Each same-tab navigation sends the measured rectangles of the hexagon and site name in the URL fragment. The destination pairs elements by `data-transition-key` and animates each match into position over 320 ms. Use the same unique key on both pages to add another pair.
-- **Same-origin.** Follow **Transition guide** in Uniform’s header or Catalogue menu. On wide screens the guide centers its header inside a 1448 px container. Supporting browsers animate the shared logo during navigation and the guide reports whether the browser supplied a native view transition. [CSS View Transitions Level 2](https://drafts.csswg.org/css-view-transitions-2/#navigation-can-trigger-a-cross-document-view-transition)
+- **Cross-domain handoff.** Use the site switcher to navigate between any pair of Uniform, Victor, and Whiskey. The shared logo and switcher labels participate through matching `viewTransitionName` values. Whiskey's radio menu uses `HandoffExit`. The custom runtime calls the browser APIs directly, without compatibility detection.
+- **Same-origin comparison.** Follow **Transition guide** in Uniform’s header or Catalogue menu. On wide screens the guide centers its header inside a 1448 px container. Eligible native navigations animate the shared logo and the guide reports whether the browser supplied a native view transition. This status measures the native same-origin transition, not the custom handoff. Native cross-document transitions require same-origin navigation; the custom handoff above implements the cross-domain experiment. See [CSS View Transitions Level 2](https://drafts.csswg.org/css-view-transitions-2/#navigation-can-trigger-a-cross-document-view-transition).
 
-The original standalone demo is archived in `.archive/demo.mjs`.
+The original standalone demo is archived in [`.archive/demo.mjs`](./.archive/demo.mjs).

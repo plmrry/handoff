@@ -7,6 +7,7 @@
     ".": "./handoff-head.tsx",
     "./constants": "./constants.ts",
     "./element": "./handoff-element.tsx",
+    "./exit": "./handoff-exit.tsx",
     "./handoff": "./handoff.ts",
     "./link": "./handoff-link.tsx",
     "./styles.css": "./handoff-styles.css"

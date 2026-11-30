@@ -3,7 +3,6 @@
 import Link from "next/link";
 import React from "react";
 import { HANDOFF_HASH_PREFIX } from "./constants";
-import type initializeHandoff from "./handoff";
 import HandoffElement from "./handoff-element";
 
 export default function HandoffLink(props: {
@@ -12,8 +11,7 @@ export default function HandoffLink(props: {
   className?: string;
   handoff?: boolean;
   href: string;
-  transitionKey?: string;
-  viewTransitionName?: string;
+  viewTransitionName: string;
 }) {
   async function handleHandoff(
     event:
@@ -34,10 +32,7 @@ export default function HandoffLink(props: {
       return;
     const link = event.currentTarget;
     if (link.download || (link.target && link.target !== "_self")) return;
-    const runtime = (
-      window as { handoff?: ReturnType<typeof initializeHandoff> } & Window
-    ).handoff;
-    if (!runtime) return;
+    const runtime = window.handoff;
     if (runtime.pendingNavigation) {
       event.preventDefault();
       return;
@@ -50,18 +45,20 @@ export default function HandoffLink(props: {
       if (key && width && height)
         rectangles.set(key, [left, top, width, height].join(","));
     }
-    if (!rectangles.size) return;
+    const fades = Array.from(
+      document.querySelectorAll<HTMLElement | SVGElement>(
+        "[data-handoff-fade-out] > *",
+      ),
+    ).filter(
+      (element) => element.isConnected && element.getClientRects().length,
+    );
+    if (!rectangles.size && !fades.length) return;
     const destination = new URL(link.href);
-    destination.hash = HANDOFF_HASH_PREFIX + rectangles.toString();
+    if (rectangles.size)
+      destination.hash = HANDOFF_HASH_PREFIX + rectangles.toString();
     event.preventDefault();
     runtime.pendingNavigation = destination;
     const run = runtime.createRun("exit");
-    const fades = Array.from(runtime.elements.keys()).filter(
-      (element) =>
-        element.isConnected &&
-        element.matches("[data-handoff-fade-out]") &&
-        element.getClientRects().length,
-    );
     try {
       if (runtime.canAnimate() && fades.length) {
         runtime.setStyle(
@@ -95,14 +92,11 @@ export default function HandoffLink(props: {
       onClick={handleHandoff}
       onTouchStart={handleHandoff}
       prefetch={true}
-      style={{ viewTransitionName: props.viewTransitionName }}
     >
       <HandoffElement
         as="span"
         className="inline-flex items-[inherit] gap-[inherit]"
-        transitionKey={
-          props.transitionKey ?? props.viewTransitionName ?? props.href
-        }
+        viewTransitionName={props.viewTransitionName}
       >
         {props.children}
       </HandoffElement>

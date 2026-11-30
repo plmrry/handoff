@@ -1,0 +1,86 @@
+# Project guidance
+
+## Goal
+
+- Build shared-element transitions between cooperating sites on **unrelated
+  domains**, for example `https://uniform.site` and `https://victor.cafe`.
+  - Different registrable domains and different top-level domains must work.
+  - Both sites install the handoff runtime and agree on element names. They do
+    not need to share an origin, a parent domain, or a hosting deployment.
+  - The `.localhost` hostnames are development stand-ins. The example production
+    domains describe the intended use; they are not evidence of a deployment.
+- Evaluate transport and animation changes against this cross-domain goal.
+  - Parent-domain cookies, shared origin storage, and a shared worker cannot
+    provide a direct shared channel between unrelated domains.
+  - Moving all sites onto one origin does not satisfy the project goal.
+  - The native same-origin transition demo is a comparison, not the primary
+    implementation.
+
+## Current implementation
+
+- [Uniform](./apps/uniform/), [Victor](./apps/victor/), and
+  [Whiskey](./apps/whiskey/) are independent Next.js apps.
+  - Their local destination URLs live in
+    [the site switcher](./packages/sites-nav/index.tsx).
+  - Shared transition behavior lives in [handoff](./packages/handoff/). Read its
+    [README](./packages/handoff/README.md) for component usage and details.
+- [HandoffHead](./packages/handoff/handoff-head.tsx) installs `window.handoff`
+  through an early inline script in each app's document head and imports the
+  stylesheet.
+- [HandoffElement](./packages/handoff/handoff-element.tsx) registers its DOM
+  element through [a callback-ref hook](./packages/handoff/use-handoff-element.ts).
+  - `viewTransitionName` is required and is the registry key and stable CSS name.
+    Match names between sites and keep them unique within each document.
+  - Do not add `transitionKey` or a fallback to `href`.
+  - Only innermost nested registered elements participate; disconnected elements
+    are excluded.
+- [HandoffLink](./packages/handoff/handoff-link.tsx) wraps its label in a
+  registered span. With `handoff={true}`, it measures participants and performs
+  full document navigation.
+  - Measurements contain viewport-relative `left`, `top`, `width`, and `height`.
+  - They are encoded using `URLSearchParams` in a destination fragment beginning
+    with `#__::handoff::&`. A payload replaces the destination's existing fragment.
+  - Optional exit fades finish before `location.assign()` loads the destination.
+- [The destination runtime](./packages/handoff/handoff.ts) reads the fragment,
+  waits for visibility and element registration, and pairs elements by name.
+  - It places destination elements at the incoming rectangles with translation
+    and scaling, then calls `document.startViewTransition()` within the destination
+    document to animate them into their normal layout over 320 ms.
+  - It removes the fragment with `history.replaceState()` and cleans up temporary
+    styles and its adopted stylesheet.
+  - Arrival runs for fresh document navigation. Lifecycle handling prevents stale
+    work during departure, prerendering, and back/forward-cache restoration.
+- [HandoffExit](./packages/handoff/handoff-exit.tsx) uses a `display: contents`
+  wrapper to fade its visible direct DOM children and their descendants over
+  240 ms before departure.
+  - It adds no registration, geometry, or arrival animation. Explicitly nested
+    shared elements retain their own registration.
+- The transfer contains **geometry only**.
+  - Source DOM, text, images, and rendered pixels are not transferred. Both arrival
+    snapshots contain destination content.
+  - Departure and arrival are separate transitions with a document load between
+    them. This is not a continuous native cross-document transition across domains.
+  - Cookies, workers, snapshot payloads, iframe relays, and POST navigation are
+    not implemented as handoff transports.
+- [The stylesheet](./packages/handoff/handoff-styles.css) also enables native
+  eligible same-origin transitions with `@view-transition { navigation: auto; }`.
+  - The guide's native transition status reports `pagereveal.viewTransition`;
+    it does not report custom handoff success.
+  - The custom runtime uses browser APIs directly without compatibility checks.
+    Preserve lifecycle guards and transition-error cleanup.
+
+## Working in this repository
+
+- Treat the active [handoff runtime](./packages/handoff/handoff.ts) and its exported
+  components as the source of truth. Ignore `handoff.v1.ts` when explaining or
+  updating the current implementation.
+- Read applicable app-level agent instructions before editing an app.
+- Preserve existing uncommitted changes and re-read files immediately before
+  editing. Use the current checkout; do not create Git worktrees.
+- Keep changes within the requested scope. Do not change local URLs merely to
+  illustrate production domains.
+- For documentation changes, format only the edited documents and run
+  `git diff --check`. For TypeScript changes, run
+  `corepack pnpm exec tsc --noEmit` explicitly.
+- Distinguish static checks, local browser behavior, and verification between
+  actual unrelated production domains when reporting results.

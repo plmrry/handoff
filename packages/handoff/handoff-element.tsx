@@ -7,11 +7,10 @@ export default function HandoffElement(props: {
   as?: "div" | "span";
   children: React.ReactNode;
   className?: string;
-  transitionKey: string;
-  viewTransitionName?: string;
+  viewTransitionName: string;
 }) {
   const Element = props.as ?? "div";
-  const ref = useHandoffElement(props.transitionKey);
+  const ref = useHandoffElement(props.viewTransitionName);
 
   return (
     <Element

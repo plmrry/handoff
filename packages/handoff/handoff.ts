@@ -291,14 +291,21 @@ export default function initializeHandoff(fragmentPrefix: string) {
     set pendingNavigation(value: undefined | URL) {
       pendingNavigation = value;
     },
-    registerElement(element: HTMLElement, transitionKey: string) {
-      elements.set(element, transitionKey);
+    registerElement(element: HTMLElement, viewTransitionName: string) {
+      elements.set(element, viewTransitionName);
       if (revealRequested) queueMicrotask(() => void reveal());
       return () => {
-        if (elements.get(element) === transitionKey) elements.delete(element);
+        if (elements.get(element) === viewTransitionName)
+          elements.delete(element);
       };
     },
     setStyle,
   };
 }
 export type initializeHandoff = typeof initializeHandoff;
+
+declare global {
+  interface Window {
+    handoff: ReturnType<typeof initializeHandoff>;
+  }
+}

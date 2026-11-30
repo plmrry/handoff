@@ -17,7 +17,6 @@ export default function Header(props: { guide?: boolean }) {
             <div className="w-20" />
             <HandoffElement
               className="flex items-center gap-3 text-xl font-bold tracking-[-0.055em]"
-              transitionKey="header-brand"
               viewTransitionName="header-logo"
             >
               <Logo />
@@ -55,7 +54,7 @@ export default function Header(props: { guide?: boolean }) {
             handoff={site.name !== "Victor"}
             href={site.name === "Victor" ? "/" : site.href}
             key={site.name}
-            transitionKey={site.href}
+            viewTransitionName={site.name}
           >
             {site.name}
           </HandoffLink>

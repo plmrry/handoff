@@ -15,7 +15,6 @@ export default function Header(props) {
         >
           <HandoffElement
             className="flex items-center gap-3 text-xl font-bold tracking-[-0.055em]"
-            transitionKey="header-brand"
             viewTransitionName="header-logo"
           >
             <Logo />
@@ -51,7 +50,7 @@ export default function Header(props) {
             handoff={site.name !== "Uniform"}
             href={site.name === "Uniform" ? "/" : site.href}
             key={site.name}
-            transitionKey={site.href}
+            viewTransitionName={site.name}
           >
             {site.name}
           </HandoffLink>
