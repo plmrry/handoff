@@ -122,14 +122,17 @@ fragment. With none, the link keeps its original URL. Before either path calls
 `location.assign()`, the sender clears its own handoff fragment with
 `history.replaceState()`, preserving the rest of the current history entry.
 
-At startup the destination reads the entries into a map keyed by ID and leaves
-the handoff fragment in the URL. The parser also accepts
+At startup the destination reads and immediately removes the handoff fragment
+with `history.replaceState()`, then parses the captured entries into a map keyed
+by ID. When the page is hidden for navigation, it clears pending arrival
+measurements and temporary transition visuals so Back and Forward can restore
+the live page from cache. The parser also accepts
 bounds-only JSON and the older `top,left,bottom,right` coordinate string.
 [Navigation runtime](./src/initialize-handoff.ts)
 
 ## What animates on arrival
 
-Each arriving `HandoffElement` looks up its own ID in the fragment. If the
+Each arriving `HandoffElement` looks up its own ID in the captured measurements. If the
 entry matches its axis, or comes from an older sender that omitted the axis,
 the span starts its own view transition as soon as its content is measurable.
 The Sites bar animates its border between the old and new rectangles.
@@ -148,7 +151,7 @@ linearly over the shared transition duration.
 
 Once the browser finishes parsing the destination markup, each source-only
 entry with bounds and nonblank text appears at its outgoing position with
-its transferred typography and immediately fades out over the shared transition duration. Outgoing
+its transferred typography and immediately fades out over 200 ms. Outgoing
 menu labels and their chevrons fade together.
 
 The stylesheet sets the unitless `--view-transition-duration-ms` to `800`.

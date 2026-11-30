@@ -1,5 +1,15 @@
 export default function initializeHandoff() {
   const prefix = "#__::handoff::";
+  function takeHandoffFragment() {
+    const fragment = location.hash;
+    if (!fragment.startsWith(prefix)) return "";
+    const current = new URL(location.href);
+    current.hash = "";
+    history.replaceState(history.state, "", current);
+    return fragment.slice(prefix.length);
+  }
+
+  const incoming = takeHandoffFragment();
   const transferableStyles = [
     "fontFamily",
     "fontSize",
@@ -32,8 +42,7 @@ export default function initializeHandoff() {
       string,
       { preview?: HTMLSpanElement } & Participant
     >();
-    if (!location.hash.startsWith(prefix)) return elements;
-    for (const entry of location.hash.slice(prefix.length).split("|")) {
+    for (const entry of incoming.split("|")) {
       const [id, value] = entry.split("=");
       if (!id || !value) continue;
       try {
@@ -84,6 +93,32 @@ export default function initializeHandoff() {
   }
 
   const oldElements = getOldElements();
+  const cancelTransitions = new Set<() => void>();
+
+  function runArrival(
+    element: HandoffElement,
+    update: () => void,
+    cleanup: () => void,
+  ) {
+    let transition: ViewTransition | undefined;
+    const finish = () => {
+      if (cancelTransitions.delete(cancel)) cleanup();
+    };
+    const cancel = () => {
+      finish();
+      transition?.skipTransition();
+    };
+    cancelTransitions.add(cancel);
+    try {
+      transition = element.startViewTransition(() => {
+        if (cancelTransitions.has(cancel)) update();
+      });
+      void transition.ready.catch(() => {});
+      void transition.finished.then(finish, finish);
+    } catch {
+      finish();
+    }
+  }
 
   class HandoffElement extends HTMLSpanElement {
     declare startViewTransition: (update: () => void) => ViewTransition;
@@ -99,7 +134,8 @@ export default function initializeHandoff() {
 
     private resize?: ResizeObserver;
 
-    async arriveNew(surface: HTMLSpanElement, old: Participant) {
+    arriveNew(surface: HTMLSpanElement, old: Participant) {
+      if (oldElements.get(this.handoffId) !== old) return;
       const destination = this.getBoundingClientRect();
       if (!destination.width || !destination.height) return;
       this.resize?.disconnect();
@@ -147,11 +183,12 @@ export default function initializeHandoff() {
         top: `${top + bounds.top - destination.top}px`,
         width: old.bounds ? `${bounds.right - bounds.left}px` : "max-content",
       });
-      try {
-        if (useRelativePosition) this.dataset.handoffRelative = "";
-        this.dataset.handoffPhase = hasNestedElements ? "box" : "old";
-        surface.hidden = false;
-        const transition = this.startViewTransition(() => {
+      if (useRelativePosition) this.dataset.handoffRelative = "";
+      this.dataset.handoffPhase = hasNestedElements ? "box" : "old";
+      surface.hidden = false;
+      runArrival(
+        this,
+        () => {
           if (old.bounds) {
             const captured = surface.getBoundingClientRect();
             this.style.setProperty(
@@ -172,20 +209,21 @@ export default function initializeHandoff() {
             surface.hidden = true;
             this.dataset.handoffPhase = "new";
           }
-        });
-        await Promise.allSettled([transition.ready, transition.finished]);
-      } finally {
-        surface.hidden = true;
-        content.replaceChildren();
-        surface.removeAttribute("style");
-        this.style.removeProperty("--handoff-capture-offset");
-        delete this.dataset.handoffPhase;
-        delete this.dataset.handoffRelative;
-      }
+        },
+        () => {
+          surface.hidden = true;
+          content.replaceChildren();
+          surface.removeAttribute("style");
+          this.style.removeProperty("--handoff-capture-offset");
+          delete this.dataset.handoffPhase;
+          delete this.dataset.handoffRelative;
+        },
+      );
     }
 
     connectedCallback() {
       if (
+        typeof this.startViewTransition === "function" &&
         !this.arrivalStarted &&
         oldElements.size &&
         this.handoffId.startsWith("header-menu-") &&
@@ -234,19 +272,21 @@ export default function initializeHandoff() {
       };
     }
     observeSurface(surface: HTMLSpanElement) {
-      if (this.arrivalStarted) return;
+      if (this.arrivalStarted || typeof this.startViewTransition !== "function")
+        return;
       if (this.hasAttribute("data-handoff-enter")) {
         this.arrivalStarted = true;
-        this.startViewTransition(() => {
+        const reveal = () => {
           delete this.dataset.handoffEnter;
-        });
+        };
+        runArrival(this, reveal, reveal);
         return;
       }
       const old = oldElements.get(this.handoffId);
       old?.preview?.remove();
       if (!old || (old.axis && old.axis !== this.axis)) return;
       this.resize?.disconnect();
-      this.resize = new ResizeObserver(() => void this.arriveNew(surface, old));
+      this.resize = new ResizeObserver(() => this.arriveNew(surface, old));
       this.resize.observe(this);
     }
   }
@@ -293,9 +333,7 @@ export default function initializeHandoff() {
           const destination = new URL(this.href);
           if (entries.length) destination.hash = prefix + entries.join("|");
           event.preventDefault();
-          const current = new URL(location.href);
-          current.hash = "";
-          history.replaceState(history.state, "", current);
+          takeHandoffFragment();
           location.assign(destination.href);
         });
       }
@@ -327,15 +365,36 @@ export default function initializeHandoff() {
       preview.append(label);
       document.body.append(preview);
       old.preview = preview;
-      const transition = preview.startViewTransition(() => label.remove());
-      void transition.finished.finally(() => {
-        preview.remove();
-        delete old.preview;
-      });
+      runArrival(
+        preview,
+        () => label.remove(),
+        () => {
+          preview.remove();
+          delete old.preview;
+        },
+      );
     }
   }
 
-  if (oldElements.size) {
+  if (
+    oldElements.size &&
+    typeof HandoffElement.prototype.startViewTransition === "function"
+  ) {
+    window.addEventListener(
+      "pagehide",
+      () => {
+        oldElements.clear();
+        for (const cancel of cancelTransitions) cancel();
+        for (const element of document.querySelectorAll(
+          "[data-handoff-element]",
+        )) {
+          if (!(element instanceof HandoffElement)) continue;
+          element.disconnectedCallback();
+          delete element.dataset.handoffEnter;
+        }
+      },
+      { once: true },
+    );
     if (document.readyState === "loading")
       document.addEventListener("readystatechange", fadeMissingElements, {
         once: true,
