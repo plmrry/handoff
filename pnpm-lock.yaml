@@ -270,16 +270,16 @@ importers:
       '@vercel/config':
         specifier: latest
         version: 0.15.1
-      fonts:
+      '@package/fonts':
         specifier: workspace:*
         version: link:../../packages/fonts
-      handoff:
+      '@package/handoff':
         specifier: workspace:*
         version: link:../../packages/handoff
-      header:
+      '@package/header':
         specifier: workspace:*
         version: link:../../packages/header
-      logo:
+      '@package/logo':
         specifier: workspace:*
         version: link:../../packages/logo
       next:
@@ -291,7 +291,7 @@ importers:
       react-dom:
         specifier: '19'
         version: 19.3.1(react@19.3.1)
-      sites-nav:
+      '@package/sites-nav':
         specifier: workspace:*
         version: link:../../packages/sites-nav
     devDependencies:
@@ -313,16 +313,16 @@ importers:
       '@vercel/config':
         specifier: latest
         version: 0.15.1
-      fonts:
+      '@package/fonts':
         specifier: workspace:*
         version: link:../../packages/fonts
-      handoff:
+      '@package/handoff':
         specifier: workspace:*
         version: link:../../packages/handoff
-      header:
+      '@package/header':
         specifier: workspace:*
         version: link:../../packages/header
-      logo:
+      '@package/logo':
         specifier: workspace:*
         version: link:../../packages/logo
       next:
@@ -334,7 +334,7 @@ importers:
       react-dom:
         specifier: '19'
         version: 19.3.1(react@19.3.1)
-      sites-nav:
+      '@package/sites-nav':
         specifier: workspace:*
         version: link:../../packages/sites-nav
     devDependencies:
@@ -365,19 +365,19 @@ importers:
       '@vercel/config':
         specifier: latest
         version: 0.15.1
-      fonts:
+      '@package/fonts':
         specifier: workspace:*
         version: link:../../packages/fonts
       geist:
         specifier: latest
         version: 1.9.2(next@16.5.0-canary.72(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
-      handoff:
+      '@package/handoff':
         specifier: workspace:*
         version: link:../../packages/handoff
-      header:
+      '@package/header':
         specifier: workspace:*
         version: link:../../packages/header
-      logo:
+      '@package/logo':
         specifier: workspace:*
         version: link:../../packages/logo
       next:
@@ -389,7 +389,7 @@ importers:
       react-dom:
         specifier: '19'
         version: 19.3.1(react@19.3.1)
-      sites-nav:
+      '@package/sites-nav':
         specifier: workspace:*
         version: link:../../packages/sites-nav
     devDependencies:
@@ -422,6 +422,9 @@ importers:
       '@types/react':
         specifier: '19'
         version: 19.3.3
+      next:
+        specifier: canary
+        version: 16.5.0-canary.72(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
   packages/header:
     dependencies:

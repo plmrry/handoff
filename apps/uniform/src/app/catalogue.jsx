@@ -1,4 +1,4 @@
-import { HeaderMenu, HeaderMenuLink } from "header/menu";
+import { HeaderMenu, HeaderMenuLink } from "@package/header/menu";
 
 export default function Catalogue() {
   return (

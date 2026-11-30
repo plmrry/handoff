@@ -1,11 +1,12 @@
 {
-  "name": "handoff",
+  "name": "@package/handoff",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./handoff-head.tsx",
-    "./handoff": "./handoff.ts"
+    "./handoff": "./handoff.ts",
+    "./link": "./handoff-link.tsx"
   },
   "scripts": {
     ".oxfmt": "oxfmt --write",
@@ -13,9 +14,11 @@
     "format": "pnpm .oxfmt && pnpm .oxlint"
   },
   "devDependencies": {
-    "@types/react": "19"
+    "@types/react": "19",
+    "next": "canary"
   },
   "peerDependencies": {
+    "next": ">=13.2.0-0",
     "react": "19"
   },
   "engines": {

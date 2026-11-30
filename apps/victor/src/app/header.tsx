@@ -1,8 +1,8 @@
-import SharedHeader from "header";
-import { HeaderMenu, HeaderMenuLink } from "header/menu";
-import Logo from "logo";
-import Link from "next/link";
-import SitesNav from "sites-nav";
+import HandoffLink from "@package/handoff/link";
+import SharedHeader from "@package/header";
+import { HeaderMenu, HeaderMenuLink } from "@package/header/menu";
+import Logo from "@package/logo";
+import SitesNav from "@package/sites-nav";
 import SectionsMenu from "./sections-menu";
 
 export default function Header(props: { guide?: boolean }) {
@@ -11,14 +11,13 @@ export default function Header(props: { guide?: boolean }) {
       brand={
         <>
           <div className="w-20" />
-          <Link
-            className="flex items-center gap-3 text-xl font-bold tracking-[-0.055em] focus-visible:outline-2 focus-visible:outline-offset-4 [&_svg]:[view-transition-name:header-logo]"
-            href="/"
-            prefetch={true}
+          <HandoffLink
+            className="flex items-center gap-3 text-xl font-bold tracking-[-0.055em] focus-visible:outline-2 focus-visible:outline-offset-4"
+            viewTransitionName="header-logo"
           >
             <Logo />
             <div data-transition-key="site-name">Victor</div>
-          </Link>
+          </HandoffLink>
           <div className="w-10" />
         </>
       }

@@ -14,15 +14,15 @@
     "start": "portless uniform --app-port 4321 next start"
   },
   "dependencies": {
+    "@package/fonts": "workspace:*",
+    "@package/handoff": "workspace:*",
+    "@package/header": "workspace:*",
+    "@package/logo": "workspace:*",
+    "@package/sites-nav": "workspace:*",
     "@vercel/config": "latest",
-    "fonts": "workspace:*",
-    "handoff": "workspace:*",
-    "header": "workspace:*",
-    "logo": "workspace:*",
     "next": "canary",
     "react": "19",
-    "react-dom": "19",
-    "sites-nav": "workspace:*"
+    "react-dom": "19"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "latest",

@@ -317,10 +317,6 @@ export default function initializeHandoff() {
     },
     { once: true },
   );
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") void reveal();
-    else finishRun();
-  });
   if (readRectangles().size) {
     root.dataset.handoffPending = "";
     root.dataset.handoffFadePending = "";
