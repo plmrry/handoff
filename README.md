@@ -1,4 +1,6 @@
-# 🤝
+$$
+\Huge\text{🤝}
+$$
 
 # Handoff
 
