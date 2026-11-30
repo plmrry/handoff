@@ -1,4 +1,4 @@
-import Link from "next/link";
+import HandoffLink from "@package/handoff/link";
 import React from "react";
 
 const sites = [
@@ -14,16 +14,15 @@ export default function SitesNav(props: {
   return (
     <nav aria-label="Sites" className={props.className}>
       {sites.map((site) => (
-        <Link
+        <HandoffLink
           aria-current={site.name === props.current ? "page" : undefined}
           className="px-3 py-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 aria-[current=page]:underline"
-          data-handoff-link={site.name === props.current ? undefined : ""}
+          handoff={site.name !== props.current}
           href={site.name === props.current ? "/" : site.href}
           key={site.name}
-          prefetch={true}
         >
           {site.name}
-        </Link>
+        </HandoffLink>
       ))}
     </nav>
   );

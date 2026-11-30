@@ -453,6 +453,9 @@ importers:
 
   packages/sites-nav:
     dependencies:
+      '@package/handoff':
+        specifier: workspace:*
+        version: link:../handoff
       react:
         specifier: '19'
         version: 19.3.1

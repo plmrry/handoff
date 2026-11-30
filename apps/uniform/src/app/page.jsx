@@ -14,7 +14,7 @@ export default function Home() {
               International Code of Signals
             </p>
             <h1
-              className="-ms-[0.062em] text-[clamp(4.75rem,14.8vw,18rem)] leading-[0.86] font-extrabold tracking-[-0.055em]"
+              className="ms-[-0.062em] text-[clamp(4.75rem,14.8vw,18rem)] leading-[0.86] font-extrabold tracking-[-0.055em]"
               id="uniform-title"
             >
               Uniform

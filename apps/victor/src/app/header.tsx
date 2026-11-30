@@ -1,3 +1,4 @@
+import HandoffElement from "@package/handoff/element";
 import HandoffLink from "@package/handoff/link";
 import SharedHeader from "@package/header";
 import { HeaderMenu, HeaderMenuLink } from "@package/header/menu";
@@ -16,7 +17,7 @@ export default function Header(props: { guide?: boolean }) {
             viewTransitionName="header-logo"
           >
             <Logo />
-            <div data-transition-key="site-name">Victor</div>
+            <HandoffElement transitionKey="site-name">Victor</HandoffElement>
           </HandoffLink>
           <div className="w-10" />
         </>

@@ -219,67 +219,6 @@ export default function initializeHandoff() {
     }
   }
 
-  document.addEventListener("click", async (event) => {
-    if (
-      event.defaultPrevented ||
-      event.button !== 0 ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey ||
-      isPrerendering()
-    )
-      return;
-    const link =
-      event.target instanceof Element
-        ? event.target.closest<HTMLAnchorElement>("a[data-handoff-link]")
-        : null;
-    if (!link || link.download || (link.target && link.target !== "_self"))
-      return;
-    if (pendingNavigation) {
-      event.preventDefault();
-      return;
-    }
-
-    const rectangles = new URLSearchParams();
-    for (const element of document.querySelectorAll<HTMLElement | SVGElement>(
-      selector,
-    )) {
-      const key = element.dataset.transitionKey;
-      const { height, left, top, width } = element.getBoundingClientRect();
-      if (key && width && height)
-        rectangles.set(key, [left, top, width, height].join(","));
-    }
-    if (!rectangles.size) return;
-    const destination = new URL(link.href);
-    destination.hash = fragmentPrefix + rectangles.toString();
-    event.preventDefault();
-    pendingNavigation = destination;
-    const run = createRun("exit");
-    const fades = Array.from(
-      document.querySelectorAll<HTMLElement | SVGElement>(
-        "[data-handoff-fade-out]",
-      ),
-    ).filter((element) => element.getClientRects().length);
-    try {
-      if (canAnimate() && fades.length) {
-        setStyle(run, root, "view-transition-name", "none");
-        for (const element of fades) nameSnapshot(run, element, "fade");
-        run.transition = document.startViewTransition(() => {
-          if (run.cleaned) return;
-          for (const element of fades) setStyle(run, element, "opacity", "0");
-        });
-        void run.transition.ready.catch(() => {});
-        await run.transition.finished;
-      }
-    } catch {
-      finishRun(run);
-    } finally {
-      if (!leaving && pendingNavigation === destination)
-        location.assign(destination.href);
-    }
-  });
-
   window.addEventListener("pagereveal", () => {
     void reveal();
   });
@@ -321,5 +260,21 @@ export default function initializeHandoff() {
     root.dataset.handoffPending = "";
     root.dataset.handoffFadePending = "";
   }
+  return {
+    canAnimate,
+    createRun,
+    finishRun,
+    get leaving() {
+      return leaving;
+    },
+    nameSnapshot,
+    get pendingNavigation() {
+      return pendingNavigation;
+    },
+    set pendingNavigation(value: undefined | URL) {
+      pendingNavigation = value;
+    },
+    setStyle,
+  };
 }
 export type initializeHandoff = typeof initializeHandoff;

@@ -1,3 +1,4 @@
+import HandoffElement from "@package/handoff/element";
 import HandoffLink from "@package/handoff/link";
 import SharedHeader from "@package/header";
 import { HeaderMenu, HeaderMenuLink } from "@package/header/menu";
@@ -17,7 +18,9 @@ export default function Header() {
             <span className="grid size-8 shrink-0 place-items-center sm:size-9">
               <Logo />
             </span>
-            <span data-transition-key="site-name">Whiskey</span>
+            <HandoffElement as="span" transitionKey="site-name">
+              Whiskey
+            </HandoffElement>
           </HandoffLink>
         </>
       }

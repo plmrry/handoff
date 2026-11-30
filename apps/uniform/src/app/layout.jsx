@@ -11,23 +11,6 @@ export const viewport = {
   themeColor: "#000000",
 };
 
-const reportNativeTransition = `
-  let nativeTransitionStatus = 'Event unavailable';
-  addEventListener('pagereveal', (event) => {
-    nativeTransitionStatus = event.viewTransition ? 'Yes' : 'No';
-    document.querySelector('native-transition-status')?.update();
-  });
-  customElements.define('native-transition-status', class extends HTMLElement {
-    connectedCallback() {
-      if (!this.shadowRoot) this.attachShadow({ mode: 'open' });
-      this.update();
-    }
-    update() {
-      this.shadowRoot.textContent = nativeTransitionStatus;
-    }
-  });
-`;
-
 export default function RootLayout({ children }) {
   return (
     <html
@@ -36,13 +19,7 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: reportNativeTransition }} />
         <HandoffHead />
-        <style>
-          {
-            "@view-transition { navigation: auto; } ::view-transition-group(header-logo) { animation-duration: 320ms; }"
-          }
-        </style>
       </head>
       <body className="min-h-dvh bg-black font-sans text-white antialiased selection:bg-white selection:text-black">
         {children}
