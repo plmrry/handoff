@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Header from "./header";
 
 export default function Home() {
@@ -44,39 +43,6 @@ export default function Home() {
             </figcaption>
           </figure>
         </section>
-        <nav
-          aria-labelledby="index-title"
-          className="grid border-bs border-white pbs-4 md:grid-cols-[1fr_3fr] md:gap-8"
-          id="signal-index"
-        >
-          <h2 className="mbe-5 text-sm font-semibold" id="index-title">
-            Signal index
-          </h2>
-          <ul className="grid [&_a]:flex [&_a]:min-h-16 [&_a]:items-center [&_a]:justify-between [&_a]:py-2 [&_a]:text-[clamp(1.75rem,3.2vw,3.75rem)] [&_a]:leading-tight [&_a]:font-semibold [&_a]:tracking-[-0.06em] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_a:hover]:underline [&_a:hover]:underline-offset-4 [&_li]:border-be [&_li]:border-white/25">
-            <li>
-              <Link aria-current="page" className="text-white" href="/">
-                Uniform{" "}
-                <span className="text-xs font-semibold tracking-normal text-white/65">
-                  Current signal
-                </span>
-              </Link>
-            </li>
-            <li>
-              <Link
-                data-handoff-link=""
-                href="https://victor.localhost/"
-                id="handoff"
-              >
-                Victor <span aria-hidden="true">↗</span>
-              </Link>
-            </li>
-            <li>
-              <Link data-handoff-link="" href="https://whiskey.localhost/">
-                Whiskey <span aria-hidden="true">↗</span>
-              </Link>
-            </li>
-          </ul>
-        </nav>
       </main>
     </>
   );

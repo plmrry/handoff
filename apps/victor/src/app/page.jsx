@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Header from "./header";
 
 export default function Home() {
@@ -44,62 +43,6 @@ export default function Home() {
             </figcaption>
           </figure>
         </section>
-        <nav
-          aria-labelledby="directory-title"
-          className="border-bs-4 border-double border-white/50 pbs-4"
-          id="directory"
-        >
-          <h2
-            className="font-sans text-[11px] font-medium tracking-[0.18em] uppercase"
-            id="directory-title"
-          >
-            Edition index
-          </h2>
-          <ul className="mbs-4 divide-y divide-white/25 border-y border-white/25 sm:grid sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-            <li>
-              <Link
-                className="group/link flex items-center justify-between gap-4 py-4 text-3xl tracking-[-0.055em] underline-offset-4 hover:underline sm:pe-6"
-                data-handoff-link=""
-                href="https://uniform.localhost/"
-              >
-                Uniform{" "}
-                <span
-                  aria-hidden="true"
-                  className="font-sans text-lg text-white/60 group-hover/link:text-current"
-                >
-                  ↗
-                </span>
-              </Link>
-            </li>
-            <li className="sm:px-6">
-              <span
-                aria-current="page"
-                className="flex items-center justify-between gap-4 py-4 text-3xl tracking-[-0.055em] aria-[current=page]:italic"
-              >
-                Victor{" "}
-                <span
-                  aria-hidden="true"
-                  className="size-2 rounded-full bg-white"
-                />
-              </span>
-            </li>
-            <li>
-              <Link
-                className="group/link flex items-center justify-between gap-4 py-4 text-3xl tracking-[-0.055em] underline-offset-4 hover:underline sm:ps-6"
-                data-handoff-link=""
-                href="https://whiskey.localhost/"
-              >
-                Whiskey{" "}
-                <span
-                  aria-hidden="true"
-                  className="font-sans text-lg text-white/60 group-hover/link:text-current"
-                >
-                  ↗
-                </span>
-              </Link>
-            </li>
-          </ul>
-        </nav>
       </main>
     </>
   );

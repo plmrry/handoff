@@ -1,50 +1,44 @@
+import SharedHeader from "header";
+import { HeaderMenu, HeaderMenuLink } from "header/menu";
 import Logo from "logo";
 import Link from "next/link";
+import SitesNav from "sites-nav";
 import Catalogue from "./catalogue";
 
-export default function Header({ guide = false }) {
+export default function Header(props) {
   return (
-    <>
-      <header className="sticky inset-bs-0 z-10 border-be border-white/25 bg-black">
-        <div
-          className="mx-auto flex h-20 items-center justify-between px-6 data-guide:max-w-362"
-          data-guide={guide || undefined}
+    <SharedHeader
+      brand={
+        <Link
+          className="flex items-center gap-3 text-xl font-bold tracking-[-0.055em] focus-visible:outline-2 focus-visible:outline-offset-4 [&_svg]:[view-transition-name:header-logo]"
+          href="/"
+          prefetch={true}
         >
-          <Link
-            className="flex items-center gap-3 text-xl font-bold tracking-[-0.055em] focus-visible:outline-2 focus-visible:outline-offset-4 motion-safe:[&_svg]:[view-transition-name:header-logo]"
-            href="/"
-          >
-            <Logo />
-            <div data-transition-key="site-name">Uniform</div>
-          </Link>
-          <nav
-            aria-label="Uniform navigation"
-            className="flex items-center gap-7 text-sm font-semibold"
-          >
-            <Link
-              className="hidden hover:underline focus-visible:underline sm:inline"
-              href="/guide"
-            >
-              Transition guide
-            </Link>
-            <Catalogue />
-          </nav>
-        </div>
-      </header>
-      <nav
-        aria-label="Sites"
-        className="flex h-20 items-center gap-2 border-be border-white/25 px-6 text-xs *:px-3 *:py-2 sm:gap-4 [&>a:hover]:underline [&>a[aria-current=true]]:font-bold"
-      >
-        <Link aria-current="true" href="/">
-          Uniform
+          <Logo />
+          <div data-transition-key="site-name">Uniform</div>
         </Link>
-        <Link data-handoff-link="" href="https://victor.localhost/">
-          Victor
-        </Link>
-        <Link data-handoff-link="" href="https://whiskey.localhost/">
-          Whiskey
-        </Link>
-      </nav>
-    </>
+      }
+      guide={props.guide}
+      navigationLabel="Uniform navigation"
+      rowClassName="mx-auto flex h-20 items-center gap-4 px-6 data-guide:max-w-362"
+      sites={
+        <SitesNav
+          className="flex h-16 items-center gap-2 border-be border-white/25 px-6 font-(family-name:--font-geist-pixel) text-lg tracking-widest uppercase sm:gap-4 sm:text-xl"
+          current="Uniform"
+        />
+      }
+    >
+      <Catalogue />
+      <HeaderMenu label="Resources">
+        <HeaderMenuLink href="#">Reference library</HeaderMenuLink>
+        <HeaderMenuLink href="#">Getting started</HeaderMenuLink>
+        <HeaderMenuLink href="#">Examples</HeaderMenuLink>
+      </HeaderMenu>
+      <HeaderMenu label="Community">
+        <HeaderMenuLink href="#">Meetups</HeaderMenuLink>
+        <HeaderMenuLink href="#">Contributors</HeaderMenuLink>
+        <HeaderMenuLink href="#">Newsletter</HeaderMenuLink>
+      </HeaderMenu>
+    </SharedHeader>
   );
 }

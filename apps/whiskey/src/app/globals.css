@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@source "../../../../packages/header";
+@source "../../../../packages/sites-nav";
+
 @theme inline {
+  --font-sans: var(--font-geist-sans);
   --font-serif: var(--font-geist-serif-regular);
 }

@@ -29,6 +29,7 @@ export default function Guide() {
         <Link
           className="mbs-8 inline-block text-lg font-semibold underline underline-offset-4 hover:text-white/70"
           href="/"
+          prefetch={true}
         >
           Return to Uniform
         </Link>

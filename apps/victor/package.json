@@ -15,10 +15,13 @@
   },
   "dependencies": {
     "@vercel/config": "latest",
+    "fonts": "workspace:*",
+    "header": "workspace:*",
     "logo": "workspace:*",
     "next": "canary",
     "react": "19",
-    "react-dom": "19"
+    "react-dom": "19",
+    "sites-nav": "workspace:*"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "latest",

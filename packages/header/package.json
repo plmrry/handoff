@@ -1,0 +1,31 @@
+{
+  "name": "header",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.tsx",
+    "./menu": "./menu.tsx"
+  },
+  "scripts": {
+    ".oxfmt": "oxfmt --write",
+    ".oxlint": "oxlint --fix --fix-dangerously",
+    "format": "pnpm .oxfmt && pnpm .oxlint"
+  },
+  "dependencies": {
+    "@base-ui/react": "latest"
+  },
+  "devDependencies": {
+    "@types/react": "19",
+    "next": "canary"
+  },
+  "peerDependencies": {
+    "next": ">=13.2.0-0",
+    "react": "19",
+    "react-dom": "19"
+  },
+  "engines": {
+    "node": "26.x"
+  },
+  "packageManager": "pnpm@12.23.0"
+}
