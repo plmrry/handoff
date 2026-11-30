@@ -4,10 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./index.ts",
-    "./uniform": "./uniform.ts",
-    "./victor": "./victor.ts",
-    "./whiskey": "./whiskey.ts"
+    ".": "./index.ts"
   },
   "scripts": {
     ".oxfmt": "oxfmt --write",

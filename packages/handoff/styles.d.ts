@@ -1,1 +1,1 @@
-declare module "*/handoff-styles.css";
+declare module "*/view-transitions.css";

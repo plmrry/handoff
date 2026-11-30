@@ -8,10 +8,10 @@ This plan assumes the visitor follows one ordinary link from `https://uniform.si
 
 ## What the repository sends today
 
-Uniform measures connected, innermost registered elements with nonzero dimensions. A handoff link writes each element's app-supplied `data-handoff-id` and viewport-relative `top,left,bottom,right` in CSS pixels. A logo 24 px from the left and 16 px from the top, measuring 120 × 40 px, would produce this URL:
+Uniform measures connected, innermost registered elements with nonzero dimensions. A handoff link writes each element's app-supplied `data-handoff-id` and URL-encoded JSON with a `bounds` object containing viewport-relative edges in CSS pixels. A logo 24 px from the left and 16 px from the top, measuring 120 × 40 px, would produce this URL:
 
 ```text
-https://victor.cafe/#__::handoff::header-logo=16,24,56,144
+https://victor.cafe/#__::handoff::header-logo=%7B%22bounds%22%3A%7B%22bottom%22%3A56%2C%22left%22%3A24%2C%22right%22%3A144%2C%22top%22%3A16%7D%7D
 ```
 
 That fragment replaces any existing destination fragment. The browser navigates with that fragment. Victor waits for visibility and registration, measures its own matching logo, positions it in the incoming rectangle, and starts a 320 ms local view transition into its natural layout. Both arrival snapshots contain Victor's artwork. The source pixels, fonts and DOM never enter the payload. These production-style hostnames are examples. The repository's demo uses local hostnames. [Departure](../packages/handoff/src/handoff-link.tsx) · [Arrival](../packages/handoff/src/initialize-handoff.ts) · [Timing](../packages/handoff/src/handoff-styles.css) · [Package guide](../packages/handoff/README.md)
@@ -21,7 +21,7 @@ That fragment replaces any existing destination fragment. The browser navigates 
 Suppose the `header-logo` label reads “Uniform” when the visitor clicks. Keep the existing rectangle field and add a separately encoded plain-text field for the same name. For example, this proposed fragment retains the current geometry format:
 
 ```text
-https://victor.cafe/#__::handoff::header-logo=16,24,56,144|text%3Aheader-logo=Uniform
+https://victor.cafe/#__::handoff::header-logo=%7B%22bounds%22%3A%7B%22bottom%22%3A56%2C%22left%22%3A24%2C%22right%22%3A144%2C%22top%22%3A16%7D%7D|text%3Aheader-logo=Uniform
 ```
 
 1. **Read the source label at departure.** Measure the element and copy the current text of its display label in the same click handler. For a compound element such as the header, read the label's text separately from the icon. Keep the label inside the existing registered element so the whole header remains a participant. Encode the string once with `encodeURIComponent()` before joining the entries with `|`, preserving spaces, punctuation, line breaks and Unicode. A missing text field keeps the existing rectangle-only behavior. A present, empty field represents an empty label. [DOM text content](https://dom.spec.whatwg.org/#dom-node-textcontent) · [encodeURIComponent](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent)

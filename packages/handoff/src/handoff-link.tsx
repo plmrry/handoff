@@ -9,6 +9,8 @@ export default function HandoffLink(props: {
   className?: string;
   "data-handoff-id": string;
   href: string;
+  transfer?: React.ComponentProps<typeof HandoffElement>["transfer"];
+  transferAll?: boolean;
 }) {
   return (
     <a
@@ -21,6 +23,8 @@ export default function HandoffLink(props: {
       <HandoffElement
         className="inline-flex items-[inherit] gap-[inherit]"
         data-handoff-id={props["data-handoff-id"]}
+        transfer={props.transfer}
+        transferAll={props.transferAll}
       >
         {props.children}
       </HandoffElement>

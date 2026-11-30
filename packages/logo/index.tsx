@@ -8,3 +8,4 @@ export default function Logo() {
     </svg>
   );
 }
+export type Logo = typeof Logo;

@@ -2,16 +2,15 @@
 
 `@packages/handoff` provides shared-element movement for full-page
 navigation between cooperating sites. Each site installs its own runtime. The
-source passes element rectangles in the destination URL fragment, and the
-destination uses its own content to animate from those rectangles into its normal
-layout.
+source passes element bounds and styles in the destination URL fragment.
+Matching destination elements use element-scoped view transitions to move
+from those incoming styles to their normal appearance.
 
 ## Usage
 
 Render `HandoffHead` once inside the root layout's `<body>` on every participating
 site. It imports the package stylesheet and initializes the runtime before
-React registers elements. The initializer prepends one `<handoff-element-old>`
-to `<body>` for each valid rectangle in the incoming fragment.
+React registers elements.
 
 ```tsx
 import HandoffHead from "@packages/handoff/handoff-head";
@@ -42,7 +41,7 @@ export default function Header() {
     <header>
       <HandoffElement data-handoff-id="header-logo">Whiskey</HandoffElement>
       <HandoffLink
-        data-handoff-id="site-nav-link-Victor"
+        data-handoff-id="site-nav-link-victor"
         href="https://victor.localhost/"
       >
         Victor
@@ -64,8 +63,9 @@ export type Header = typeof Header;
   - Renders a `<span is="handoff-element">` and accepts `className`.
   - Use the same ID for corresponding elements on the source and destination.
     Keep it unique within each handoff, such as `header-logo` or
-    `site-nav-link-Victor`.
-  - During a handoff, the runtime temporarily assigns generated snapshot names.
+    `site-nav-link-victor`.
+  - With a matching incoming ID, the element records `oldStyles` and
+    `newStyles` on the DOM element before starting its transition.
 - [`HandoffLink`](./src/handoff-link.tsx), imported from `@packages/handoff/handoff-link`:
   - Requires `children`, a string `href`, and an app-supplied `data-handoff-id`.
   - Accepts `className` and `aria-current`.
@@ -77,46 +77,32 @@ export type Header = typeof Header;
 ## Navigation sequence
 
 1. The source measures registered elements with `getBoundingClientRect()`, storing
-   each key's viewport-relative `top`, `left`, `bottom`, and `right` in that order. Disconnected
+   each key's viewport-relative `top`, `left`, `bottom`, and `right` in a
+   `bounds` object. Disconnected
    elements are excluded. If registered elements are nested, only the innermost
    registered elements participate.
+   The configured transfer flags also select text and computed typography.
 2. The link writes those measurements into a fragment beginning with
-   `#__::handoff::`. Each entry uses a URL-encoded ID and comma-separated
-   coordinates, such as `header-logo=16,24,56,144`. The link joins entries with
+   `#__::handoff::`. Each entry uses a URL-encoded ID followed by `=` and
+   URL-encoded JSON, such as `{"bounds":{"bottom":56,"left":24,"right":144,"top":16}}`
+   before encoding. The link joins entries with
    `|`. When measurements exist, this replaces the destination's original
-   fragment. The link blocks duplicate activations while navigation is
-   pending.
+   fragment.
 3. The link loads the destination document with `location.assign()`.
-4. The destination's head script detects the measurements and initially hides
-   shared elements. Arrival waits until the document can be revealed and at least
-   one shared element has registered, then allows one animation frame for layout.
-5. Matching destination elements receive temporary translation and scale values
-   that place them in the source rectangles. The destination calls
-   `document.startViewTransition()` and restores their normal styles inside its
-   update callback. The browser animates between these two destination snapshots
-   over 320 ms.
-6. The runtime removes the handoff fragment with `history.replaceState()`, restores
-   temporary styles, and removes its adopted stylesheet. Page departure cancels
-   stale animation work; restoration from the back/forward cache clears pending
-   state without replaying arrival.
-
-The transferred data contains geometry. Both animation snapshots render the
-destination's content, so different labels do not crossfade from the source's
-actual text. Network loading occurs between departure and arrival, and the two
-phases are separate transitions.
+4. The destination script parses the handoff fragment into memory at startup,
+   then removes it from the current URL. As each handoff element connects, it
+   looks up its `data-handoff-id` in the saved measurements. The runtime captures
+   the normal bounds and computed styles of all pending elements before changing
+   their layout.
+5. Matching elements apply the incoming typography before
+   calling `Element.startViewTransition()`. The update callback restores the
+   element's normal styles. When the entry includes bounds, the scoped
+   snapshot moves from the incoming viewport rectangle to the normal position.
+   Browsers without the scoped API and visitors who prefer reduced motion see
+   the normal destination layout immediately.
 
 ## Native transitions and runtime behavior
 
-The [stylesheet](./src/handoff-styles.css) also opts into eligible native navigation
-transitions with `@view-transition { navigation: auto; }`. Native transitions
-use CSS `view-transition-name` for named participants.
-
-The custom animation calls `document.startViewTransition()` and uses constructable
-stylesheets directly, without browser compatibility detection or an optional
-runtime fallback. `HandoffHead` must be installed before elements register.
-Arrival runs for fresh document navigations with valid incoming
-measurements, rather than reloads or history navigations. Animation is suppressed
-while prerendering, when the document is hidden, or while leaving. Transition
-errors trigger cleanup.
-
-The initializer and stylesheet load through `HandoffHead`.
+The [stylesheet](./src/handoff-styles.css) opts into eligible native navigation
+transitions with `@view-transition { navigation: auto; }`. For arrivals with
+transferred styles, each matching element is its own transition scope.

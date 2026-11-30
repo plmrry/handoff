@@ -1,0 +1,53 @@
+@font-face {
+  font-display: swap;
+  font-family: GeistMono;
+  font-weight: 100 900;
+  src: url("./node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2")
+    format("woff2");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: GeistPixel;
+  font-weight: 500;
+  src: url("./node_modules/geist/dist/fonts/geist-pixel/GeistPixelVF.woff2")
+    format("woff2");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: GeistPixelGrid;
+  font-weight: 500;
+  src: url("./node_modules/geist/dist/fonts/geist-pixel/GeistPixel-Grid.woff2")
+    format("woff2");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: GeistSerifRegular;
+  font-weight: 400;
+  src: url("./node_modules/geist/dist/fonts/geist-serif/GeistSerif-Regular.woff2")
+    format("woff2");
+}
+
+@font-face {
+  ascent-override: 87.84%;
+  descent-override: 25.78%;
+  font-family: "GeistSerifRegular Fallback";
+  line-gap-override: 0%;
+  size-adjust: 114.41%;
+  src: local("Times New Roman");
+}
+
+:root {
+  --font-geist-mono-fallback:
+    ui-monospace, SFMono-Regular, "Roboto Mono", Menlo, Monaco,
+    "Liberation Mono", "DejaVu Sans Mono", "Courier New", monospace;
+  --font-geist-mono: GeistMono, var(--font-geist-mono-fallback);
+  --font-geist-pixel: GeistPixel, "Geist Mono", var(--font-geist-mono-fallback);
+  --font-geist-pixel-grid:
+    GeistPixelGrid, "Geist Mono", var(--font-geist-mono-fallback);
+  --font-geist-serif-regular:
+    GeistSerifRegular, "GeistSerifRegular Fallback", "Times New Roman", Times,
+    serif;
+}

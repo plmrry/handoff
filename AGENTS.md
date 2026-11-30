@@ -37,11 +37,11 @@
 - [HandoffLink](./packages/handoff/src/handoff-link.tsx) wraps its label in a
   `<span is="handoff-element">`. It measures participants and performs
   full document navigation.
-  - Measurements contain viewport-relative `top`, `left`, `bottom`, and `right`
-    in that order.
+  - Each measurement is a JSON object with a `bounds` property containing the
+    viewport-relative `top`, `left`, `bottom`, and `right` edges.
   - The destination fragment begins with `#__::handoff::` and separates rectangle
-    entries with `|`. Each entry uses a URL-encoded ID followed by `=` and its
-    comma-separated coordinates. A payload replaces the existing fragment.
+    entries with `|`. Each entry uses a URL-encoded ID followed by `=` and
+    URL-encoded JSON. A payload replaces the existing fragment.
 - [The destination runtime](./packages/handoff/src/initialize-handoff.ts) reads the fragment,
   waits for visibility and element registration, and pairs elements by name.
   - It places destination elements at the incoming rectangles with translation

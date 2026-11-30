@@ -1,4 +1,4 @@
-import { fontVariables } from "@packages/fonts/uniform";
+import { fontsClassName } from "@packages/fonts";
 import HandoffHead from "@packages/handoff/handoff-head";
 import type React from "react";
 import "./globals.css";
@@ -15,7 +15,7 @@ export const viewport = {
 export default function RootLayout(props: { children: React.ReactNode }) {
   return (
     <html
-      className={`${fontVariables} scroll-pbs-24 bg-black [view-transition-name:none]`}
+      className={`${fontsClassName} scroll-pbs-24 bg-black [view-transition-name:none]`}
       lang="en"
       suppressHydrationWarning
     >

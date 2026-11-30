@@ -45,3 +45,4 @@ export default function Home() {
     </>
   );
 }
+export type Home = typeof Home;
