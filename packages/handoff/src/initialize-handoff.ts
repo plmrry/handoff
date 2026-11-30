@@ -1,33 +1,12 @@
 export default function initializeHandoff() {
   const prefix = "#__::handoff::";
 
-  const transferableStyles = [
-    "fontFamily",
-    "fontSize",
-    "fontStyle",
-    "fontWeight",
-    "letterSpacing",
-    "lineHeight",
-    "textTransform",
-  ] as const;
-
   type Participant = {
     axis?: "block" | "inline";
     bounds: Pick<DOMRect, "bottom" | "left" | "right" | "top">;
-    styles: Partial<
-      Pick<CSSStyleDeclaration, (typeof transferableStyles)[number]>
-    >;
+    styles: Partial<CSSStyleDeclaration>;
     text?: string;
   };
-
-  const oldElements = new Map<string, Participant>();
-  const newElements = new Map<string, Participant>();
-
-  function getHandoffElements() {
-    return document.querySelectorAll<HandoffElement>(
-      'span[is="handoff-element"]',
-    );
-  }
 
   /**
    * Reads the incoming handoff measurements.
@@ -37,31 +16,44 @@ export default function initializeHandoff() {
    *
    * @returns A map of measurements keyed by the IDs in the fragment.
    */
-  for (const entry of location.hash.slice(prefix.length).split("|")) {
-    const [id, value] = entry.split("=");
-    try {
-      const decoded = decodeURIComponent(value);
-      const coordinates = decoded.split(",");
-      if (!decoded.startsWith("{") && coordinates.length !== 4) continue;
-      const payload = JSON.parse(decoded);
-      const axis = payload.axis;
-      const bounds = payload.bounds;
-      const styles = payload.styles ?? {};
-      const text = typeof payload.text === "string" ? payload.text : undefined;
-      oldElements.set(id, {
-        axis,
-        bounds,
-        styles,
-        text,
-      });
-    } catch {
-      continue;
+  function getOldElements() {
+    const elements = new Map<string, Participant>();
+    for (const entry of location.hash.slice(prefix.length).split("|")) {
+      const [id, value] = entry.split("=");
+      try {
+        const decoded = decodeURIComponent(value);
+        const coordinates = decoded.split(",");
+        if (!decoded.startsWith("{") && coordinates.length !== 4) continue;
+        const payload = JSON.parse(decoded);
+        const axis = payload.axis;
+        const bounds = payload.bounds;
+        const styles = payload.styles ?? {};
+        const text =
+          typeof payload.text === "string" ? payload.text : undefined;
+        elements.set(id, {
+          axis,
+          bounds,
+          styles,
+          text,
+        });
+      } catch {
+        continue;
+      }
     }
+    return elements;
   }
+
+  function getHandoffElements() {
+    return document.querySelectorAll<HandoffElement>(
+      'span[is="handoff-element"]',
+    );
+  }
+
+  const oldElements = getOldElements();
+  const newElements = new Map<string, Participant>();
 
   class HandoffElement extends HTMLSpanElement {
     static previews = new Map<string, () => void>();
-    static previewsStarted = false;
     static scheduled = false;
     get axis() {
       const axis = this.dataset.handoffAxis;
@@ -139,11 +131,9 @@ export default function initializeHandoff() {
         root.removeAttribute("data-handoff-pending");
         void HandoffElement.arrive();
       };
-      if (document.readyState === "loading")
-        document.addEventListener("DOMContentLoaded", prepare, {
-          once: true,
-        });
-      else queueMicrotask(prepare);
+      window.addEventListener("pagereveal", prepare, {
+        once: true,
+      });
     }
     disconnectedCallback() {
       newElements.delete(this.handoffId);
@@ -153,14 +143,21 @@ export default function initializeHandoff() {
         return;
       const bounds = this.getBoundingClientRect();
       if (!bounds.width || !bounds.height) return;
+      /**
+       * Pick the styles from `getComputedStyle` based on the fields
+       * specified in `data-handoff-transfer-styles`.
+       */
       const computed = getComputedStyle(this);
-      const fields = this.dataset.handoffTransferStyles?.split(" ");
-      const styles: Partial<
-        Pick<CSSStyleDeclaration, (typeof transferableStyles)[number]>
-      > = {};
-      for (const key of transferableStyles) {
-        if (fields?.includes(key)) styles[key] = computed[key];
-      }
+      const fields = this.dataset.handoffTransferStyles?.match(/\S+/g) ?? [];
+      const styles = Object.fromEntries(
+        fields.flatMap((field) => {
+          const value = computed[field as keyof CSSStyleDeclaration];
+          return typeof value === "string" ? [[field, value]] : [];
+        }),
+      );
+      /**
+       * If requested, get the text.
+       */
       const text =
         this.dataset.handoffTransferText === "false"
           ? undefined
@@ -206,11 +203,9 @@ export default function initializeHandoff() {
           const destination = new URL(this.href);
           if (entries.length) destination.hash = prefix + entries.join("|");
           event.preventDefault();
-          if (location.hash.startsWith(prefix)) {
-            const current = new URL(location.href);
-            current.hash = "";
-            history.replaceState(history.state, "", current);
-          }
+          const current = new URL(location.href);
+          current.hash = "";
+          history.replaceState(history.state, "", current);
           location.assign(destination.href);
         });
       }
