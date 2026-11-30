@@ -1,15 +1,12 @@
 {
-  "name": "@package/handoff",
+  "name": "@packages/handoff",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "exports": {
-    "./handoff-head": "./src/handoff-head/handoff-head.tsx",
-    "./handoff-element": "./src/handoff-element.tsx",
-    "./handoff-exit": "./src/handoff-exit.tsx",
-    "./handoff-head-script": "./src/handoff-head/handoff-head-script.ts",
+    "./handoff-head": "./src/handoff-head.tsx",
     "./handoff-link": "./src/handoff-link.tsx",
-    "./handoff-styles.css": "./src/handoff-head/handoff-styles.css"
+    "./handoff-element": "./src/handoff-element.tsx"
   },
   "scripts": {
     ".oxfmt": "oxfmt --write",

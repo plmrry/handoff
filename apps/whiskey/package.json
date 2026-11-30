@@ -14,11 +14,11 @@
     "start": "portless whiskey --app-port 4323 next start"
   },
   "dependencies": {
-    "@package/fonts": "workspace:*",
-    "@package/handoff": "workspace:*",
-    "@package/header": "workspace:*",
-    "@package/logo": "workspace:*",
-    "@package/sites-nav": "workspace:*",
+    "@packages/fonts": "workspace:*",
+    "@packages/handoff": "workspace:*",
+    "@packages/header": "workspace:*",
+    "@packages/logo": "workspace:*",
+    "@packages/sites-nav": "workspace:*",
     "@vercel/config": "latest",
     "geist": "latest",
     "next": "canary",

@@ -18,8 +18,7 @@ Three local sites share one 20 × 20 px hexagon logo. Uniform places it at the l
    their viewport rectangles in the destination URL fragment, beginning with
    `#__::handoff::` and separating entries with `|`. Its label is also a registered element. When measurements
    exist, the payload replaces any original destination fragment.
-3. `HandoffExit` optionally fades its direct child elements and their descendants
-   over 240 ms before the link loads the destination with `location.assign()`.
+3. The link loads the destination with `location.assign()`.
 4. The destination reads the fragment and waits until it can reveal registered
    elements. It temporarily translates and scales matching elements to the source
    rectangles, then uses `document.startViewTransition()` within its own document
@@ -83,6 +82,6 @@ To start Victor on its own at the same Portless hostname, run `corepack pnpm --d
 
 ## Try the transitions
 
-- **Cross-domain handoff.** Use the site switcher to navigate between any pair of Uniform, Victor, and Whiskey. The shared logo and switcher labels use app-supplied `data-handoff-id` values. Whiskey's radio menu uses `HandoffExit`. The custom runtime calls the browser APIs directly, without compatibility detection.
+- **Cross-domain handoff.** Use the site switcher to navigate between any pair of Uniform, Victor, and Whiskey. The shared logo and switcher labels use app-supplied `data-handoff-id` values. The custom runtime calls the browser APIs directly, without compatibility detection.
 
 The original standalone demo is archived in [`.archive/demo.mjs`](./.archive/demo.mjs).

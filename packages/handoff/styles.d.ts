@@ -1,1 +1,1 @@
-declare module "@package/handoff/handoff-styles.css";
+declare module "*/handoff-styles.css";

@@ -1,9 +1,9 @@
-import HandoffElement from "@package/handoff/handoff-element";
-import HandoffLink from "@package/handoff/handoff-link";
-import SharedHeader from "@package/header";
-import { HeaderMenu, HeaderMenuLink } from "@package/header/menu";
-import Logo from "@package/logo";
-import SitesNav from "@package/sites-nav";
+import HandoffElement from "@packages/handoff/handoff-element";
+import HandoffLink from "@packages/handoff/handoff-link";
+import SharedHeader from "@packages/header";
+import { HeaderMenu, HeaderMenuLink } from "@packages/header/menu";
+import Logo from "@packages/logo";
+import SitesNav from "@packages/sites-nav";
 
 export default function Header(props: { guide?: boolean }) {
   return (
@@ -54,12 +54,17 @@ export default function Header(props: { guide?: boolean }) {
               className="px-3 py-2 underline"
               key={site.name}
             >
-              {site.name}
+              <HandoffElement
+                className="inline-flex items-[inherit] gap-[inherit]"
+                data-handoff-id={`site-nav-link-${site.name}`}
+              >
+                {site.name}
+              </HandoffElement>
             </span>
           ) : (
             <HandoffLink
               className="px-3 py-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
-              data-handoff-id="header-site-name"
+              data-handoff-id={`site-nav-link-${site.name}`}
               href={site.href}
               key={site.name}
             >

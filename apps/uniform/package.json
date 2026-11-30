@@ -14,11 +14,11 @@
     "start": "portless uniform --app-port 4321 next start"
   },
   "dependencies": {
-    "@package/fonts": "workspace:*",
-    "@package/handoff": "workspace:*",
-    "@package/header": "workspace:*",
-    "@package/logo": "workspace:*",
-    "@package/sites-nav": "workspace:*",
+    "@packages/fonts": "workspace:*",
+    "@packages/handoff": "workspace:*",
+    "@packages/header": "workspace:*",
+    "@packages/logo": "workspace:*",
+    "@packages/sites-nav": "workspace:*",
     "@vercel/config": "latest",
     "next": "canary",
     "react": "19",

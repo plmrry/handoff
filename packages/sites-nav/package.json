@@ -1,5 +1,5 @@
 {
-  "name": "@package/sites-nav",
+  "name": "@packages/sites-nav",
   "version": "1.0.0",
   "private": true,
   "type": "module",

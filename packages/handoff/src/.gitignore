@@ -1,4 +1,4 @@
 *.*.tsx
 *.*.ts
 *.*.css
-!/handoff-head/debug-elements.d.ts
+!/debug-elements.d.ts

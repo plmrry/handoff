@@ -1,5 +1,5 @@
 {
-  "name": "@package/fonts",
+  "name": "@packages/fonts",
   "version": "1.0.0",
   "private": true,
   "type": "module",

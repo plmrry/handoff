@@ -11,11 +11,77 @@ export default function initializeHandoff() {
   });
 
   if (!customElements.get("handoff-element-old")) {
+    const incomingRectangles = new Map<
+      string,
+      { height: number; left: number; top: number; width: number }
+    >();
+    const hash = location.hash;
+    if (hash.startsWith(HANDOFF_HASH_PREFIX)) {
+      for (const entry of hash.slice(HANDOFF_HASH_PREFIX.length).split("|")) {
+        const separator = entry.indexOf("=");
+        if (separator <= 0) continue;
+
+        const coordinates = entry.slice(separator + 1).split(",");
+        if (
+          coordinates.length !== 4 ||
+          coordinates.some((coordinate) => !coordinate.trim())
+        ) {
+          continue;
+        }
+
+        const [top, left, bottom, right] = coordinates.map(Number);
+        const width = right - left;
+        const height = bottom - top;
+        if (
+          ![top, left, width, height].every(Number.isFinite) ||
+          width <= 0 ||
+          height <= 0
+        ) {
+          continue;
+        }
+
+        try {
+          const id = decodeURIComponent(entry.slice(0, separator));
+          incomingRectangles.set(id, { height, left, top, width });
+        } catch {
+          continue;
+        }
+      }
+    }
+
     customElements.define(
       "handoff-element-old",
-      class extends HTMLSpanElement {},
-      { extends: "span" },
+      class extends HTMLElement {
+        connectedCallback() {
+          const id = this.dataset.handoffId;
+          const rectangle = id ? incomingRectangles.get(id) : undefined;
+          if (!rectangle) return;
+
+          const { height, left, top, width } = rectangle;
+          Object.assign(this.style, {
+            backgroundColor: "red",
+            height: `${height}px`,
+            left: `${left}px`,
+            pointerEvents: "none",
+            position: "fixed",
+            top: `${top}px`,
+            width: `${width}px`,
+            zIndex: "30",
+          });
+        }
+      },
     );
+
+    if (incomingRectangles.size) {
+      const oldElements = document.createDocumentFragment();
+      for (const id of incomingRectangles.keys()) {
+        const oldElement = document.createElement("handoff-element-old");
+        oldElement.dataset.handoffElementOld = "";
+        oldElement.dataset.handoffId = id;
+        oldElements.append(oldElement);
+      }
+      document.body.prepend(oldElements);
+    }
   }
 
   if (!customElements.get("handoff-element")) {
