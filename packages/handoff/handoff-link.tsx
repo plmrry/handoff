@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import React from "react";
+import { HANDOFF_HASH_PREFIX } from "./constants";
 import type initializeHandoff from "./handoff";
 import HandoffElement from "./handoff-element";
 
@@ -10,7 +11,7 @@ export default function HandoffLink(props: {
   children: React.ReactNode;
   className?: string;
   handoff?: boolean;
-  href?: string;
+  href: string;
   transitionKey?: string;
   viewTransitionName?: string;
 }) {
@@ -51,7 +52,7 @@ export default function HandoffLink(props: {
     }
     if (!rectangles.size) return;
     const destination = new URL(link.href);
-    destination.hash = "#handoff&" + rectangles.toString();
+    destination.hash = HANDOFF_HASH_PREFIX + rectangles.toString();
     event.preventDefault();
     runtime.pendingNavigation = destination;
     const run = runtime.createRun("exit");
@@ -90,7 +91,7 @@ export default function HandoffLink(props: {
     <Link
       aria-current={props["aria-current"]}
       className={props.className}
-      href={props.href ?? "/"}
+      href={props.href}
       onClick={handleHandoff}
       onTouchStart={handleHandoff}
       prefetch={true}
@@ -98,9 +99,9 @@ export default function HandoffLink(props: {
     >
       <HandoffElement
         as="span"
-        className="handoff-link-content"
+        className="inline-flex items-[inherit] gap-[inherit]"
         transitionKey={
-          props.transitionKey ?? props.viewTransitionName ?? props.href ?? "/"
+          props.transitionKey ?? props.viewTransitionName ?? props.href
         }
       >
         {props.children}

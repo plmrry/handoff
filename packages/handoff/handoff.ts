@@ -15,9 +15,8 @@ type HandoffRun = {
   transition?: ViewTransition;
 };
 
-export default function initializeHandoff() {
+export default function initializeHandoff(fragmentPrefix: string) {
   const elements = new Map<HTMLElement, string>();
-  const fragmentPrefix = "#handoff&";
   const root = document.documentElement;
   let activeRun: HandoffRun | undefined;
   let pendingNavigation: undefined | URL;

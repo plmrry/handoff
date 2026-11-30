@@ -8,12 +8,18 @@ export default function HandoffElement(props: {
   children: React.ReactNode;
   className?: string;
   transitionKey: string;
+  viewTransitionName?: string;
 }) {
   const Element = props.as ?? "div";
   const ref = useHandoffElement(props.transitionKey);
 
   return (
-    <Element className={`handoff-element ${props.className}`} ref={ref}>
+    <Element
+      className={props.className}
+      data-handoff-element=""
+      ref={ref}
+      style={{ viewTransitionName: props.viewTransitionName }}
+    >
       {props.children}
     </Element>
   );

@@ -1,3 +1,4 @@
+import HandoffElement from "@package/handoff/element";
 import HandoffLink from "@package/handoff/link";
 import SharedHeader from "@package/header";
 import { HeaderMenu, HeaderMenuLink } from "@package/header/menu";
@@ -11,8 +12,8 @@ export default function Header() {
         <div className="flex min-h-16 items-stretch gap-3 ps-6 sm:ps-10 lg:ps-16">
           <>
             <div className="w-40" />
-            <HandoffLink
-              className="flex items-center gap-2 self-center text-xl font-normal tracking-tight underline-offset-4 hover:underline sm:gap-3 sm:text-2xl"
+            <HandoffElement
+              className="flex items-center gap-2 self-center text-xl font-normal tracking-tight sm:gap-3 sm:text-2xl"
               transitionKey="header-brand"
               viewTransitionName="header-logo"
             >
@@ -20,7 +21,7 @@ export default function Header() {
                 <Logo />
               </span>
               Whiskey
-            </HandoffLink>
+            </HandoffElement>
           </>
           <nav
             aria-label="Radio menu"
@@ -57,7 +58,7 @@ export default function Header() {
             {site.name}
           </HandoffLink>
         )}
-      </>
+      </SitesNav>
     </>
   );
 }

@@ -1,3 +1,4 @@
+import HandoffElement from "@package/handoff/element";
 import HandoffLink from "@package/handoff/link";
 import SharedHeader from "@package/header";
 import { HeaderMenu, HeaderMenuLink } from "@package/header/menu";
@@ -14,14 +15,14 @@ export default function Header(props: { guide?: boolean }) {
         >
           <>
             <div className="w-20" />
-            <HandoffLink
-              className="flex items-center gap-3 text-xl font-bold tracking-[-0.055em] focus-visible:outline-2 focus-visible:outline-offset-4"
+            <HandoffElement
+              className="flex items-center gap-3 text-xl font-bold tracking-[-0.055em]"
               transitionKey="header-brand"
               viewTransitionName="header-logo"
             >
               <Logo />
               Victor
-            </HandoffLink>
+            </HandoffElement>
             <div className="w-10" />
           </>
           <nav

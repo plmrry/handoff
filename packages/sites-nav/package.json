@@ -11,9 +11,6 @@
     ".oxlint": "oxlint --fix --fix-dangerously",
     "format": "pnpm .oxfmt && pnpm .oxlint"
   },
-  "dependencies": {
-    "@package/handoff": "workspace:*"
-  },
   "devDependencies": {
     "@types/react": "19",
     "next": "canary"

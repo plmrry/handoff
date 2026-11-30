@@ -1,4 +1,5 @@
 import "@package/handoff/styles.css";
+import { HANDOFF_HASH_PREFIX } from "./constants";
 import initializeHandoff from "./handoff";
 
 const reportNativeTransition = `
@@ -18,7 +19,7 @@ const reportNativeTransition = `
   });
 `;
 
-const handoffScript = `window.handoff = (${initializeHandoff.toString()})();`;
+const handoffScript = `window.handoff = (${initializeHandoff.toString()})(${JSON.stringify(HANDOFF_HASH_PREFIX)});`;
 
 export default function HandoffHead() {
   return (

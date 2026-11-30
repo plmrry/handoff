@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./handoff-head.tsx",
+    "./constants": "./constants.ts",
     "./element": "./handoff-element.tsx",
     "./handoff": "./handoff.ts",
     "./link": "./handoff-link.tsx",
