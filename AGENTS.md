@@ -91,8 +91,9 @@
 ## Working in this repository
 
 - Treat the active [handoff runtime](./packages/handoff/src/handoff.ts) and its exported
-  components as the source of truth. Ignore `handoff.v1.ts` when explaining or
-  updating the current implementation.
+  components as the source of truth. Treat files ending in `.<number>.ts` or
+  `.<number>.tsx` as archived versions. Ignore them when explaining or updating
+  the current implementation, and do not edit them.
 - Read applicable app-level agent instructions before editing an app.
 - Preserve existing uncommitted changes and re-read files immediately before
   editing. Use the current checkout; do not create Git worktrees.
