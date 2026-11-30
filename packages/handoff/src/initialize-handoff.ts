@@ -76,13 +76,8 @@ export default function initializeHandoff() {
         continue;
       }
     }
-
-    const url = new URL(location.href);
-    url.hash = "";
-    history.replaceState(history.state, "", url);
   }
 
-  const elements = new Set<HTMLElement>();
   const cancelPreviews = new Map<string, () => void>();
   const pendingVisibility = new Set<HTMLElement>();
   let acceptingEntrances = incomingMeasurements.size > 0;
@@ -131,68 +126,9 @@ export default function initializeHandoff() {
     });
   }
 
-  document.addEventListener("register-handoff-element", (event) => {
-    if (event instanceof CustomEvent && event.detail instanceof HTMLElement) {
-      elements.add(event.detail);
-      const id = event.detail.dataset.handoffId;
-      if (id) cancelPreviews.get(id)?.();
-    }
-  });
-
-  function fadeUnmatchedElements() {
-    if (!incomingMeasurements.size) return;
-    const renderedElements = document.querySelectorAll<HTMLElement>(
-      "[data-handoff-element][data-handoff-id]",
-    );
-    const renderedIds = new Set(
-      Array.from(renderedElements, (element) => element.dataset.handoffId),
-    );
-
-    for (const [id, { bounds, text, ...styles }] of incomingMeasurements) {
-      if (renderedIds.has(id) || !bounds || !text?.trim()) continue;
-
-      const preview = document.createElement("span");
-      if (
-        !("startViewTransition" in preview) ||
-        typeof preview.startViewTransition !== "function"
-      )
-        return;
-      preview.className =
-        "pointer-events-none flex items-center whitespace-nowrap select-none";
-      preview.dataset.handoffFadeId = id;
-      preview.setAttribute("aria-hidden", "true");
-      const label = document.createElement("span");
-      label.textContent = text;
-      preview.append(label);
-      applyBounds(preview, bounds);
-      Object.assign(preview.style, styles);
-      document.body.append(preview);
-      try {
-        const transition: ViewTransition = preview.startViewTransition(() => {
-          label.style.opacity = "0";
-        });
-        const removePreview = () => {
-          if (!cancelPreviews.delete(id)) return;
-          window.removeEventListener("pagehide", cancel);
-          preview.remove();
-        };
-        const cancel = () => {
-          transition.skipTransition();
-          removePreview();
-        };
-        cancelPreviews.set(id, cancel);
-        window.addEventListener("pagehide", cancel, { once: true });
-        void transition.ready.catch(removePreview);
-        void transition.finished.then(removePreview, removePreview);
-      } catch {
-        preview.remove();
-      }
-    }
-  }
-
   if (!window.customElements) return;
   if (!customElements.get("handoff-element")) {
-    const pendingArrivals = new Set<HTMLElement>();
+    const pendingScopes = new Map<HTMLElement, Set<HTMLElement>>();
     const handled = new WeakSet<HTMLElement>();
 
     function findScope(element: HTMLElement) {
@@ -213,7 +149,7 @@ export default function initializeHandoff() {
       let scope = anchor.parentElement;
       while (
         scope &&
-        ["inline", "contents"].includes(getComputedStyle(scope).display)
+        ["contents", "inline"].includes(getComputedStyle(scope).display)
       ) {
         scope = scope.parentElement;
       }
@@ -223,15 +159,15 @@ export default function initializeHandoff() {
     function measure(element: HTMLElement, incoming?: HandoffMeasurement) {
       const style = getComputedStyle(element);
       return {
-        element,
-        incoming,
-        target: element.getBoundingClientRect(),
-        original: element.getAttribute("style"),
         display: style.display,
+        element,
+        fragmented: element.getClientRects().length > 1,
+        incoming,
         marginBottom: style.marginBottom,
         marginRight: style.marginRight,
         marginTop: style.marginTop,
-        fragmented: element.getClientRects().length > 1,
+        original: element.getAttribute("style"),
+        target: element.getBoundingClientRect(),
       };
     }
 
@@ -247,7 +183,7 @@ export default function initializeHandoff() {
         return;
 
       const originalScopeStyle = scope.getAttribute("style");
-      const restoreStyle = (element: HTMLElement, original: string | null) => {
+      const restoreStyle = (element: HTMLElement, original: null | string) => {
         if (original === null) element.removeAttribute("style");
         else element.setAttribute("style", original);
       };
@@ -260,7 +196,7 @@ export default function initializeHandoff() {
           element.querySelector("[data-handoff-element]"),
       );
       const endHeight = flowEntry ? scope.getBoundingClientRect().height : 0;
-      let transition: ViewTransition | undefined;
+      let transition: undefined | ViewTransition;
       let finished = false;
       let staged = true;
       const restoreEntries = () => {
@@ -291,13 +227,13 @@ export default function initializeHandoff() {
         scope.setAttribute("data-handoff-running", "");
         for (const entry of entries) {
           const {
-            element,
             display,
+            element,
+            fragmented,
             incoming,
-            target,
             marginBottom,
             marginRight,
-            fragmented,
+            target,
           } = entry;
           if (!incoming) {
             element.style.visibility = "hidden";
@@ -308,8 +244,8 @@ export default function initializeHandoff() {
           element.setAttribute("data-handoff-snapshot", "");
           if (fragmented) {
             Object.assign(element.style, {
-              position: "relative",
               left: "0px",
+              position: "relative",
               top: "0px",
             });
             continue;
@@ -319,10 +255,10 @@ export default function initializeHandoff() {
           const height = bounds.bottom - bounds.top;
           Object.assign(element.style, typography, {
             boxSizing: "border-box",
-            minWidth: `${width}px`,
+            maxHeight: `${height}px`,
             maxWidth: `${width}px`,
             minHeight: `${height}px`,
-            maxHeight: `${height}px`,
+            minWidth: `${width}px`,
             translate: "none",
           });
           if (entry !== flowEntry) {
@@ -331,7 +267,7 @@ export default function initializeHandoff() {
           }
         }
         for (const entry of entries) {
-          const { element, incoming, target, fragmented } = entry;
+          const { element, fragmented, incoming, target } = entry;
           if (!incoming) continue;
           const bounds = incoming.bounds ?? target;
           if (entry === flowEntry) {
@@ -376,144 +312,149 @@ export default function initializeHandoff() {
       }
     }
 
-    function renderArrivals() {
-      const arrivals = [...pendingArrivals].filter((element) =>
-        pendingVisibility.has(element),
-      );
-      if (arrivals.length && document.readyState === "loading") {
-        let lastNode: Node = document.documentElement;
-        while (lastNode.lastChild) lastNode = lastNode.lastChild;
-        if (
-          arrivals.some((element) =>
-            (element.closest("[data-handoff-scope]") ?? element).contains(
-              lastNode,
+    function startScope(scope: HTMLElement) {
+      const participants = pendingScopes.get(scope);
+      if (!participants) return;
+      pendingScopes.delete(scope);
+      try {
+        const entries = Array.from(
+          scope.querySelectorAll<HTMLElement>("[data-handoff-pending]"),
+        )
+          .filter(
+            (element) =>
+              participants.has(element) && pendingVisibility.has(element),
+          )
+          .map((element) =>
+            measure(
+              element,
+              incomingMeasurements.get(element.dataset.handoffId ?? ""),
             ),
           )
-        ) {
-          requestAnimationFrame(renderArrivals);
-          return;
-        }
-      }
-      pendingArrivals.clear();
-      try {
-        const scopes = new Map<HTMLElement, ReturnType<typeof measure>[]>();
-        for (const element of arrivals) {
-          if (!element.isConnected) continue;
-          const scope = findScope(element);
-          if (!scope) continue;
-          const incoming = incomingMeasurements.get(
-            element.dataset.handoffId ?? "",
-          );
-          const entry = measure(element, incoming);
-          if (entry.target.width <= 0 || entry.target.height <= 0) continue;
-          const group = scopes.get(scope);
-          if (group) group.push(entry);
-          else scopes.set(scope, [entry]);
-        }
-        for (const [scope, entries] of scopes) {
-          entries.sort((a, b) =>
-            a.element.compareDocumentPosition(b.element) &
-            Node.DOCUMENT_POSITION_FOLLOWING
-              ? -1
-              : 1,
-          );
-          transitionScope(scope, entries);
-        }
+          .filter(({ target }) => target.width > 0 && target.height > 0);
+        if (entries.length) transitionScope(scope, entries);
       } finally {
-        for (const element of arrivals) revealElement(element);
+        for (const element of participants) revealElement(element);
       }
     }
 
-    const createHandoffClass = (NativeElement: typeof HTMLElement) =>
-      class HandoffElement extends NativeElement {
-        connectedCallback() {
-          if (!this.isConnected) return;
-          this.toggleAttribute("data-handoff-element", true);
-          this.dispatchEvent(
-            new CustomEvent("register-handoff-element", {
-              bubbles: true,
-              detail: this,
-            }),
-          );
-          const id = this.dataset.handoffId;
-          if (!id) return;
-          const measurement = incomingMeasurements.get(id);
+    class HandoffElement extends HTMLSpanElement {
+      static fadeUnmatchedElements() {
+        if (!incomingMeasurements.size) return;
+        const renderedElements = document.querySelectorAll<HTMLElement>(
+          "[data-handoff-element][data-handoff-id]",
+        );
+        const renderedIds = new Set(
+          Array.from(renderedElements, (element) => element.dataset.handoffId),
+        );
+
+        for (const [id, { bounds, text, ...styles }] of incomingMeasurements) {
+          if (renderedIds.has(id) || !bounds || !text?.trim()) continue;
+
+          const preview = document.createElement("span");
           if (
-            (measurement
-              ? !hasVisualStyles(measurement)
-              : !acceptingEntrances) ||
-            !("startViewTransition" in this) ||
-            typeof this.startViewTransition !== "function" ||
-            handled.has(this)
+            !("startViewTransition" in preview) ||
+            typeof preview.startViewTransition !== "function"
           )
             return;
-          handled.add(this);
-          stageElement(this);
-          pendingArrivals.add(this);
-          if (pendingArrivals.size !== 1) return;
-          if (document.readyState === "loading")
-            requestAnimationFrame(renderArrivals);
-          else queueMicrotask(renderArrivals);
+          preview.className =
+            "pointer-events-none flex items-center whitespace-nowrap select-none";
+          preview.dataset.handoffFadeId = id;
+          preview.setAttribute("aria-hidden", "true");
+          const label = document.createElement("span");
+          label.textContent = text;
+          preview.append(label);
+          applyBounds(preview, bounds);
+          Object.assign(preview.style, styles);
+          document.body.append(preview);
+          try {
+            const transition: ViewTransition = preview.startViewTransition(
+              () => {
+                label.style.opacity = "0";
+              },
+            );
+            const removePreview = () => {
+              if (!cancelPreviews.delete(id)) return;
+              window.removeEventListener("pagehide", cancel);
+              preview.remove();
+            };
+            const cancel = () => {
+              transition.skipTransition();
+              removePreview();
+            };
+            cancelPreviews.set(id, cancel);
+            window.addEventListener("pagehide", cancel, { once: true });
+            void transition.ready.catch(removePreview);
+            void transition.finished.then(removePreview, removePreview);
+          } catch {
+            preview.remove();
+          }
         }
-      };
+      }
+
+      connectedCallback() {
+        if (!this.isConnected) return;
+        this.toggleAttribute("data-handoff-element", true);
+        const id = this.dataset.handoffId;
+        if (!id) return;
+        cancelPreviews.get(id)?.();
+        const measurement = incomingMeasurements.get(id);
+        if (
+          (measurement ? !hasVisualStyles(measurement) : !acceptingEntrances) ||
+          !("startViewTransition" in this) ||
+          typeof this.startViewTransition !== "function" ||
+          handled.has(this)
+        )
+          return;
+        const scope = findScope(this);
+        if (!scope) return;
+        handled.add(this);
+        stageElement(this);
+        const participants = pendingScopes.get(scope);
+        if (participants) {
+          participants.add(this);
+        } else {
+          pendingScopes.set(scope, new Set([this]));
+          if (document.readyState !== "loading")
+            queueMicrotask(() => startScope(scope));
+        }
+      }
+    }
 
     try {
+      customElements.define("handoff-element", HandoffElement, {
+        extends: "span",
+      });
       customElements.define(
-        "handoff-element",
-        createHandoffClass(HTMLSpanElement),
-        {
-          extends: "span",
+        "handoff-ready",
+        class extends HTMLSpanElement {
+          connectedCallback() {
+            const scope = this.previousElementSibling;
+            if (scope instanceof HTMLElement) startScope(scope);
+          }
         },
+        { extends: "span" },
       );
-      defineNativeHandoff("nav");
     } catch {
       return;
     }
 
-    function defineNativeHandoff(tag: string) {
-      const name = `handoff-element-${tag}`;
-      if (tag.includes("-") || customElements.get(name)) return;
-      const NativeElement = document.createElement(tag)
-        .constructor as typeof HTMLElement;
-      customElements.define(name, createHandoffClass(NativeElement), {
-        extends: tag,
-      });
-    }
-
-    const selector = "[data-handoff-element]:not(:defined)";
-    function registerNativeHandoffs(root: Element | Document) {
-      if (root instanceof HTMLElement && root.matches(selector)) {
-        defineNativeHandoff(root.localName);
+    if (
+      incomingMeasurements.size &&
+      document.createElement("span", { is: "handoff-element" }) instanceof
+        HandoffElement
+    ) {
+      const finishParsing = () => {
+        acceptingEntrances = false;
+        for (const scope of pendingScopes.keys()) startScope(scope);
+        HandoffElement.fadeUnmatchedElements();
+      };
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", finishParsing, {
+          once: true,
+        });
+      } else {
+        finishParsing();
       }
-      for (const element of root.querySelectorAll<HTMLElement>(selector)) {
-        defineNativeHandoff(element.localName);
-      }
-    }
-
-    registerNativeHandoffs(document);
-    new MutationObserver((records) => {
-      for (const record of records) {
-        for (const node of record.addedNodes) {
-          if (node instanceof HTMLElement) registerNativeHandoffs(node);
-        }
-      }
-    }).observe(document, { childList: true, subtree: true });
-  }
-
-  if (incomingMeasurements.size) {
-    const span = document.createElement("span", { is: "handoff-element" });
-    const constructor = customElements.get("handoff-element");
-    if (!constructor || !(span instanceof constructor)) return;
-    const scheduleUnmatchedFades = () => {
-      acceptingEntrances = false;
-      requestAnimationFrame(fadeUnmatchedElements);
-    };
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", scheduleUnmatchedFades, {
-        once: true,
-      });
-    } else {
-      scheduleUnmatchedFades();
     }
   }
 
@@ -525,8 +466,6 @@ export default function initializeHandoff() {
           super();
 
           const handleHandoff = (event: Event) => {
-            if (event.type !== "click") return;
-
             event.preventDefault();
 
             const measurements = new Map<string, HandoffMeasurement>();
@@ -534,12 +473,15 @@ export default function initializeHandoff() {
             const linkId =
               this.firstElementChild?.getAttribute("data-handoff-id");
 
-            const connectedElements = [...elements].filter(
+            const connectedElements = Array.from(
+              document.querySelectorAll<HTMLElement>(
+                "[data-handoff-element][data-handoff-id]",
+              ),
+            ).filter(
               (element) =>
-                element.isConnected &&
-                (element.dataset.handoffTransferBounds !== "false" ||
-                  element.dataset.handoffTransferText !== "false" ||
-                  Boolean(element.dataset.handoffTransferStyles)),
+                element.dataset.handoffTransferBounds !== "false" ||
+                element.dataset.handoffTransferText !== "false" ||
+                Boolean(element.dataset.handoffTransferStyles),
             );
 
             for (const element of connectedElements) {
@@ -600,39 +542,19 @@ export default function initializeHandoff() {
               destination.hash = HANDOFF_HASH_PREFIX + payload;
             }
 
+            if (location.hash.startsWith(HANDOFF_HASH_PREFIX)) {
+              const current = new URL(location.href);
+              current.hash = "";
+              history.replaceState(history.state, "", current);
+            }
             location.assign(destination.href);
           };
 
           this.addEventListener("click", handleHandoff);
-          this.addEventListener("touchstart", handleHandoff);
         }
       },
       { extends: "a" },
     );
   }
-
-  window.addEventListener("pagereveal", () => {});
-  window.addEventListener("pageshow", () => {});
-  window.addEventListener("pageswap", () => {});
-  window.addEventListener("pagehide", () => {});
-  document.addEventListener("prerenderingchange", () => {});
-
-  return {
-    canAnimate: () => undefined,
-    createRun: () => undefined,
-    get elements() {
-      return elements;
-    },
-    finishRun: () => undefined,
-    get leaving() {
-      return undefined;
-    },
-    nameSnapshot: () => undefined,
-    get pendingNavigation() {
-      return undefined;
-    },
-    set pendingNavigation(_value: undefined | URL) {},
-    setStyle: () => undefined,
-  };
 }
 export type initializeHandoff = typeof initializeHandoff;

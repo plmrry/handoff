@@ -16,8 +16,10 @@ previews. The demo apps use this path relative to their stylesheet.
 ```
 
 Render `HandoffHead` once at the start of the root layout's body. It imports
-the package stylesheet and emits a native inline script so the browser
-registers the custom elements before parsing the header. [HandoffHead](./src/handoff-head.tsx)
+the package stylesheet and uses `useServerInsertedHTML` to emit one native
+inline script per document. The parser registers the custom elements before
+reaching the header. Client remounts reuse the installed runtime.
+[HandoffHead](./src/handoff-head.tsx) · [HandoffBootstrap](./src/handoff-bootstrap.tsx)
 
 Pass a required `urls` array. The prerender rule matches anchors with
 `data-handoff-link` whose destinations match the supplied URLs.
@@ -56,10 +58,15 @@ export default function Header() {
           Whiskey
         </HandoffElement>
       </header>
-      <div className="flow-root" data-handoff-scope suppressHydrationWarning>
+      <span hidden is="handoff-ready" />
+      <nav
+        aria-label="Sites"
+        className="flow-root"
+        data-handoff-scope
+        suppressHydrationWarning
+      >
         <HandoffElement
-          aria-label="Sites"
-          as="nav"
+          className="flex"
           data-handoff-id="sites-nav"
           transfer={{ bounds: true }}
         >
@@ -71,7 +78,8 @@ export default function Header() {
             Victor
           </HandoffLink>
         </HandoffElement>
-      </div>
+      </nav>
+      <span hidden is="handoff-ready" />
     </>
   );
 }
@@ -80,11 +88,9 @@ export type Header = typeof Header;
 
 ## Choosing what to transfer
 
-`HandoffElement` accepts a native HTML tag in `as` and defaults to
-`<span is="handoff-element">`. With `as="nav"` and `aria-label="Sites"`, it
-renders the navigation landmark itself. The runtime defines the customizations
-for `span` and `nav` at startup and registers other native tags as it discovers
-their handoff markup. `HandoffElement` also accepts `children`, a required
+`HandoffElement` renders a customized span. The Sites navigation uses a native
+`nav` as the transition scope and a flex handoff span for the resizing bar.
+`HandoffElement` accepts `children`, a required
 `data-handoff-id`, an optional `className`, and the transfer options below.
 `HandoffLink` takes `children`, `data-handoff-id`, the transfer options, and a
 required string `href`. It applies its optional `className` and `aria-current`
@@ -115,27 +121,25 @@ an equals sign, and a URL-encoded JSON object. A vertical bar separates
 entries. For example, a decoded entry for `header-site-name` might contain
 `{"bounds":{"bottom":56,"left":24,"right":144,"top":16},"text":"Whiskey","fontSize":"20px"}`.
 With at least one measurement, the payload replaces the link's original
-fragment. With none, the link keeps its original URL. Both paths navigate
-using `location.assign()`.
+fragment. With none, the link keeps its original URL. Before either path calls
+`location.assign()`, the sender clears its own handoff fragment with
+`history.replaceState()`, preserving the rest of the current history entry.
 
-At startup the destination reads the entries into a map keyed by ID and clears
-the handoff fragment with `history.replaceState()`. The parser also accepts
+At startup the destination reads the entries into a map keyed by ID and leaves
+the handoff fragment in the URL. The parser also accepts
 bounds-only JSON and the older `top,left,bottom,right` coordinate string.
 [Navigation runtime](./src/initialize-handoff.ts)
 
 ## What animates on arrival
 
-Use `data-handoff-scope` on an ancestor to group participants into one element-scoped transition. In the demo, the shared header is the scope for the hexagon and site name. A separate `flow-root` wrapper is the scope for the Sites navigation and its three labels. Both scope elements use `suppressHydrationWarning` because the runtime sets temporary attributes before React hydrates them. Without an explicit scope, the runtime looks above the outermost registered ancestor for a parent whose display is neither `inline` nor `contents`.
+Use `data-handoff-scope` on an ancestor to group participants into one element-scoped transition. In the demo, the shared header is the scope for the hexagon and site name. The native Sites navigation is the `flow-root` scope for its resizing span and three labels. Both scope elements use `suppressHydrationWarning` because the runtime sets temporary attributes before React hydrates them. Without an explicit scope, the runtime looks above the outermost registered ancestor for a parent whose display is neither `inline` nor `contents`.
 
 - **Matched elements.** The runtime measures the destination boxes before changing layout and applies `view-transition-name: match-element` to each matched node. It stages the incoming size, position, and typography, reserving each leaf’s destination space with margins. The scope calls `Element.startViewTransition()` once for the batch. Its update callback restores the destination styles. The browser animates each named group from the staged appearance to the destination appearance. Both snapshots contain the destination children, so Whiskey → Victor shows “Victor” in both. A fragmented inline label keeps its line breaks and uses only the incoming position.
 - **Resizing navigation.** Make the bounds-only navigation the sole direct child of its scope, with registered labels inside it. The navigation and each label get separate snapshot groups. The live nav takes its destination size in the update callback. The scope’s transparent `::before` pseudo-element supplies the two wrapper heights. Its snapshot group, `handoff-flow-size`, animates in normal flow so the content below tracks the visible bottom border.
-- **Source-only ID.** An entry with bounds and nonblank text becomes a temporary, `aria-hidden` preview at the incoming rectangle, styled with the transferred typography. For a menu trigger, the preview includes the label and chevron. The preview fades out in its own element-scoped transition. It is removed when the transition finishes or fails. A late match or `pagehide` cancels and removes it.
-- **Destination-only ID.** Each demo header assigns its three menu triggers stable, site-specific IDs and uses `transferAll`. On a handoff, the arriving triggers fade in at their final positions through an element-scoped transition. Direct visits show the triggers immediately. The popups and their items remain ordinary Base UI controls.
+- **Source-only ID.** An entry with bounds and nonblank text becomes a temporary, `aria-hidden` preview at the incoming rectangle, styled with the transferred typography. For a `header-menu-<site>-<menu>` ID, the demo’s menu stylesheet draws the same chevron beside the preview text as it does on the live trigger. The preview fades out in its own element-scoped transition. It is removed when the transition finishes or fails. A late match or `pagehide` cancels and removes it.
+- **Destination-only ID.** On a valid handoff, a registered participant whose ID is absent from the payload fades in at its final position within its element-scoped transition. The demo’s three menu triggers use site-specific IDs and `transferAll`, so they enter this way on every site switch. Base UI handles their popups and items. Direct visits show all participants immediately. A destination-only participant added after `DOMContentLoaded` also appears immediately.
 
-Pending wrappers retain their layout boxes. If the HTML parser is still
-inside a matched element, the runtime waits another frame before measuring the
-batch. This gives streamed children, such as the logo SVG, time to supply the
-element's dimensions. If preparation exceeds 250 ms or a `pagehide` interrupts it,
+Pending participants retain their layout boxes. Place a hidden `<span is="handoff-ready">` immediately after each scope. Its connection starts that scope’s transition as soon as its markup is complete. At `DOMContentLoaded`, any pending scopes without a marker start and source-only previews begin fading. If preparation exceeds 250 ms or a `pagehide` interrupts it,
 the runtime reveals the wrappers and discards the pending arrival. Later
 children appear in their normal positions.
 

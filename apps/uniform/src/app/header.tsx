@@ -63,10 +63,14 @@ export default function Header(props: { guide?: boolean }) {
           </nav>
         </div>
       </SharedHeader>
-      <div className="flow-root" data-handoff-scope suppressHydrationWarning>
+      <span hidden is="handoff-ready" />
+      <nav
+        aria-label="Sites"
+        className="flow-root"
+        data-handoff-scope
+        suppressHydrationWarning
+      >
         <HandoffElement
-          aria-label="Sites"
-          as="nav"
           className="flex h-16 items-center gap-2 border-be border-white/25 px-6 font-(family-name:--font-geist-pixel) text-lg tracking-widest uppercase *:flex *:items-center sm:gap-4 sm:text-xl"
           data-handoff-id="sites-nav"
           transfer={{ bounds: true }}
@@ -95,7 +99,8 @@ export default function Header(props: { guide?: boolean }) {
             ),
           )}
         </HandoffElement>
-      </div>
+      </nav>
+      <span hidden is="handoff-ready" />
     </>
   );
 }
