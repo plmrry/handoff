@@ -18,6 +18,7 @@
     "strictNullChecks": true,
     "target": "ESNext",
     "tsBuildInfoFile": "node_modules/.tsbuildinfo",
+    "types": ["node"],
     "useUnknownInCatchVariables": true
   },
   "exclude": ["node_modules"],
