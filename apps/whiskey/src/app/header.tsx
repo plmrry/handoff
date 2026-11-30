@@ -60,7 +60,6 @@ export default function Header() {
           </nav>
         </div>
       </SharedHeader>
-      <span hidden is="handoff-ready" />
       <nav
         aria-label="Sites"
         className="flow-root"
@@ -97,7 +96,6 @@ export default function Header() {
           )}
         </HandoffElement>
       </nav>
-      <span hidden is="handoff-ready" />
     </>
   );
 }

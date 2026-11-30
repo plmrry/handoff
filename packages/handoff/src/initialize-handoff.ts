@@ -421,16 +421,6 @@ export default function initializeHandoff() {
       customElements.define("handoff-element", HandoffElement, {
         extends: "span",
       });
-      customElements.define(
-        "handoff-ready",
-        class extends HTMLSpanElement {
-          connectedCallback() {
-            const scope = this.previousElementSibling;
-            if (scope instanceof HTMLElement) startScope(scope);
-          }
-        },
-        { extends: "span" },
-      );
     } catch {
       return;
     }

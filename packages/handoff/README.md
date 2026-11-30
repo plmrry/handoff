@@ -62,7 +62,6 @@ export default function Header() {
           Whiskey
         </HandoffElement>
       </header>
-      <span hidden is="handoff-ready" />
       <nav
         aria-label="Sites"
         className="flow-root"
@@ -83,7 +82,6 @@ export default function Header() {
           </HandoffLink>
         </HandoffElement>
       </nav>
-      <span hidden is="handoff-ready" />
     </>
   );
 }
@@ -144,9 +142,7 @@ Use `data-handoff-scope` on an ancestor to group participants. The nearest scope
 - **Destination-only ID.** On a handoff, a participant whose ID is absent from the payload stays hidden during the scope’s old capture. In the update callback it becomes visible and gets its own named group, which fades in at its final position. The demo’s three arriving menu triggers enter with the header’s transition. Each trigger has a site-specific ID and uses `transferAll`. Its Base UI popup and items render in a portal outside the handoff.
 - **Source-only ID.** If an ID is still missing from the destination at `DOMContentLoaded`, its incoming bounds and nonblank text can create a temporary, `aria-hidden` preview. The runtime positions the preview at the incoming rectangle, applies any transferred typography, and fades the label out in the preview’s own element-scoped transition. The demo’s menu stylesheet draws the live trigger’s chevron on `header-menu-<site>-<menu>` previews, so it fades with the label. Completion, failure, a late match, or `pagehide` removes the preview. [Menu styles](../header/menu.css)
 
-Place a hidden `<span is="handoff-ready">` immediately after each scope.
-When the marker connects, it starts the previous sibling’s pending batch.
-Until then, pending participants stay hidden but retain their layout boxes.
+During parsing, pending participants stay hidden but retain their layout boxes.
 At `DOMContentLoaded`, the runtime starts any remaining scopes, checks for
 source-only previews, and stops accepting destination-only entrances. A
 destination-only element added later appears immediately. A late match can

@@ -34,7 +34,7 @@ Each site also has three menu triggers with site-specific IDs. Victor’s “Sec
 ## Why there are two runtimes
 
 - **The simple runtime is the default.** Its two custom elements own registration, navigation, and arrival. As spans connect, the runtime schedules their scope for an animation frame. If the parser is still inside that scope, it waits another frame so a partially parsed logo or label does not determine the starting geometry. It handles matched movement, typography, and one-sided fades. [Simple initializer](../packages/handoff/src/initialize-handoff.simple.ts)
-- **The full runtime is selected with `<HandoffHead urls={urls} simple={false} />`.** It hides pending participants while preserving their layout boxes. A hidden readiness marker after each scope starts its transition as soon as that scope’s markup is complete. It also handles fragmented inline labels and uses a transparent sizing snapshot to keep the content below the Sites bar aligned with its moving bottom border. Both runtimes consume the demo’s handoff markup. [Full initializer](../packages/handoff/src/initialize-handoff.ts) · [Package guide](../packages/handoff/README.md)
+- **The full runtime is selected with `<HandoffHead urls={urls} simple={false} />`.** It hides pending participants while preserving their layout boxes. At `DOMContentLoaded`, it starts each pending scope’s transition. It also handles fragmented inline labels and uses a transparent sizing snapshot to keep the content below the Sites bar aligned with its moving bottom border. Both runtimes consume the demo’s handoff markup. [Full initializer](../packages/handoff/src/initialize-handoff.ts) · [Package guide](../packages/handoff/README.md)
 
 ## Why the workaround exists, and what could replace it
 
