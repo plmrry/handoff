@@ -2,6 +2,14 @@
   --view-transition-duration-ms: 800;
 }
 
+body {
+  view-transition-name: none;
+}
+
+[data-handoff-pending] [data-handoff-id] {
+  visibility: hidden;
+}
+
 ::view-transition-group(*) {
   animation-duration: calc(var(--view-transition-duration-ms) * 1ms);
 }

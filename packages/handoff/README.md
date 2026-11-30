@@ -121,7 +121,7 @@ contribute an entry.
 The fragment starts with `#__::handoff::`. Each entry is a URL-encoded ID,
 an equals sign, and a URL-encoded JSON object. A vertical bar separates
 entries. For example, a decoded entry for `header-site-name` might contain
-`{"bounds":{"bottom":56,"left":24,"right":144,"top":16},"text":"Whiskey","fontSize":"20px"}`.
+`{"bounds":{"bottom":56,"left":24,"right":144,"top":16},"styles":{"fontSize":"20px"},"text":"Whiskey"}`.
 With at least one measurement, the payload replaces the link's original
 fragment. With none, the link keeps its original URL. Before either path calls
 `location.assign()`, the sender clears its own handoff fragment with
