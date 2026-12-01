@@ -7,7 +7,7 @@ import { Header } from "./header";
 export default async function Home() {
   await connection();
   return (
-    <main className="w-dvw min-h-dvh grid place-content-center place-items-center gap-y-8">
+    <main className="grid min-h-dvh w-dvw place-content-center place-items-center gap-y-8">
       <Header />
       <React.Suspense name="Boxes">
         <Boxes />

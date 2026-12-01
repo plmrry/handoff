@@ -18,7 +18,9 @@ interface Rect extends Point {
 export function Boxes() {
   React.use(ReactDom.browser("Browser only."));
 
-  const [oldPoints, setOldPoints] = React.useState<Rect[] | undefined>(undefined);
+  const [oldPoints, setOldPoints] = React.useState<Rect[] | undefined>(
+    undefined,
+  );
 
   const searchParams = useSearchParams();
 
@@ -106,10 +108,12 @@ export function Boxes() {
   );
 
   return (
-    <section className="ring-4 ring-fuchsia-600/20 p-4 relative rounded-2xl w-[70dvw] aspect-video">
+    <section className="relative aspect-video w-[70dvw] rounded-2xl p-4 ring-4 ring-fuchsia-600/20">
       {oldPoints
         ? oldPoints.map(({ height, width, x, y }, index) => (
-            <React.Fragment key={`fragment-${index}-${x}-${y}-${width}-${height}`}>
+            <React.Fragment
+              key={`fragment-${index}-${x}-${y}-${width}-${height}`}
+            >
               <Box
                 height={height}
                 index={index}
@@ -142,7 +146,7 @@ function Box(props: {
 }) {
   return (
     <div
-      className="absolute cursor-pointer rounded-2xl shadow-center-5 shadow-amber-500 animate-pulse grid place-items-center text-background -translate-x-1/2 -translate-y-1/2 inset-bs-1/2 inset-s-(--new-x) w-(--width) h-(--height)"
+      className="absolute inset-s-(--new-x) inset-bs-1/2 grid h-(--height) w-(--width) -translate-x-1/2 -translate-y-1/2 animate-pulse cursor-pointer place-items-center rounded-2xl text-background shadow-center-5 shadow-amber-500"
       style={{
         ["--height" as keyof React.CSSProperties]: `${props.height}px`,
         ["--new-x" as keyof React.CSSProperties]: `${props.newPoint.x}%`,
@@ -216,7 +220,7 @@ function MovingBox(props: {
       name={`box-${props.index}`}
     >
       <div
-        className="absolute cursor-pointer rounded-2xl shadow-center-5 shadow-fuchsia-500 animate-pulse w-(--width) h-(--height) grid place-items-center text-background inset-s-(--new-x) inset-bs-(--new-y) -translate-x-1/2 -translate-y-1/2 data-state-old:bg-pink-400 data-state-old:inset-s-(--old-x) data-state-old:inset-bs-(--old-y)"
+        className="absolute inset-s-(--new-x) inset-bs-(--new-y) grid h-(--height) w-(--width) -translate-x-1/2 -translate-y-1/2 animate-pulse cursor-pointer place-items-center rounded-2xl text-background shadow-center-5 shadow-fuchsia-500 data-state-old:inset-s-(--old-x) data-state-old:inset-bs-(--old-y) data-state-old:bg-pink-400"
         data-dx={distance.dx}
         data-dy={distance.dy}
         data-state-old={isOld ? true : undefined}

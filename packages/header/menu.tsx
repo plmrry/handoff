@@ -20,7 +20,7 @@ export function HeaderMenu(props: {
           className={props.className ?? "z-50"}
           sideOffset={8}
         >
-          <Menu.Popup className="min-w-52 max-w-[calc(100vw-2rem)] border border-white/40 bg-black p-1 text-sm text-white shadow-lg outline-none">
+          <Menu.Popup className="max-w-[calc(100vw-2rem)] min-w-52 border border-white/40 bg-black p-1 text-sm text-white shadow-lg outline-none">
             {props.children}
           </Menu.Popup>
         </Menu.Positioner>

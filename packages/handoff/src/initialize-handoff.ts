@@ -100,7 +100,7 @@ export default function initializeHandoff() {
     update?: () => void,
     cleanup?: () => void,
   ) {
-    let transition: ViewTransition | undefined;
+    let transition: undefined | ViewTransition;
     const finish = () => {
       if (cancelTransitions.delete(cancel)) cleanup?.();
     };

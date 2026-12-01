@@ -36,7 +36,7 @@ export function Header() {
           .join("&");
         return (
           <Link
-            className="cursor-pointer font-mono text-center rounded px-4 py-2 ring ring-amber-500"
+            className="cursor-pointer rounded px-4 py-2 text-center font-mono ring ring-amber-500"
             href={`/?boxes#xywh=${pixelStrings}`}
             key={pixelStrings}
           >
