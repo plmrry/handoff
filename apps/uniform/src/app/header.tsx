@@ -14,9 +14,9 @@ const menuClassName = "z-50 font-(family-name:--font-geist-pixel-grid)";
 export default function Header(props: { guide?: boolean }) {
   return (
     <>
-      <SharedHeader className="sticky inset-bs-20 z-20 border-be border-white/25 bg-black">
+      <SharedHeader className="sticky inset-bs-(--handoff-banner-height) z-20 border-be border-white/25 bg-black">
         <div
-          className="mx-auto flex min-h-20 flex-wrap items-center gap-4 px-6 font-(family-name:--font-geist-pixel-grid) text-xl font-medium tracking-[-0.055em] data-guide:max-w-362"
+          className="site-header-row mx-auto flex min-h-20 flex-wrap items-center gap-4 px-6 font-(family-name:--font-geist-pixel-grid) text-xl font-medium tracking-[-0.055em] data-guide:max-w-362"
           data-guide={props.guide || undefined}
         >
           <span className="flex items-center gap-3">
@@ -32,6 +32,7 @@ export default function Header(props: { guide?: boolean }) {
           <nav
             aria-label="Uniform navigation"
             className="flex flex-wrap items-center gap-x-7"
+            data-handoff-clip-x
           >
             <HandoffElement
               axis="inline"
@@ -80,10 +81,10 @@ export default function Header(props: { guide?: boolean }) {
           </nav>
         </div>
       </SharedHeader>
-      <nav aria-label="Sites">
+      <nav aria-label="Sites" className="sites-navigation">
         <HandoffElement
           axis="block"
-          className="relative grid h-16 grid-cols-[minmax(0,1fr)_repeat(4,minmax(0,8rem))_minmax(0,1fr)] border-be border-white/25 font-(family-name:--font-geist-pixel) text-lg tracking-widest uppercase sm:text-xl [&>:nth-child(1)]:col-[2/3] [&>:nth-child(2)]:col-[3/4] [&>:nth-child(3)]:col-[4/5] [&>:nth-child(4)]:col-[5/6]"
+          className="relative grid h-16 grid-cols-[minmax(0,1fr)_repeat(4,minmax(0,8rem))_minmax(0,1fr)] border-be border-white/25 font-(family-name:--font-geist-pixel) text-sm tracking-wider uppercase sm:text-xl sm:tracking-widest [&>:nth-child(1)]:col-[2/3] [&>:nth-child(2)]:col-[3/4] [&>:nth-child(3)]:col-[4/5] [&>:nth-child(4)]:col-[5/6]"
           data-handoff-id="sites-nav"
           transfer={{ bounds: true }}
         >

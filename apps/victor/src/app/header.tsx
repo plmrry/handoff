@@ -14,13 +14,13 @@ const menuClassName = "z-50 font-(family-name:--font-geist-mono)";
 export default function Header(props: { guide?: boolean }) {
   return (
     <>
-      <SharedHeader className="sticky inset-bs-20 z-20 border-be border-white/25 bg-black font-(family-name:--font-geist-mono)">
+      <SharedHeader className="sticky inset-bs-(--handoff-banner-height) z-20 border-be border-white/25 bg-black font-(family-name:--font-geist-mono)">
         <div
-          className="flex min-h-20 flex-wrap items-center px-6 data-guide:max-w-362"
+          className="site-header-row flex min-h-20 flex-wrap items-center px-6 data-guide:max-w-362"
           data-guide={props.guide || undefined}
         >
           <>
-            <div className="w-20" />
+            <div className="hidden w-20 lg:block" />
             <span className="flex items-center gap-3 text-xl font-bold tracking-[-0.055em]">
               <HeaderLogo />
               <HandoffElement
@@ -31,11 +31,12 @@ export default function Header(props: { guide?: boolean }) {
                 Victor
               </HandoffElement>
             </span>
-            <div className="w-10" />
+            <div className="hidden w-10 lg:block" />
           </>
           <nav
             aria-label="Victor navigation"
             className="flex flex-wrap items-center gap-x-7 text-xl/5 font-semibold"
+            data-handoff-clip-x
           >
             <HandoffElement
               axis="inline"
@@ -84,10 +85,10 @@ export default function Header(props: { guide?: boolean }) {
           </nav>
         </div>
       </SharedHeader>
-      <nav aria-label="Sites">
+      <nav aria-label="Sites" className="sites-navigation">
         <HandoffElement
           axis="block"
-          className="relative grid h-12 grid-cols-[minmax(0,1fr)_repeat(4,minmax(0,8rem))_minmax(0,1fr)] border-be border-white/25 font-(family-name:--font-geist-mono) text-xs font-black tracking-[0.3em] uppercase [&>:nth-child(1)]:col-[2/3] [&>:nth-child(2)]:col-[3/4] [&>:nth-child(3)]:col-[4/5] [&>:nth-child(4)]:col-[5/6]"
+          className="relative grid h-12 grid-cols-[minmax(0,1fr)_repeat(4,minmax(0,8rem))_minmax(0,1fr)] border-be border-white/25 font-(family-name:--font-geist-mono) text-xs font-black tracking-widest uppercase sm:tracking-[0.3em] [&>:nth-child(1)]:col-[2/3] [&>:nth-child(2)]:col-[3/4] [&>:nth-child(3)]:col-[4/5] [&>:nth-child(4)]:col-[5/6]"
           data-handoff-id="sites-nav"
           transfer={{ bounds: true }}
         >

@@ -87,6 +87,13 @@ export default function initializeHandoff(
     element.style.viewTransitionName = "none";
   }
 
+  function clipSourceImage(
+    image: HTMLElement,
+    clip: NonNullable<HandoffMeasurement["clipX"]>,
+  ) {
+    image.style.clipPath = `inset(0 ${clip.right}px 0 ${clip.left}px)`;
+  }
+
   function isLabelStyle(key: HandoffStyle) {
     return (
       key.startsWith("font") ||
@@ -166,9 +173,22 @@ export default function initializeHandoff(
     measure(): HandoffMeasurement | undefined {
       if (!this.handoffId) return;
       let bounds: HandoffMeasurement["bounds"];
+      let clipX: HandoffMeasurement["clipX"];
       if (this.dataset.handoffTransferBounds !== "false") {
         const rect = this.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
+        const container = this.closest<HTMLElement>("[data-handoff-clip-x]");
+        if (container && getComputedStyle(container).overflowX !== "visible") {
+          const start =
+            container.getBoundingClientRect().left + container.clientLeft;
+          const left = Math.max(0, start - rect.left);
+          const right = Math.max(
+            0,
+            rect.right - (start + container.clientWidth),
+          );
+          if (left + right >= rect.width) return;
+          if (left || right) clipX = { left, right };
+        }
         bounds = {
           height: rect.height,
           width: rect.width,
@@ -206,6 +226,7 @@ export default function initializeHandoff(
         axis: this.axis,
         bounds,
         box: this.hasAttribute("data-handoff-box") || undefined,
+        clipX,
         styles,
         text,
       };
@@ -323,6 +344,7 @@ export default function initializeHandoff(
         }
       }
       applyStyles(surface, label, old.styles);
+      if (old.clipX) clipSourceImage(surface, old.clipX);
       if (
         this.hasAttribute("data-handoff-box") &&
         !old.axis &&
@@ -358,6 +380,7 @@ export default function initializeHandoff(
             );
           }
           if (nested) {
+            if (old.clipX) surface.style.removeProperty("clip-path");
             const target = this.getBoundingClientRect();
             Object.assign(surface.style, {
               height: `${target.height}px`,
@@ -518,6 +541,10 @@ export default function initializeHandoff(
       label.textContent = text ?? "";
       frame.append(label);
       applyStyles(frame, label, old.styles);
+      if (old.clipX) {
+        frame.style.width = `${bounds.width}px`;
+        clipSourceImage(frame, old.clipX);
+      }
       preview.append(frame);
       document.body.append(preview);
       previews.set(id, preview);

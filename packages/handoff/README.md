@@ -132,6 +132,12 @@ shares the clicked label's ID, the clicked link supplies the measurement.
 The sender adds the window's scroll offset to each bounding rectangle's
 top-left corner. Width and height must both be positive.
 
+Place `data-handoff-clip-x` on a horizontal scroll container to capture the
+visible portion of its participants. The sender skips participants fully outside
+the scrollport. For a partially visible participant, `&clipX:<left>,<right>`
+records how many CSS pixels the scrollport clips from each side of its original
+rectangle. The receiver uses those insets when drawing the outgoing appearance.
+
 The fragment starts with `#:!!!:𓂩`. Handoff’s mark is 𓂩, Unicode U+130A9
 (EGYPTIAN HIEROGLYPH D047). The browser serializes it as `%F0%93%82%A9`,
 so `URL.hash` starts with `#:!!!:%F0%93%82%A9`.

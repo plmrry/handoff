@@ -8,8 +8,8 @@ import sites from "@packages/sites";
 export default function Header() {
   return (
     <>
-      <SharedHeader className="sticky inset-bs-20 z-20 border-be border-white/25 bg-black">
-        <div className="mx-auto flex min-h-16 max-w-400 flex-wrap items-center justify-between gap-x-4 px-5 sm:px-12">
+      <SharedHeader className="sticky inset-bs-(--handoff-banner-height) z-20 border-be border-white/25 bg-black">
+        <div className="site-header-row mx-auto flex min-h-16 max-w-400 flex-wrap items-center justify-between gap-x-4 px-5 sm:px-12">
           <span className="flex items-center gap-2 text-2xl font-semibold tracking-tight">
             <HeaderLogo handoff />
             <HandoffElement
@@ -30,7 +30,7 @@ export default function Header() {
           </HandoffElement>
         </div>
       </SharedHeader>
-      <nav aria-label="Sites">
+      <nav aria-label="Sites" className="sites-navigation">
         <HandoffElement
           axis="block"
           className="relative grid h-14 grid-cols-[minmax(0,1fr)_repeat(4,minmax(0,8rem))_minmax(0,1fr)] border-be border-white/25 font-mono text-sm [&>:nth-child(1)]:col-[2/3] [&>:nth-child(2)]:col-[3/4] [&>:nth-child(3)]:col-[4/5] [&>:nth-child(4)]:col-[5/6]"

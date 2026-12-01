@@ -12,8 +12,8 @@ import sites from "@packages/sites";
 export default function Header() {
   return (
     <>
-      <SharedHeader className="sticky inset-bs-20 z-20 border-be border-white/25 bg-black">
-        <div className="flex min-h-16 flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2 text-xl font-normal tracking-tight sm:gap-x-5 sm:text-2xl">
+      <SharedHeader className="sticky inset-bs-(--handoff-banner-height) z-20 border-be border-white/25 bg-black">
+        <div className="site-header-row flex min-h-16 flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2 text-xl font-normal tracking-tight sm:gap-x-5 sm:text-2xl">
           <span className="flex items-center gap-2 sm:gap-3">
             <span className="grid size-8 shrink-0 place-items-center sm:size-9">
               <HeaderLogo />
@@ -29,6 +29,7 @@ export default function Header() {
           <nav
             aria-label="Radio menu"
             className="flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-7"
+            data-handoff-clip-x
           >
             <HandoffElement
               axis="inline"
@@ -77,7 +78,7 @@ export default function Header() {
           </nav>
         </div>
       </SharedHeader>
-      <nav aria-label="Sites">
+      <nav aria-label="Sites" className="sites-navigation">
         <HandoffElement
           axis="block"
           className="relative flex min-h-24 flex-wrap items-center justify-center gap-x-1 border-be border-white/25 font-(family-name:--font-geist-serif-regular) text-[clamp(1rem,6vw,1.5rem)] font-normal tracking-tight italic sm:gap-x-2 sm:text-4xl"

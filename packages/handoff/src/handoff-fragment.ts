@@ -27,6 +27,7 @@ export type HandoffMeasurement = {
   axis?: "block" | "inline";
   bounds?: { height: number; width: number; x: number; y: number };
   box?: boolean;
+  clipX?: { left: number; right: number };
   styles: Partial<Record<HandoffStyle, string>>;
   text?: string;
 };
@@ -63,6 +64,10 @@ export function createHandoffFragmentCodec(
   function getBounds(x: number, y: number, width: number, height: number) {
     if ([x, y, width, height].every(Number.isFinite) && width > 0 && height > 0)
       return { height, width, x, y };
+  }
+
+  function isPartialClip(width: number, left: number, right: number) {
+    return left >= 0 && right >= 0 && left + right > 0 && left + right < width;
   }
 
   function hasFields(measurement: HandoffMeasurement) {
@@ -170,7 +175,14 @@ export function createHandoffFragmentCodec(
           if (name === "text") current.text = decoded;
           else if (name === "artwork" && decoded) current.artwork = decoded;
           else if (name === "box" && decoded === "1") current.box = true;
-          else if (name === "axis") {
+          else if (name === "clipX" && current.bounds) {
+            const insets = parseNumbers(decoded, 2);
+            if (
+              insets &&
+              isPartialClip(current.bounds.width, insets[0], insets[1])
+            )
+              current.clipX = { left: insets[0], right: insets[1] };
+          } else if (name === "axis") {
             if (decoded === "block" || decoded === "inline")
               current.axis = decoded;
             else id = "";
@@ -200,6 +212,11 @@ export function createHandoffFragmentCodec(
         header += `:bounds:${x},${y},${width},${height}`;
       }
       entries.push(header);
+      if (measurement.bounds && measurement.clipX) {
+        const { left, right } = measurement.clipX;
+        if (isPartialClip(measurement.bounds.width, left, right))
+          entries.push(`clipX:${left},${right}`);
+      }
       if (measurement.axis) entries.push(`axis:${measurement.axis}`);
       if (measurement.artwork)
         entries.push(`artwork:${encode(measurement.artwork)}`);
