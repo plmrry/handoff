@@ -16,10 +16,15 @@ export default function Home() {
         >
           <div>
             <h1
-              className="text-[clamp(4rem,12vw,13rem)] leading-none font-semibold tracking-[-0.075em]"
+              className="relative h-lh text-[clamp(4rem,12vw,13rem)] leading-none font-semibold tracking-[-0.075em]"
               id="handoff-title"
             >
-              <HandoffElement axis="inline" data-handoff-id="hero-title" transferAll>
+              <HandoffElement
+                axis="inline"
+                className="absolute inset-s-0 inset-bs-0 w-max transition-all"
+                data-handoff-id="hero-title"
+                transferAll
+              >
                 Handoff
               </HandoffElement>
             </h1>
