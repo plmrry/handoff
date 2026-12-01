@@ -133,10 +133,14 @@
 }
 
 [data-handoff-id^="header-menu-"]::view-transition-new(root):only-child {
-  animation-delay: 500ms;
-  animation-duration: calc(var(--view-transition-duration-ms) * 1ms);
-  animation-fill-mode: both;
-  animation-timing-function: linear;
+  animation: none;
+  opacity: 1;
+  transition: opacity calc(var(--view-transition-duration-ms) * 1ms) linear
+    500ms;
+
+  @starting-style {
+    opacity: 0;
+  }
 }
 
 body:active-view-transition-type(handoff-restore)::view-transition-old(root) {
