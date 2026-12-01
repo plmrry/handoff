@@ -68,4 +68,6 @@ Is this extremely hacky? Yes.
 
 Does it work well? Kind of.
 
+[https://github.com/plmrry/handoff](https://github.com/plmrry/handoff)
+
 © [Paul Murray](https://paulmurray.lol) 2026
