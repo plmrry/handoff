@@ -2,7 +2,7 @@
 
 _Cross-Domain View Transitions_
 
-The advent of [View Transitions](https://developer.chrome.com/docs/web-platform/view-transitions/cross-document) has brought native cross-document transitions to the browser, which is great.
+The advent of [View Transitions](https://developer.chrome.com/docs/web-platform/view-transitions) has brought native cross-document transitions to the browser, which is great.
 
 However, view transitions are [strictly same-origin](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using#:~:text=currently%20mpa-,view,documents).
 
