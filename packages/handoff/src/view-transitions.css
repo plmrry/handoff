@@ -1,5 +1,6 @@
 :root {
   --view-transition-duration-ms: 800;
+  --handoff-movement-easing: ease-in-out;
 }
 
 @layer base {
@@ -67,12 +68,17 @@
 
 [data-handoff-box]::view-transition-group(*) {
   animation-duration: calc(var(--view-transition-duration-ms) * 1ms);
-  animation-timing-function: ease-in-out;
+}
+
+[data-handoff-phase]::view-transition-group(handoff),
+[data-handoff-box]::view-transition-group(*) {
+  animation-timing-function: var(--handoff-movement-easing);
 }
 
 [data-handoff-phase]::view-transition {
   animation: handoff-capture-offset
-    calc(var(--view-transition-duration-ms) * 1ms) ease both;
+    calc(var(--view-transition-duration-ms) * 1ms)
+    var(--handoff-movement-easing) both;
 }
 
 @keyframes handoff-capture-offset {
