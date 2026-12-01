@@ -19,6 +19,7 @@
 
 [data-handoff-phase] {
   --handoff-capture-offset: 0 0;
+  transition: none;
 }
 
 [data-handoff-phase="old"],
@@ -73,6 +74,16 @@
 [data-handoff-phase]::view-transition-group(handoff),
 [data-handoff-box]::view-transition-group(*) {
   animation-timing-function: var(--handoff-movement-easing);
+}
+
+[data-handoff-phase]::view-transition-old(handoff),
+[data-handoff-phase]::view-transition-new(handoff) {
+  block-size: 100%;
+}
+
+[data-handoff-id="hero-title"]::view-transition-old(handoff),
+[data-handoff-id="hero-title"]::view-transition-new(handoff) {
+  inline-size: auto;
 }
 
 [data-handoff-phase]::view-transition {

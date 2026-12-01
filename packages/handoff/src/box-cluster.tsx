@@ -48,7 +48,7 @@ export default function BoxCluster(props: {
           return site.name === props.site ? (
             <a
               aria-current="page"
-              className="group rounded-full focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="group flex rounded-full focus-visible:outline-2 focus-visible:outline-offset-2"
               href="#boxes"
               key={site.name}
             >
@@ -56,7 +56,7 @@ export default function BoxCluster(props: {
             </a>
           ) : (
             <HandoffLink
-              className="group rounded-full focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="group flex rounded-full focus-visible:outline-2 focus-visible:outline-offset-2"
               href={`${site.href}#boxes`}
               key={site.name}
             >
