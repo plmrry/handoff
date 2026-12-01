@@ -18,9 +18,12 @@ interface Rect extends Point {
 
 const resizeLogStyle = "color: hotpink";
 
-function debounceObservable(delay: number) {
-  return function debounce(event) {
-    return new Observable((subscriber) => {
+function debounceObservable(options: {
+  delay: number;
+  priority: TaskPriority;
+}) {
+  return function debounce<T>(event: T) {
+    return new Observable<T>((subscriber) => {
       void scheduler
         .postTask(
           () => {
@@ -28,8 +31,8 @@ function debounceObservable(delay: number) {
             subscriber.complete();
           },
           {
-            delay: delay,
-            priority: "background",
+            delay: options.delay,
+            priority: options.priority,
             signal: subscriber.signal,
           },
         )
@@ -38,6 +41,15 @@ function debounceObservable(delay: number) {
             subscriber.error(error);
           }
         });
+    });
+  };
+}
+
+function randomDelayObservable(delay: number) {
+  return function delayValue<T>(value: T) {
+    return new Observable<T>(async (subscriber) => {
+      // await new Promise((resolve) => setTimeout(resolve, 1));
+      subscriber.next(value);
     });
   };
 }
@@ -59,7 +71,7 @@ function getResizeObservable(element: HTMLElement) {
     subscriber.addTeardown(() => observer.disconnect());
     observer.observe(element, { box: "border-box" });
   })
-    .switchMap(debounceObservable(200))
+    .switchMap(debounceObservable({ delay: 200, priority: "background" }))
     .inspect({
       complete() {
         console.debug("%c[ResizeObservable] Completed.", resizeLogStyle);
@@ -319,7 +331,7 @@ function MovingBox(props: {
   React.useEffect(() => {
     if (!props.ticksObservable) return;
     const controller = new AbortController();
-    props.ticksObservable.subscribe(
+    props.ticksObservable.switchMap(randomDelayObservable(0)).subscribe(
       {
         next() {
           React.startTransition(() => {
