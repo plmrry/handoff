@@ -5,7 +5,6 @@ import { useSearchParams } from "next/navigation";
 import type {} from "observable-polyfill";
 import React from "react";
 import ReactDom from "react-dom";
-import { resolve } from "styled-jsx/css";
 
 interface Point {
   x: number;
