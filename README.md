@@ -10,6 +10,8 @@ Enter: 𓂩 Handoff 𓂩
 
 This is an ⚠️ **extremely hacky demo** ⚠️ of what "cross-domain view transitions" might look like.
 
+You're looking at a a site that spans **four separate domains**. View Transitions do not support cross-domain transitions. Handoff aims to bridge that gap.
+
 ## Try it
 
 Open **Uniform** from the Sites navigation, then click **Victor**. Watch the logo slide into place, the site name change from Uniform to Victor, and one set of menu labels fade into the next. Try **Whiskey** for a third layout. Click **𓂩HANDOFF𓂩** to return to the project home.
@@ -25,7 +27,9 @@ To be honest: it's [one enormous pile of URL fragment.](https://tenor.com/view/s
 
    The two sites use matching IDs, such as `header-logo`, so the destination knows which measurements belong to which element.
 
-2. **Send those measurements in the link.** The outgoing page appends them to the destination URL after `#:!!!:𓂩` — this acts as a unique marker for Handoff data, similar to [the `:~:` Text Fragment directive used for arbitrary text highlighting](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment/Text_fragments#:~:text=otherwise%20known,directive) recently added to modern browsers.
+2. **Send those measurements in the link.** The outgoing page appends them to the destination URL Fragment after `#:!!!:𓂩` — this acts as a unique marker for Handoff data, similar to [the `:~:` Text Fragment directive used for arbitrary text highlighting](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment/Text_fragments#:~:text=otherwise%20known,directive) recently added to modern browsers.
+
+   Why the Fragment? It's one of the only ways to transmit data across domains, **without needing any server participation** or shared storage.
 
    The destination reads and removes the fragment as it loads. Everything it needs travels with the link, so this can work on your first visit without shared storage or a separate server request for the measurements.
 
