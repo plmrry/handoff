@@ -44,3 +44,5 @@ Is this extremely hacky? Yes.
 Does it work well? Kind of.
 
 # 𓂩 Handoff 𓂩
+
+© Paul Murray 2026

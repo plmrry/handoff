@@ -1,0 +1,12 @@
+All rights reserved.
+
+No license is granted for the materials in this repository for which Paul
+Murray holds the copyright, including source code, documentation, and artwork.
+Except as permitted by applicable law or the terms of the hosting platform,
+you must obtain Paul Murray's prior written permission to copy, reproduce,
+modify, adapt, create derivative works from, republish, distribute, sublicense,
+sell, or otherwise reuse any part of those materials.
+
+Third-party materials remain subject to their respective license terms.
+
+© Paul Murray 2026
