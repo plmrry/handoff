@@ -14,9 +14,9 @@ You're looking at a site that spans **four separate domains**. Native View Trans
 
 ## Try it
 
-Open **Uniform** from the Sites navigation, then click **Victor**. Watch the logo slide into place, the site name change from Uniform to Victor, and one set of menu labels fade into the next.
+Open [**Uniform**](https://handoff-uniform.garden), then click **Victor**. Watch the logo slide into place, the site name change from Uniform to Victor, and one set of menu labels fade into the next.
 
-Try **Whiskey** for a third layout. Click **𓂩HANDOFF𓂩** to return to the project home.
+Try [**Whiskey**](https://handoff-whiskey.garden) for a third layout. Click **𓂩HANDOFF𓂩** to return to the project home.
 
 You should see ~buttery~ ~mostly~ kind-of smooth transitions as you navigate between the different domains.
 
