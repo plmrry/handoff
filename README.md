@@ -10,7 +10,7 @@ Enter: 𓂩 Handoff 𓂩
 
 This is an ⚠️ **extremely hacky demo** ⚠️ of what "cross-domain view transitions" might look like.
 
-You're looking at a a site that spans **four separate domains**. View Transitions do not support cross-domain transitions. Handoff aims to bridge that gap.
+You're looking at a site that spans **four separate domains**. View Transitions do not support cross-domain transitions. Handoff aims to bridge that gap.
 
 ## Try it
 
