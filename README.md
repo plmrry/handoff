@@ -2,6 +2,8 @@
 
 _Cross-Domain View Transitions_
 
+[View the Demo](https://handoff.garden)
+
 The advent of [View Transitions](https://developer.chrome.com/docs/web-platform/view-transitions) has brought native cross-document transitions to the browser, which is great.
 
 However, view transitions are [strictly same-origin](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using#:~:text=currently%20mpa-,view,documents).
@@ -10,7 +12,18 @@ Enter: 𓂩 Handoff 𓂩
 
 This is an ⚠️ **extremely hacky demo** ⚠️ of what "cross-domain view transitions" might look like.
 
-You're looking at a site that spans **four separate domains**. Native View Transitions do not support cross-domain transitions — Handoff aims to bridge that gap.
+The Handoff demo site spans **four separate domains**:
+
+- https://handoff.garden
+- https://handoff-uniform.garden
+- https://handoff-victor.garden
+- https://handoff-whiskey.garden
+
+Handoff allows these sites to transition elements when you navigate between them, despite them living on completely separate domains.
+
+Native View Transitions as they exist today do not support cross-domain transitions.
+
+Handoff aims to bridge that gap.
 
 ## Try it
 
