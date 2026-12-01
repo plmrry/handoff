@@ -1,8 +1,20 @@
-# 𓂩 Handoff
+# 𓂩 Handoff 𓂩
 
-What if a logo could follow you from one website to another?
+*Cross-Domain View Transitions*
 
-Handoff is a little experiment in making that happen. When you click from one demo site to another, watch the logo, the site name, and the navigation. Each site has its own layout and type. The transition gives your eye something familiar to follow as the next page takes over.
+[View Transitions](https://developer.chrome.com/docs/web-platform/view-transitions/) are great: Native, cross-document animations that make navigating between pages feel smooth and connected.
+
+However, they are strictly **same-origin**.
+
+What if you have multiple sites on different domains and still want smooth, connected transitions between them?
+
+Meet 𓂩 Handoff 𓂩.
+
+**The sites in this demo site live on different domains. Handoff makes cross-domain view transitions possible.**
+
+Native cross-document view transitions require both pages to share an origin. [Chrome’s cross-document view transition guide](https://developer.chrome.com/docs/web-platform/view-transitions/cross-document)
+
+When you click from one demo site to another, watch the logo, the site name, and the navigation. Each site has its own layout and type. The transition gives your eye something familiar to follow as the next page takes over.
 
 ## Try it
 
@@ -10,7 +22,7 @@ Pick **Uniform**, **Victor**, or **Whiskey** in the Sites navigation, then jump 
 
 ## How does it work?
 
-The browser’s built-in cross-document view transitions work between pages on the same origin. The sites in this demo live on different domains, so Handoff gives the next page a little help on the very first click. [Cross-document view transitions](https://developer.chrome.com/docs/web-platform/view-transitions/cross-document)
+Handoff gives the next page the information it needs to animate on the very first click.
 
 1. **The old page measures what you can see.** The sites agree on which elements correspond, using IDs such as `header-logo`. When you click a Handoff link, the page records the position and size of each participating element, plus its text and typography where requested.
 2. **The link carries those measurements.** Look for the wonderfully odd `#:!!!:𓂩` in the address bar. It marks a URL fragment carrying the outgoing layout. The next site can read it on your first visit without shared storage or a server request for those measurements.

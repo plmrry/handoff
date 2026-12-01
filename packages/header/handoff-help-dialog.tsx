@@ -13,16 +13,22 @@ export default function HandoffHelpDialog(props: {
       <div className="sticky inset-bs-0 z-30 flex h-20 justify-center gap-2 border-be border-white/25 bg-black px-2 text-white sm:px-4">
         <Dialog.Trigger
           aria-label="About Handoff"
-          className="grid size-11 place-items-center self-center rounded-md text-white/75 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="grid size-11 cursor-pointer place-items-center self-center rounded-md text-fuchsia-400 hover:bg-fuchsia-400/10 hover:text-fuchsia-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
-          <CircleQuestionMark aria-hidden="true" className="size-5" />
+          <CircleQuestionMark
+            aria-hidden="true"
+            className="size-8 rounded-full shadow-[0_0_10px] shadow-fuchsia-400/30 motion-safe:animate-pulse"
+          />
         </Dialog.Trigger>
         {props.children}
         <Dialog.Trigger
           aria-label="About Handoff"
-          className="grid size-11 place-items-center self-center rounded-md text-white/75 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="grid size-11 cursor-pointer place-items-center self-center rounded-md text-fuchsia-400 hover:bg-fuchsia-400/10 hover:text-fuchsia-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
-          <CircleQuestionMark aria-hidden="true" className="size-5" />
+          <CircleQuestionMark
+            aria-hidden="true"
+            className="size-8 rounded-full shadow-[0_0_10px] shadow-fuchsia-400/30 motion-safe:animate-pulse"
+          />
         </Dialog.Trigger>
       </div>
       <Dialog.Portal>
