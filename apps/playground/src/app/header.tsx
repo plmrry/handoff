@@ -18,7 +18,7 @@ import Link from "next/link";
 
 export function Header() {
   return (
-    <header className="fixed inset-x-0 inset-bs-10 z-10 grid grid-flow-col text-xs items-start justify-center gap-4 bg-transparent p-4">
+    <header className="fixed inset-x-0 inset-bs-10 z-10 grid grid-flow-col items-start justify-center gap-4 bg-transparent p-4 text-xs">
       <Link
         className="cursor-pointer rounded px-4 py-2 ring ring-amber-500"
         href={`/`}
@@ -48,7 +48,7 @@ export function Header() {
           [86, 16],
           [99, 68],
           [52, 24],
-          [52, 24],
+          [4, 51],
           [61, 27],
           [77, 55],
         ],

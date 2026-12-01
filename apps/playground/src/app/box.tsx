@@ -318,6 +318,17 @@ function Box(props: {
 }
 type Box = typeof Box;
 
+const boxStaggerClasses = [
+  "box-delay-0",
+  "box-delay-34",
+  "box-delay-9",
+  "box-delay-51",
+  "box-delay-17",
+  "box-delay-60",
+  "box-delay-26",
+  "box-delay-43",
+];
+
 function MovingBox(props: {
   height: number;
   index: number;
@@ -335,6 +346,7 @@ function MovingBox(props: {
       {
         next() {
           React.startTransition(() => {
+            React.addTransitionType("box-move");
             setIsOld((prev) => !prev);
           });
         },
@@ -352,7 +364,9 @@ function MovingBox(props: {
   };
 
   return (
-    <React.ViewTransition>
+    <React.ViewTransition
+      default={boxStaggerClasses[props.index % boxStaggerClasses.length]}
+    >
       <div
         className="absolute inset-s-(--new-x) inset-bs-(--new-y) grid h-(--height) w-(--width) -translate-x-1/2 -translate-y-1/2 animate-pulse cursor-pointer place-items-center rounded-2xl text-background shadow-center-5 shadow-fuchsia-500 data-state-old:inset-s-(--old-x) data-state-old:inset-bs-(--old-y) data-state-old:bg-pink-400"
         data-dx={distance.dx}

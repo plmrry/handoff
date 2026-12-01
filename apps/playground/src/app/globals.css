@@ -34,8 +34,44 @@
 }
 
 ::view-transition-group(*) {
-  animation-duration: 200ms;
+  animation-duration: 600ms;
   animation-timing-function: ease-in-out;
+}
+
+:root:active-view-transition-type(box-move) {
+  --box-stagger: 400ms;
+
+  &::view-transition-group(*.box-delay-0) {
+    animation-delay: calc(var(--box-stagger) * 0 / 60);
+  }
+
+  &::view-transition-group(*.box-delay-9) {
+    animation-delay: calc(var(--box-stagger) * 9 / 60);
+  }
+
+  &::view-transition-group(*.box-delay-17) {
+    animation-delay: calc(var(--box-stagger) * 17 / 60);
+  }
+
+  &::view-transition-group(*.box-delay-26) {
+    animation-delay: calc(var(--box-stagger) * 26 / 60);
+  }
+
+  &::view-transition-group(*.box-delay-34) {
+    animation-delay: calc(var(--box-stagger) * 34 / 60);
+  }
+
+  &::view-transition-group(*.box-delay-43) {
+    animation-delay: calc(var(--box-stagger) * 43 / 60);
+  }
+
+  &::view-transition-group(*.box-delay-51) {
+    animation-delay: calc(var(--box-stagger) * 51 / 60);
+  }
+
+  &::view-transition-group(*.box-delay-60) {
+    animation-delay: calc(var(--box-stagger) * 60 / 60);
+  }
 }
 
 ::view-transition-image-pair(box) {
