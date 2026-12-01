@@ -1,7 +1,11 @@
 import HandoffElement from "@packages/handoff/handoff-element";
 import HandoffLink from "@packages/handoff/handoff-link";
 import SharedHeader from "@packages/header";
-import { HeaderMenu, HeaderMenuItem } from "@packages/header/menu";
+import {
+  DemoHeaderMenu,
+  HeaderMenu,
+  HeaderMenuItem,
+} from "@packages/header/menu";
 import Logo from "@packages/logo";
 import sites from "@packages/sites";
 
@@ -12,7 +16,7 @@ export default function Header(props: { guide?: boolean }) {
     <>
       <SharedHeader className="sticky inset-bs-20 z-20 border-be border-white/25 bg-black font-(family-name:--font-geist-mono)">
         <div
-          className="flex h-20 items-center px-6 data-guide:max-w-362"
+          className="flex min-h-20 flex-wrap items-center px-6 data-guide:max-w-362"
           data-guide={props.guide || undefined}
         >
           <>
@@ -33,7 +37,7 @@ export default function Header(props: { guide?: boolean }) {
           </>
           <nav
             aria-label="Victor navigation"
-            className="flex items-center gap-7 text-xl/5 font-semibold"
+            className="flex flex-wrap items-center gap-x-7 text-xl/5 font-semibold"
           >
             <HandoffElement
               axis="inline"
@@ -70,6 +74,14 @@ export default function Header(props: { guide?: boolean }) {
                 <HeaderMenuItem>People</HeaderMenuItem>
                 <HeaderMenuItem>Contact</HeaderMenuItem>
               </HeaderMenu>
+            </HandoffElement>
+            <HandoffElement
+              axis="inline"
+              className="inline-flex"
+              data-handoff-id="header-menu-victor-demo"
+              transferAll
+            >
+              <DemoHeaderMenu className={menuClassName} />
             </HandoffElement>
           </nav>
         </div>

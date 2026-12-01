@@ -1,7 +1,11 @@
 import HandoffElement from "@packages/handoff/handoff-element";
 import HandoffLink from "@packages/handoff/handoff-link";
 import SharedHeader from "@packages/header";
-import { HeaderMenu, HeaderMenuItem } from "@packages/header/menu";
+import {
+  DemoHeaderMenu,
+  HeaderMenu,
+  HeaderMenuItem,
+} from "@packages/header/menu";
 import Logo from "@packages/logo";
 import sites from "@packages/sites";
 
@@ -63,6 +67,14 @@ export default function Header() {
                 <HeaderMenuItem>Upcoming shows</HeaderMenuItem>
                 <HeaderMenuItem>Past recordings</HeaderMenuItem>
               </HeaderMenu>
+            </HandoffElement>
+            <HandoffElement
+              axis="inline"
+              className="inline-flex"
+              data-handoff-id="header-menu-whiskey-demo"
+              transferAll
+            >
+              <DemoHeaderMenu className="z-50 font-sans" />
             </HandoffElement>
           </nav>
         </div>

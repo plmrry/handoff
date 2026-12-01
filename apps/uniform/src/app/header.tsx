@@ -1,7 +1,11 @@
 import HandoffElement from "@packages/handoff/handoff-element";
 import HandoffLink from "@packages/handoff/handoff-link";
 import SharedHeader from "@packages/header";
-import { HeaderMenu, HeaderMenuItem } from "@packages/header/menu";
+import {
+  DemoHeaderMenu,
+  HeaderMenu,
+  HeaderMenuItem,
+} from "@packages/header/menu";
 import Logo from "@packages/logo";
 import sites from "@packages/sites";
 
@@ -12,7 +16,7 @@ export default function Header(props: { guide?: boolean }) {
     <>
       <SharedHeader className="sticky inset-bs-20 z-20 border-be border-white/25 bg-black">
         <div
-          className="mx-auto flex h-20 items-center gap-4 px-6 font-(family-name:--font-geist-pixel-grid) text-xl font-medium tracking-[-0.055em] data-guide:max-w-362"
+          className="mx-auto flex min-h-20 flex-wrap items-center gap-4 px-6 font-(family-name:--font-geist-pixel-grid) text-xl font-medium tracking-[-0.055em] data-guide:max-w-362"
           data-guide={props.guide || undefined}
         >
           <span className="flex items-center gap-3">
@@ -29,7 +33,7 @@ export default function Header(props: { guide?: boolean }) {
           </span>
           <nav
             aria-label="Uniform navigation"
-            className="flex items-center gap-7"
+            className="flex flex-wrap items-center gap-x-7"
           >
             <HandoffElement
               axis="inline"
@@ -66,6 +70,14 @@ export default function Header(props: { guide?: boolean }) {
                 <HeaderMenuItem>Contributors</HeaderMenuItem>
                 <HeaderMenuItem>Newsletter</HeaderMenuItem>
               </HeaderMenu>
+            </HandoffElement>
+            <HandoffElement
+              axis="inline"
+              className="inline-flex"
+              data-handoff-id="header-menu-uniform-demo"
+              transferAll
+            >
+              <DemoHeaderMenu className={menuClassName} />
             </HandoffElement>
           </nav>
         </div>

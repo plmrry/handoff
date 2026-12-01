@@ -2,19 +2,32 @@ import HandoffElement from "@packages/handoff/handoff-element";
 import HandoffLink from "@packages/handoff/handoff-link";
 import SharedHeader from "@packages/header";
 import HeaderLogo from "@packages/header/logo";
+import { DemoHeaderMenu } from "@packages/header/menu";
 import sites from "@packages/sites";
 
 export default function Header() {
   return (
     <>
       <SharedHeader className="sticky inset-bs-20 z-20 border-be border-white/25 bg-black">
-        <div className="mx-auto flex h-16 max-w-400 items-center justify-between px-5 sm:px-12">
+        <div className="mx-auto flex min-h-16 max-w-400 flex-wrap items-center justify-between gap-x-4 px-5 sm:px-12">
           <span className="flex items-center gap-2 text-2xl font-semibold tracking-tight">
             <HeaderLogo handoff />
-            <HandoffElement axis="inline" data-handoff-id="header-site-name" transferAll>
+            <HandoffElement
+              axis="inline"
+              data-handoff-id="header-site-name"
+              transferAll
+            >
               Handoff
             </HandoffElement>
           </span>
+          <HandoffElement
+            axis="inline"
+            className="inline-flex"
+            data-handoff-id="header-menu-handoff-demo"
+            transferAll
+          >
+            <DemoHeaderMenu />
+          </HandoffElement>
         </div>
       </SharedHeader>
       <nav aria-label="Sites">
@@ -26,7 +39,11 @@ export default function Header() {
         >
           {sites.map((site) =>
             site.name === "Handoff" ? (
-              <span aria-current="page" className="flex items-center px-2 py-2" key={site.name}>
+              <span
+                aria-current="page"
+                className="flex items-center px-2 py-2"
+                key={site.name}
+              >
                 <HandoffElement
                   axis="inline"
                   className="font-semibold underline underline-offset-4"
