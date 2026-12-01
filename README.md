@@ -21,7 +21,7 @@ Open **Uniform** from the Sites navigation, then click **Victor**. Watch the log
 
 ## How Does it Work?
 
-To be honest: it's [one enormous pile of URL fragment.](https://tenor.com/view/shit-pile-of-shit-jurassic-park-jeff-goldblum-dung-gif-5688290)
+To be honest: it's [one enormous pile of URL Fragment.](https://tenor.com/view/shit-pile-of-shit-jurassic-park-jeff-goldblum-dung-gif-5688290)
 
 1. **Measure the old page.** When you click a Handoff link, the outgoing page records where each participating element sits in the viewport and how big it is. The Sites bar sends its bounds so it can resize between layouts. The site name and navigation labels also send text and typography so the starting frame can use the old page’s words and type.
 
