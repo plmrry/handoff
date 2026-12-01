@@ -33,7 +33,7 @@ export default function Header() {
       <nav aria-label="Sites">
         <HandoffElement
           axis="block"
-          className="flex min-h-14 flex-wrap items-center justify-center gap-x-1 border-be border-white/25 font-mono text-sm sm:gap-x-6"
+          className="relative grid h-14 grid-cols-[minmax(0,1fr)_repeat(4,minmax(0,8rem))_minmax(0,1fr)] border-be border-white/25 font-mono text-sm [&>:nth-child(1)]:col-[2/3] [&>:nth-child(2)]:col-[3/4] [&>:nth-child(3)]:col-[4/5] [&>:nth-child(4)]:col-[5/6]"
           data-handoff-id="sites-nav"
           transfer={{ bounds: true }}
         >
@@ -41,7 +41,7 @@ export default function Header() {
             site.name === "Handoff" ? (
               <span
                 aria-current="page"
-                className="flex items-center px-2 py-2"
+                className="absolute flex items-center self-center justify-self-center px-2 py-2 transition-all motion-reduce:transition-none"
                 key={site.name}
               >
                 <HandoffElement
@@ -55,7 +55,7 @@ export default function Header() {
               </span>
             ) : (
               <HandoffLink
-                className="flex items-center px-2 py-2 hover:underline focus-visible:outline-2"
+                className="absolute flex items-center self-center justify-self-center px-2 py-2 transition-all hover:underline focus-visible:outline-2 motion-reduce:transition-none"
                 data-handoff-id={`site-nav-link-${site.name.toLowerCase()}`}
                 href={site.href}
                 key={site.name}

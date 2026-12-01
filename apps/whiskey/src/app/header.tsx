@@ -82,13 +82,17 @@ export default function Header() {
       <nav aria-label="Sites">
         <HandoffElement
           axis="block"
-          className="flex h-24 items-center gap-2 border-be border-white/25 px-6 font-(family-name:--font-geist-serif-regular) text-2xl font-normal tracking-tight italic *:flex *:items-center sm:gap-4 sm:px-10 sm:text-4xl lg:px-16"
+          className="relative grid h-24 grid-cols-[minmax(0,1fr)_repeat(4,minmax(0,8rem))_minmax(0,1fr)] border-be border-white/25 font-(family-name:--font-geist-serif-regular) text-2xl font-normal tracking-tight italic sm:text-4xl [&>:nth-child(1)]:col-[2/3] [&>:nth-child(2)]:col-[3/4] [&>:nth-child(3)]:col-[4/5] [&>:nth-child(4)]:col-[5/6]"
           data-handoff-id="sites-nav"
           transfer={{ bounds: true }}
         >
           {sites.map((site) =>
             site.name === "Whiskey" ? (
-              <span aria-current="page" className="px-3 py-2" key={site.name}>
+              <span
+                aria-current="page"
+                className="absolute flex items-center self-center justify-self-center px-3 py-2 transition-all motion-reduce:transition-none"
+                key={site.name}
+              >
                 <HandoffElement
                   axis="inline"
                   className="items-[inherit] inline-flex gap-[inherit] underline decoration-wavy"
@@ -100,7 +104,7 @@ export default function Header() {
               </span>
             ) : (
               <HandoffLink
-                className="px-3 py-2 hover:opacity-70 hover:*:underline hover:*:decoration-wavy focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="absolute flex items-center self-center justify-self-center px-3 py-2 transition-all hover:opacity-70 hover:*:underline hover:*:decoration-wavy focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none"
                 data-handoff-id={`site-nav-link-${site.name.toLowerCase()}`}
                 href={site.href}
                 key={site.name}
