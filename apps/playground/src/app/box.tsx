@@ -178,7 +178,6 @@ function MovingBox(props: {
     async function* ticks(controller: AbortController) {
       while (controller.signal.aborted === false) {
         const delay = Math.floor(random());
-        console.debug(`Scheduling tick with delay: ${delay}`);
         try {
           yield await scheduler.postTask(
             async () => {
@@ -194,8 +193,7 @@ function MovingBox(props: {
       }
     }
     void (async () => {
-      for await (const tick of ticks(controller)) {
-        console.debug(`Tick: ${tick}`);
+      for await (const _tick of ticks(controller)) {
         queueMicrotask(() => {
           React.startTransition(() => {
             setIsOld((prev) => !prev);
