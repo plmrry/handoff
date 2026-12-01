@@ -19,7 +19,8 @@
     "d3": "latest",
     "next": "canary",
     "react": "19",
-    "react-dom": "19"
+    "react-dom": "19",
+    "unique-names-generator": "latest"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "latest",

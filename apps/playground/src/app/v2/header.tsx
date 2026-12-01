@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { boxLocations } from "./box-locations";
+import { handoffTextProperties } from "./handoff-text-properties";
+import { prepareBoxHash } from "./use-box-hash";
 
 const pageLabels = ["One", "Two", "Three", "Four", "Five"];
 
@@ -46,6 +48,10 @@ export function Header() {
                 if (!transferProperties) continue;
 
                 const computedStyle = window.getComputedStyle(box);
+                const label = box.querySelector("[data-handoff-label]");
+                const labelStyle = label
+                  ? window.getComputedStyle(label)
+                  : undefined;
                 for (const property of transferProperties.split(" ")) {
                   const cssProperty = property.startsWith("--")
                     ? property
@@ -55,9 +61,10 @@ export function Header() {
                           (letter) => `-${letter.toLowerCase()}`,
                         )
                         .replace(/^ms-/, "-ms-");
-                  const value = computedStyle
-                    .getPropertyValue(cssProperty)
-                    .trim();
+                  const style = Object.hasOwn(handoffTextProperties, property)
+                    ? (labelStyle ?? computedStyle)
+                    : computedStyle;
+                  const value = style.getPropertyValue(cssProperty).trim();
                   if (value)
                     positions.push(
                       `${encodeURIComponent(property)}:${encodeURIComponent(value)}`,
@@ -67,7 +74,9 @@ export function Header() {
               if (positions.length === 0) return;
 
               event.preventDefault();
-              router.push(`${href}#xywh=${positions.join("&")}`);
+              const destination = `${href}#xywh=${positions.join("&")}`;
+              prepareBoxHash(destination);
+              router.push(destination);
             }}
           >
             {pageLabels[Number(pageIndex) - 1]}

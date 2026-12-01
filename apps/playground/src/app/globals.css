@@ -33,8 +33,12 @@
   @apply animate-shadow;
 }
 
+:root {
+  --view-transition-duration: 1000ms;
+}
+
 ::view-transition-group(*) {
-  animation-duration: 600ms;
+  animation-duration: var(--view-transition-duration);
   animation-timing-function: ease-in-out;
 }
 
@@ -89,9 +93,35 @@
   }
 }
 
+[data-box-departure] {
+  visibility: hidden;
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  [data-box-departure] {
+    visibility: visible;
+    animation: box-departure var(--view-transition-duration) ease-out both;
+  }
+
+  [data-box-enter] {
+    animation: box-enter var(--view-transition-duration) ease-in-out both;
+  }
+
   [data-box-arrival] {
-    animation: box-arrival 600ms ease-in-out both;
+    animation: box-arrival var(--view-transition-duration) ease-in-out both;
+  }
+
+  [data-box-arrival][data-handoff-key="blog"] {
+    animation-name: box-arrival, blog-outline-arrival;
+  }
+
+  [data-box-arrival][data-handoff-key="blog"] > [data-handoff-label] {
+    animation-name: handoff-label-arrival, blog-decoration-arrival;
+  }
+
+  [data-box-arrival] > [data-handoff-label] {
+    animation: handoff-label-arrival var(--view-transition-duration) ease-in-out
+      both;
   }
 }
 
@@ -101,7 +131,48 @@
     top: var(--old-y);
     width: var(--old-width);
     height: var(--old-height);
-    background-color: var(--color-neutral-600);
-    opacity: 1;
+    background-color: var(--old-color, var(--color-neutral-600));
+    color: var(--old-color, currentColor);
+  }
+}
+
+@keyframes box-departure {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes handoff-label-arrival {
+  from {
+    font-family: var(--old-font-family, inherit);
+    font-size: var(--old-font-size, inherit);
+    font-style: var(--old-font-style, inherit);
+    font-weight: var(--old-font-weight, inherit);
+    letter-spacing: var(--old-letter-spacing, inherit);
+    line-height: var(--old-line-height, inherit);
+    text-transform: var(--old-text-transform, inherit);
+  }
+}
+
+@keyframes box-enter {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes blog-outline-arrival {
+  from {
+    outline-color: var(--old-outline-color, currentColor);
+    outline-style: var(--old-outline-style, none);
+    outline-width: var(--old-outline-width, 0px);
+  }
+}
+
+@keyframes blog-decoration-arrival {
+  from {
+    text-decoration-color: var(--old-text-decoration-color, currentColor);
+    text-decoration-line: var(--old-text-decoration-line, none);
+    text-decoration-style: var(--old-text-decoration-style, solid);
   }
 }
