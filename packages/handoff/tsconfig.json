@@ -12,6 +12,9 @@
     "moduleResolution": "bundler",
     "noEmit": true,
     "noErrorTruncation": true,
+    "paths": {
+      "#/*": ["./src/*"]
+    },
     "resolveJsonModule": true,
     "skipLibCheck": true,
     "strict": false,
