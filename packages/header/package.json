@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./index.tsx",
+    "./logo": "./logo.tsx",
     "./menu": "./menu.tsx"
   },
   "scripts": {
@@ -13,7 +14,11 @@
     "format": "pnpm .oxfmt && pnpm .oxlint"
   },
   "dependencies": {
-    "@base-ui/react": "latest"
+    "@base-ui/react": "latest",
+    "@comark/react": "latest",
+    "@packages/handoff": "workspace:*",
+    "@packages/logo": "workspace:*",
+    "lucide-react": "latest"
   },
   "devDependencies": {
     "@types/react": "19",

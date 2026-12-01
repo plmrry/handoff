@@ -1,3 +1,7 @@
+import HandoffElement from "@packages/handoff/handoff-element";
+import HeroMessage from "@packages/handoff/hero-message";
+import SignalFlag from "@packages/handoff/signal-flag";
+import Boxes from "./boxes";
 import Header from "./header";
 
 export default function Home() {
@@ -15,30 +19,33 @@ export default function Home() {
               className="text-[clamp(6.25rem,14vw,15rem)] leading-[0.88] font-medium tracking-[-0.08em]"
               id="edition-title"
             >
-              Victor
+              <HandoffElement
+                axis="inline"
+                data-handoff-id="hero-title"
+                transferAll
+              >
+                Victor
+              </HandoffElement>
             </h1>
             <p className="mbs-7 text-2xl leading-tight tracking-[-0.035em] text-white/80 italic sm:text-4xl">
-              “I require assistance.”
+              <HeroMessage>“I require assistance.”</HeroMessage>
             </p>
           </div>
           <figure className="w-full justify-self-end lg:max-w-152" id="signal">
-            <div className="border border-white/35 p-3 md:p-5">
-              <div
-                aria-label="Monochrome Victor signal flag, a black diagonal cross on a white field"
-                className="relative aspect-3/2 overflow-hidden bg-white"
-                role="img"
-              >
-                <span className="absolute inset-0 bg-black [clip-path:polygon(0_0,10%_0,100%_90%,100%_100%,90%_100%,0_10%)]" />
-                <span className="absolute inset-0 bg-black [clip-path:polygon(90%_0,100%_0,100%_10%,10%_100%,0_100%,0_90%)]" />
-              </div>
-            </div>
+            <SignalFlag site="victor" />
             <figcaption className="mbs-3 flex items-baseline justify-between gap-4 text-sm text-white/65">
-              <span className="font-sans text-[10px] tracking-[0.14em] uppercase">
+              <HandoffElement
+                axis="inline"
+                className="font-sans text-[10px] tracking-[0.14em] uppercase"
+                data-handoff-id="hero-flag-caption"
+                transferAll
+              >
                 Flag V
-              </span>
+              </HandoffElement>
             </figcaption>
           </figure>
         </section>
+        <Boxes />
       </main>
     </>
   );

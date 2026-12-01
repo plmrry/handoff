@@ -1,0 +1,31 @@
+import { fontsClassName } from "@packages/fonts";
+import HandoffHead from "@packages/handoff/handoff-head";
+import { DemoFrame } from "@packages/header";
+import type React from "react";
+import "./globals.css";
+
+export const metadata = {
+  description: "Shared-element transitions between independent websites.",
+  title: "Handoff",
+};
+
+export const viewport = {
+  colorScheme: "dark",
+  themeColor: "#000000",
+};
+
+export default function RootLayout(props: { children: React.ReactNode }) {
+  return (
+    <html
+      className={`${fontsClassName} scroll-pbs-40 bg-black`}
+      lang="en"
+      suppressHydrationWarning
+    >
+      <body className="min-h-dvh bg-black font-sans text-white antialiased">
+        <HandoffHead waitFor="boxes-ready" />
+        <DemoFrame>{props.children}</DemoFrame>
+      </body>
+    </html>
+  );
+}
+export type RootLayout = typeof RootLayout;

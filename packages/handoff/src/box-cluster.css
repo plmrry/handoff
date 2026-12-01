@@ -1,0 +1,48 @@
+[data-box-board] {
+  container-type: inline-size;
+  margin-block-start: 2.5rem;
+}
+
+[data-box-board] > div {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.25rem), 1fr));
+  grid-auto-rows: 7.5rem;
+  gap: 1rem;
+  place-items: center;
+  padding: 1rem;
+  border: 2px solid transparent;
+}
+
+.box-cluster-border {
+  position: absolute;
+  inset: -2px;
+  place-self: stretch;
+  pointer-events: none;
+  border: 2px solid rgb(192 38 211 / 30%);
+  border-radius: 1rem;
+}
+
+[data-box-board] [data-handoff-box] {
+  display: grid;
+  max-inline-size: 100%;
+  place-items: center;
+}
+
+[data-box-board] [data-handoff-label] {
+  color: black;
+}
+
+@container (min-width: 48rem) {
+  [data-box-board] > div {
+    display: block;
+    block-size: clamp(30rem, 48cqi, 38rem);
+  }
+
+  [data-box-board] [data-handoff-box] {
+    position: absolute;
+    inset-block-start: var(--box-y);
+    inset-inline-start: var(--box-x);
+    translate: -50% -50%;
+  }
+}

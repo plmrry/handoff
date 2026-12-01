@@ -1,5 +1,6 @@
 import { fontsClassName } from "@packages/fonts";
 import HandoffHead from "@packages/handoff/handoff-head";
+import { DemoFrame } from "@packages/header";
 import type React from "react";
 import "./globals.css";
 
@@ -15,13 +16,13 @@ export const viewport = {
 export default function RootLayout(props: { children: React.ReactNode }) {
   return (
     <html
-      className={`${fontsClassName} scroll-pbs-20 bg-black scheme-dark`}
+      className={`${fontsClassName} scroll-pbs-40 bg-black scheme-dark`}
       lang="en"
       suppressHydrationWarning
     >
       <body className="min-h-dvh bg-black font-sans text-white antialiased selection:bg-white selection:text-black [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-white">
-        <HandoffHead />
-        {props.children}
+        <HandoffHead waitFor="boxes-ready" />
+        <DemoFrame>{props.children}</DemoFrame>
       </body>
     </html>
   );

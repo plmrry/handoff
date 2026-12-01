@@ -85,6 +85,10 @@ export default defineConfig({
     tailwindcss: {
       entryPoint: [
         {
+          files: "apps/handoff-website/**/*",
+          use: "./apps/handoff-website/src/app/globals.css",
+        },
+        {
           files: "packages/handoff/**/*",
           use: "./apps/uniform/src/app/globals.css",
         },

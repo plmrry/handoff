@@ -10,7 +10,7 @@ const menuClassName = "z-50 font-(family-name:--font-geist-pixel-grid)";
 export default function Header(props: { guide?: boolean }) {
   return (
     <>
-      <SharedHeader className="sticky inset-bs-0 z-20 border-be border-white/25 bg-black">
+      <SharedHeader className="sticky inset-bs-20 z-20 border-be border-white/25 bg-black">
         <div
           className="mx-auto flex h-20 items-center gap-4 px-6 font-(family-name:--font-geist-pixel-grid) text-xl font-medium tracking-[-0.055em] data-guide:max-w-362"
           data-guide={props.guide || undefined}

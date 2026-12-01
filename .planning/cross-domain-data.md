@@ -8,15 +8,15 @@ The goal is a first visit to a cooperating site through one link in the same tab
 
 ## What the repository sends today
 
-Each demo registers six shared elements and three menu triggers. Each trigger uses a stable, site-specific ID with `transferAll`. The logo and site name have their own IDs, and each of the three switcher labels has an ID inside the native Sites navigation. The runtime measures connected, innermost participants and includes a containing participant when it explicitly sends bounds alone. The navigation landmark uses `aria-label="Sites"`. Its direct child is a handoff span with the ID `sites-nav` and `transfer={{ bounds: true }}`. If another element shares the clicked label's ID, the clicked link supplies that entry. Each URL-encoded ID maps to one URL-encoded JSON object. For example, a site name configured to transfer only bounds and text could produce this URL.
+Each demo registers six shared elements and three menu triggers. Each trigger uses a stable, site-specific ID with `transferAll`. The logo and site name have their own IDs, and each of the three switcher labels has an ID inside the native Sites navigation. The runtime measures connected, innermost participants and includes a containing participant when it explicitly sends bounds alone. The navigation landmark uses `aria-label="Sites"`. Its direct child is a handoff span with the ID `sites-nav` and `transfer={{ bounds: true }}`. If another element shares the clicked label's ID, the clicked link supplies that entry. The receiver also accepts the earlier per-ID JSON payload under the current marker. This example carries the site name’s bounds and text.
 
 ```text
-https://victor.cafe/#__::handoff::header-site-name=%7B%22bounds%22%3A%7B%22bottom%22%3A56%2C%22left%22%3A24%2C%22right%22%3A144%2C%22top%22%3A16%7D%2C%22text%22%3A%22Uniform%22%7D
+https://victor.cafe/#:!!!:𓂩header-site-name=%7B%22bounds%22%3A%7B%22bottom%22%3A56%2C%22left%22%3A24%2C%22right%22%3A144%2C%22top%22%3A16%7D%2C%22text%22%3A%22Uniform%22%7D
 ```
 
 By default, an element sends its viewport-relative bounds in CSS pixels and its original `textContent` if it contains a non-whitespace character. An explicit `transfer` object selects individual fields. `transferAll` also includes the computed `fontFamily`, `fontSize`, `fontStyle`, `fontWeight`, `letterSpacing`, `lineHeight`, and `textTransform` as top-level properties. When bounds are requested, a zero-width or zero-height element is skipped. [Transfer options](../packages/handoff/src/handoff-element.tsx) · [DOM text content](https://dom.spec.whatwg.org/#dom-node-textcontent)
 
-The sender joins entries with `|`, replaces the destination fragment when there is a payload, and clears the departing page’s handoff fragment immediately before calling `location.assign()`. The destination runs the animations after navigation. [Link](../packages/handoff/src/handoff-link.tsx) · [Sender and receiver](../packages/handoff/src/initialize-handoff.ts) · [encodeURIComponent](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent)
+The current sender writes `pixels:` records with `&` between fields, replaces the destination fragment when there is a payload, and clears the departing page’s handoff fragment immediately before calling `location.assign()`. The destination runs the animations after navigation. [Link](../packages/handoff/src/handoff-link.tsx) · [Sender and receiver](../packages/handoff/src/initialize-handoff.ts) · [encodeURIComponent](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent)
 
 ## What Victor renders today
 

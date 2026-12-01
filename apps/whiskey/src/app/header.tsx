@@ -8,7 +8,7 @@ import sites from "@packages/sites";
 export default function Header() {
   return (
     <>
-      <SharedHeader className="sticky inset-bs-0 z-20 border-be border-white/25 bg-black">
+      <SharedHeader className="sticky inset-bs-20 z-20 border-be border-white/25 bg-black">
         <div className="flex min-h-16 flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2 text-xl font-normal tracking-tight sm:gap-x-5 sm:text-2xl">
           <span className="flex items-center gap-2 sm:gap-3">
             <span className="grid size-8 shrink-0 place-items-center sm:size-9">

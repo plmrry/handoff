@@ -7,7 +7,7 @@ export default function HandoffLink(props: {
   "aria-current"?: React.AriaAttributes["aria-current"];
   children: React.ReactNode;
   className?: string;
-  "data-handoff-id": string;
+  "data-handoff-id"?: string;
   href: string;
   transfer?: React.ComponentProps<typeof HandoffElement>["transfer"];
   transferAll?: boolean;
@@ -20,15 +20,19 @@ export default function HandoffLink(props: {
       href={props.href}
       is="handoff-link"
     >
-      <HandoffElement
-        axis="inline"
-        className="items-[inherit] inline-flex gap-[inherit]"
-        data-handoff-id={props["data-handoff-id"]}
-        transfer={props.transfer}
-        transferAll={props.transferAll}
-      >
-        {props.children}
-      </HandoffElement>
+      {props["data-handoff-id"] ? (
+        <HandoffElement
+          axis="inline"
+          className="items-[inherit] inline-flex gap-[inherit]"
+          data-handoff-id={props["data-handoff-id"]}
+          transfer={props.transfer}
+          transferAll={props.transferAll}
+        >
+          {props.children}
+        </HandoffElement>
+      ) : (
+        props.children
+      )}
     </a>
   );
 }

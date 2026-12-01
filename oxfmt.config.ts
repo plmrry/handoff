@@ -4,6 +4,14 @@ export default defineConfig({
   ignorePatterns: ["**/*.[0-9].ts", "**/*.[0-9].tsx"],
   overrides: [
     {
+      files: ["apps/handoff-website/**/*"],
+      options: {
+        sortTailwindcss: {
+          stylesheet: "./apps/handoff-website/src/app/globals.css",
+        },
+      },
+    },
+    {
       files: ["apps/uniform/**/*"],
       options: {
         sortTailwindcss: { stylesheet: "./apps/uniform/src/app/globals.css" },

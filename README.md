@@ -1,36 +1,25 @@
-# 🤝 Handoff: Cross-Domain View Transitions
+# 𓂩 Handoff
 
-## What
+What if a logo could follow you from one website to another?
 
-[View Transitions](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) are great, but they are [strictly same-origin](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using#:~:text=currently%20mpa-,view,documents).
+Handoff is a little experiment in making that happen. When you click from one demo site to another, watch the logo, the site name, and the navigation. Each site has its own layout and type. The transition gives your eye something familiar to follow as the next page takes over.
 
-As `mozilla.org` notes:
+## Try it
 
-> [!NOTE]
-> Note: Currently MPA **view transitions can only be created between same-origin documents**, but this restriction may be relaxed in future implementations.
+Pick **Uniform**, **Victor**, or **Whiskey** in the Sites navigation, then jump to another one. Try going from Uniform to Victor and watch the site name change its type, position, and text mid-transition. Click **𓂩HANDOFF𓂩** at the top to return to the project home.
 
-Handoff lets two sites on different domains make a shared element appear to travel between them. Both sites give the element the same ID, such as `header-logo`. Each site chooses where to place it and how to style it.
+## How does it work?
 
-When you follow a link, the departing page measures its shared elements and writes their bounds, text, and requested typography into the destination **URL hash**. Each matching span on the receiving page calls its own `startViewTransition()` as soon as its content is measurable. Both snapshots are taken on the receiving page. [Element-scoped view transitions](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using_element-scoped)
+The browser’s built-in cross-document view transitions work between pages on the same origin. The sites in this demo live on different domains, so Handoff gives the next page a little help on the very first click. [Cross-document view transitions](https://developer.chrome.com/docs/web-platform/view-transitions/cross-document)
 
-## Why
+1. **The old page measures what you can see.** The sites agree on which elements correspond, using IDs such as `header-logo`. When you click a Handoff link, the page records the position and size of each participating element, plus its text and typography where requested.
+2. **The link carries those measurements.** Look for the wonderfully odd `#:!!!:𓂩` in the address bar. It marks a URL fragment carrying the outgoing layout. The next site can read it on your first visit without shared storage or a server request for those measurements.
+3. **The new page runs the animation.** It uses the measurements to recreate the starting appearance for each shared element, then animates to its own layout using the browser’s element-scoped view transitions. Both snapshots happen on the new page, and each element can start as soon as it is ready. [Element-scoped view transitions](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using_element-scoped)
 
-Two related sites can share a logo and navigation while living on entirely different domains. A visitor recognizes the logo on both pages, but an ordinary navigation cuts straight from one layout to the other. Native cross-document view transitions can animate that change when both documents share an origin and opt in. Handoff explores what two independently hosted sites can do on a visitor’s **first click** between them. [Native cross-document view transitions](https://developer.chrome.com/docs/web-platform/view-transitions/cross-document)
+Watch the menus, too. The old labels fade out in place, and the new ones fade in. If your browser lacks element-scoped view transitions, the links still take you to the next site.
 
-The URL hash is an **extremely hacky workaround** for that first visit. The link itself carries the outgoing layout, so the sites can cooperate without shared storage, a persistent iframe, or a server request to retrieve the measurements. The cost is visible in the address bar: copying the URL or refreshing the page can replay coordinates captured for a different viewport. The demo exercises this idea on three local HTTPS origins.
+## Under the hood
 
-## How Handoff works
+The Sites bar sends just its bounds. The site name and navigation labels can also send text and typography. The default animation runs for 800 ms, and new menu labels wait 500 ms before fading in. Reloading or sharing a URL with the handoff fragment can replay measurements from a different screen.
 
-**An insane URL fragment.** When you click a link, the departing page (Old) packs the shared elements’ IDs, bounds, text, and typography into one huge URL fragment and appends it to the receiving page’s URL.
-
-That’s how Old sends its layout to New. New reads the fragment in the browser and uses it to reconstruct the starting frame.
-
-1. **Send measurements on click.** A `HandoffLink` measures the registered elements on the departing page. The logo sends its rectangle, the site name and labels send their bounds, text, and typography, and the Sites bar sends just its bounds. The link writes the encoded entries into the destination fragment after `#__::handoff::`, clears any handoff fragment from the departing history entry, and calls `location.assign()`.
-2. **Match each arriving span.** The span looks up its own ID in the fragment. Both pages declare the same axis for a shared element. Use `axis="inline"` for a label or `axis="block"` for a bar. Unmatched non-menu spans and spans with an axis mismatch show their destination content immediately.
-3. **Animate each match independently.** A matched span uses its incoming bounds, text, and typography for the old snapshot. Its own transition update callback restores the destination appearance. On a trip from Uniform to Victor, the site name moves from “Uniform” in its outgoing font and position to “Victor” in its new font and position. The logo, Sites bar, and individual navigation labels can each start as soon as they are ready.
-
-The default duration is 800 ms. On a handoff, each destination-only header menu trigger starts its own transition as it connects. It stays invisible for 500 ms, then fades in linearly over the shared duration. Direct visits show the menus immediately. Once the destination markup is parsed, outgoing menu labels and their chevrons fade out in place over the shared duration. Browsers without element-scoped transitions show the ordinary destination page.
-
-The package guide includes component examples and the fragment format. The planning notes cover the fields a site can transfer and how to measure the first visible frame. [Handoff package README](./packages/handoff/README.md) · [Cross-domain data plan](./.planning/cross-domain-data.md) · [First-frame timing notes](./.planning/astra-advice.md) · [Contributor guidance](./AGENTS.md)
-
-The original experiment was inspired by the different header layouts on [Vercel Workflows](https://vercel.com/docs/workflows) and the [Workflow SDK AI guide](https://workflow-sdk.dev/docs/ai).
+The [Handoff package guide](https://github.com/plmrry/cross-origin-view-transitions/tree/main/packages/handoff) covers the components and fragment format. The experiment was inspired by the different header layouts on [Vercel Workflows](https://vercel.com/docs/workflows) and the [Workflow SDK AI guide](https://workflow-sdk.dev/docs/ai).

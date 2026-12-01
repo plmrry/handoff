@@ -1,3 +1,7 @@
+import HandoffElement from "@packages/handoff/handoff-element";
+import HeroMessage from "@packages/handoff/hero-message";
+import SignalFlag from "@packages/handoff/signal-flag";
+import Boxes from "./boxes";
 import Header from "./header";
 
 export default function Home() {
@@ -14,23 +18,28 @@ export default function Home() {
               className="ms-[-0.062em] text-[clamp(4.75rem,14.8vw,18rem)] leading-[0.86] font-extrabold tracking-[-0.055em]"
               id="uniform-title"
             >
-              Uniform
+              <HandoffElement
+                axis="inline"
+                data-handoff-id="hero-title"
+                transferAll
+              >
+                Uniform
+              </HandoffElement>
             </h1>
             <p className="mbs-7 max-w-2xl text-[clamp(1.2rem,2.1vw,2.45rem)] leading-tight font-medium tracking-[-0.045em] text-white/80 sm:mbs-10">
-              “You are running into danger.”
+              <HeroMessage>“You are running into danger.”</HeroMessage>
             </p>
           </div>
           <figure className="m-0 justify-self-end max-md:w-2/3 md:w-full md:max-w-lg">
-            <div
-              aria-label="Monochrome Uniform signal flag, quartered black and white"
-              className="grid aspect-5/4 w-full grid-cols-2 grid-rows-2 bg-white outline outline-white/30"
-              role="img"
-            >
-              <span className="bg-black" />
-              <span className="col-start-2 row-start-2 bg-black" />
-            </div>
+            <SignalFlag site="uniform" />
             <figcaption className="mbs-3 flex justify-between text-xs font-medium text-white/65">
-              <span>Signal flag U</span>
+              <HandoffElement
+                axis="inline"
+                data-handoff-id="hero-flag-caption"
+                transferAll
+              >
+                Signal flag U
+              </HandoffElement>
               <span
                 aria-label="Morse code: dot dot dash"
                 className="font-mono tracking-widest"
@@ -40,6 +49,7 @@ export default function Home() {
             </figcaption>
           </figure>
         </section>
+        <Boxes />
       </main>
     </>
   );
