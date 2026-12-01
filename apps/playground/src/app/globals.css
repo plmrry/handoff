@@ -88,3 +88,20 @@
     rotate: 0.25turn;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-box-arrival] {
+    animation: box-arrival 600ms ease-in-out both;
+  }
+}
+
+@keyframes box-arrival {
+  from {
+    left: var(--old-x);
+    top: var(--old-y);
+    width: var(--old-width);
+    height: var(--old-height);
+    background-color: var(--color-neutral-600);
+    opacity: 1;
+  }
+}
