@@ -206,7 +206,7 @@ function MovingBox(props: {
     return () => {
       controller.abort("Unmounted");
     };
-  }, []);
+  }, [random]);
 
   const distance = {
     dx: props.newPoint.x - props.oldPoint.x,

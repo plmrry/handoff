@@ -1,4 +1,3 @@
-import { io } from "next/cache";
 import { connection } from "next/server";
 import React from "react";
 import { Boxes } from "./box";
