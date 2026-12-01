@@ -2,9 +2,9 @@
 
 ## What
 
-[View Transitions](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) are great, but they are [strictly same-origin](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using#basic_mpa_view_transition:~:text=Currently%20MPA%20view%20transitions,same%2Dorigin%20documents).
+[View Transitions](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) are great, but they are [strictly same-origin](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using#:~:text=currently%20mpa-,view,documents).
 
-As `mozilla.org` reads:
+As `mozilla.org` notes:
 
 > [!NOTE]
 > Note: Currently MPA view transitions can only be created between same-origin documents, but this restriction may be relaxed in future implementations.
