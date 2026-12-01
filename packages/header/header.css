@@ -20,6 +20,7 @@
   }
 
   .site-header-row > span {
+    min-inline-size: 7.5rem;
     flex: none;
     gap: 0.5rem;
     font-size: 1.125rem;
