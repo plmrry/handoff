@@ -30,7 +30,9 @@
   },
   "devDependencies": {
     "@types/d3": "latest",
-    "@types/node": "^26.6.11",
+    "@types/node": "26",
+    "@types/react": "19",
+    "@types/react-dom": "19",
     "eslint-plugin-perfectionist": "latest",
     "oxfmt": "latest",
     "oxlint": "latest",

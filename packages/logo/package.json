@@ -11,6 +11,10 @@
     ".oxlint": "oxlint --fix --fix-dangerously",
     "format": "pnpm .oxfmt && pnpm .oxlint"
   },
+  "devDependencies": {
+    "@types/react": "19",
+    "@types/react-dom": "19"
+  },
   "peerDependencies": {
     "react": "19"
   },

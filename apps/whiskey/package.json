@@ -27,6 +27,8 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "latest",
+    "@types/react": "19",
+    "@types/react-dom": "19",
     "postcss": "latest",
     "tailwindcss": "latest"
   },
