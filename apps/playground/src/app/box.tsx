@@ -2,7 +2,6 @@
 
 import * as d3 from "d3";
 import { useSearchParams } from "next/navigation";
-import { Subscriber } from "observable-polyfill";
 import React from "react";
 import ReactDom from "react-dom";
 
@@ -16,55 +15,112 @@ interface Rect extends Point {
   width: number;
 }
 
-function getResizeObservable(
-  element: HTMLElement,
-  subscriber: Subscriber<any>,
-) {
-  async function* resizeGenerator() {
-    yield* new ReadableStream<any>(
-      {
-        cancel() {
-          this.observer.disconnect();
-        },
-        start(controller) {
-          this.observer = new ResizeObserver(async (entries) => {
-            try {
-              await scheduler.postTask(
-                () => {
-                  if ((controller.desiredSize ?? 0) > 0) {
-                    controller.enqueue(entries);
-                  }
-                },
-                { priority: "background", signal: subscriber.signal },
-              );
-            } catch (error) {
-              console.error("Error processing resize entry:", error);
-            }
-          });
-          this.observer.observe(element, { box: "border-box" });
-          subscriber.addTeardown(() => this.observer.disconnect());
-        },
+const resizeLogStyle = "color: hotpink";
+
+function debounceObservable(delay: number) {
+  return function debounce(event) {
+    return new Observable((subscriber) => {
+      void scheduler
+        .postTask(
+          () => {
+            subscriber.next(event);
+            subscriber.complete();
+          },
+          {
+            delay: delay,
+            priority: "background",
+            signal: subscriber.signal,
+          },
+        )
+        .catch((error) => {
+          if (!subscriber.signal.aborted) {
+            subscriber.error(error);
+          }
+        });
+    });
+  };
+}
+
+function getResizeObservable(element: HTMLElement) {
+  const resizeObservable = new Observable((subscriber) => {
+    const observer = new ResizeObserver((entries) => {
+      if (subscriber.signal.aborted) {
+        console.error(
+          "%c[ResizeObservable] Aborted.",
+          resizeLogStyle,
+          subscriber.signal.reason,
+        );
+        observer.disconnect();
+        return;
+      }
+      subscriber.next(entries);
+    });
+    subscriber.addTeardown(() => observer.disconnect());
+    observer.observe(element, { box: "border-box" });
+  })
+    .switchMap(debounceObservable(200))
+    .inspect({
+      complete() {
+        console.debug("%c[ResizeObservable] Completed.", resizeLogStyle);
       },
-      {
-        highWaterMark: 5,
-        size: (entries) => entries.length,
+      error(error) {
+        console.error("%c[ResizeObservable] Error:", resizeLogStyle, error);
       },
-    );
-  }
-  return Observable.from(resizeGenerator()).inspect({
-    complete() {
-      console.debug(`[ResizeObservable] Completed.`);
-    },
-    error(error) {
-      console.error(`[ResizeObservable] Error:`, error);
-    },
-    next(value) {
-      console.debug(`[ResizeObservable] Next value received:`, value);
-    },
-    subscribe() {
-      console.debug(`[ResizeObservable] Subscribed.`);
-    },
+      next(value) {
+        console.debug(
+          "%c[ResizeObservable] Next value received:",
+          resizeLogStyle,
+          value,
+        );
+        console.count(`[ResizeObservable]`);
+      },
+      subscribe() {
+        console.debug("%c[ResizeObservable] Subscribed.", resizeLogStyle);
+      },
+    });
+  return resizeObservable;
+}
+
+function getTicksGenerator({
+  controller = new AbortController(),
+  random,
+}: {
+  controller?: AbortController;
+  random: () => number;
+}) {
+  return async function* ticksGenerator(): AsyncGenerator<
+    number,
+    void,
+    unknown
+  > {
+    while (controller.signal.aborted === false) {
+      try {
+        const delay = Math.floor(random());
+        yield await scheduler.postTask(async () => delay, {
+          delay,
+          priority: "background",
+          signal: controller.signal,
+        });
+      } catch (error: any) {
+        console.error("[ticksGenerator] Error:", {
+          error,
+          signalReason: controller?.signal?.reason,
+        });
+      }
+    }
+  };
+}
+
+function getTicksObservable() {
+  const rand = 4_000;
+  const random = d3.randomNormal(rand, rand * 0.1);
+  const observable = Observable.from<number>({
+    [Symbol.asyncIterator]: getTicksGenerator({
+      controller: new AbortController(),
+      random,
+    }),
   });
+  return observable;
 }
 
 export function Boxes() {
@@ -87,13 +143,42 @@ export function Boxes() {
     );
   }, [searchParams]);
 
+  React.useEffect(() => {
+    if (wrapperElementRef.current === null) return;
+    const abortController = new AbortController();
+    const observable = getResizeObservable(wrapperElementRef.current);
+    observable.subscribe(
+      {
+        complete() {
+          console.debug(`%c[ResizeObservable] Completed.`, resizeLogStyle);
+        },
+        error(error) {
+          console.error(`%c[ResizeObservable] Error:`, resizeLogStyle, error);
+        },
+        next(value) {
+          console.debug(
+            `%c[ResizeObservable] Next value received:`,
+            resizeLogStyle,
+            value,
+          );
+        },
+      },
+      { signal: abortController.signal },
+    );
+    return () => {
+      abortController.abort();
+    };
+  }, []);
+
   const getBigObservable = React.useCallback<() => Observable<string[]>>(() => {
     if (typeof window === "undefined") return Observable.from<string[]>([]);
-    if (!wrapperElementRef.current) return Observable.from<string[]>([]);
+    const element = wrapperElementRef.current;
+    const isElement = element instanceof HTMLElement;
+    if (isElement === false) return Observable.from<string[]>([]);
     const bigObservable = new Observable<string[]>((subscriber) => {
       const sources = [
         window.when("searchparamschange"),
-        getResizeObservable(wrapperElementRef.current!, subscriber),
+        getResizeObservable(element),
       ] as const;
 
       for (const source of sources) {
@@ -134,7 +219,6 @@ export function Boxes() {
   React.useEffect(() => {
     const controller = new AbortController();
     const observable = getBigObservable().map((split) => {
-      console.debug(`[BigObservable] Hash split:`, split);
       const rects: Rect[] = [];
       for (const string of split) {
         const numbers = string
@@ -158,7 +242,7 @@ export function Boxes() {
                   setOldPoints(rects);
                 });
               },
-              { priority: "background", signal: controller.signal },
+              { priority: "user-blocking", signal: controller.signal },
             )
             .catch((error) => {
               if (
@@ -176,9 +260,32 @@ export function Boxes() {
     return () => controller.abort();
   }, [getBigObservable]);
 
+  const ticksObservable = getTicksObservable();
+
+  const xColumns = 4;
+  const yRows = 2;
+
+  const rowScale = (index) => {
+    const row = Math.floor(index / xColumns);
+    return row;
+  };
+
+  const columnScale = (index) => {
+    const column = index % xColumns;
+    return column;
+  };
+
+  const xSpread = 30;
+  const ySpread = 20;
+
   const xScaleNewPoint = d3.scalePoint(
-    d3.range(oldPoints?.length || 0),
-    [-30, +30].map((d) => d + 50),
+    d3.range(xColumns),
+    [-xSpread, +xSpread].map((d) => d + 50),
+  );
+
+  const yScaleNewPoint = d3.scaleOrdinal(
+    d3.range(yRows),
+    [-ySpread, +ySpread].map((d) => d + 50),
   );
 
   return (
@@ -187,27 +294,32 @@ export function Boxes() {
       ref={wrapperElementRef}
     >
       {oldPoints
-        ? oldPoints.map(({ height, width, x, y }, index) => (
-            <React.Fragment
-              key={`fragment-${index}-${x}-${y}-${width}-${height}`}
-            >
-              <Box
-                height={height}
-                index={index}
-                newPoint={{ x: xScaleNewPoint(index) || 0, y: 50 }}
-                oldPoint={{ x, y }}
-                width={width}
-              ></Box>
-              <MovingBox
-                height={height}
-                index={index}
-                key={`moving-box-${index}-${x}-${y}-${width}-${height}`}
-                newPoint={{ x: xScaleNewPoint(index) || 0, y: 50 }}
-                oldPoint={{ x, y }}
-                width={width}
-              ></MovingBox>
-            </React.Fragment>
-          ))
+        ? oldPoints.map(({ height, width, x, y }, index) => {
+            const newPoint = {
+              x: xScaleNewPoint(columnScale(index)) || 0,
+              y: yScaleNewPoint(rowScale(index)) || 0,
+            };
+            return (
+              <React.Fragment
+                key={`fragment-${index}-${x}-${y}-${width}-${height}`}
+              >
+                <Box
+                  height={height}
+                  index={index}
+                  newPoint={newPoint}
+                  width={width}
+                ></Box>
+                <MovingBox
+                  height={height}
+                  index={index}
+                  newPoint={newPoint}
+                  oldPoint={{ x, y }}
+                  ticksObservable={ticksObservable}
+                  width={width}
+                ></MovingBox>
+              </React.Fragment>
+            );
+          })
         : null}
     </section>
   );
@@ -218,19 +330,16 @@ function Box(props: {
   height: number;
   index: number;
   newPoint: Point;
-  oldPoint: Point;
   width: number;
 }) {
   return (
     <React.ViewTransition>
       <div
-        className="absolute inset-s-(--new-x) inset-bs-1/2 grid h-(--height) w-(--width) -translate-x-1/2 -translate-y-1/2 animate-pulse cursor-pointer place-items-center rounded-2xl text-background shadow-center-5 shadow-amber-500"
+        className="absolute inset-s-(--new-x) inset-bs-(--new-y) grid h-(--height) w-(--width) -translate-x-1/2 -translate-y-1/2 animate-pulse cursor-pointer place-items-center rounded-2xl text-background shadow-center-5 shadow-amber-500"
         style={{
           ["--height" as keyof React.CSSProperties]: `${props.height}px`,
           ["--new-x" as keyof React.CSSProperties]: `${props.newPoint.x}%`,
           ["--new-y" as keyof React.CSSProperties]: `${props.newPoint.y}%`,
-          ["--old-x" as keyof React.CSSProperties]: `${props.oldPoint.x}%`,
-          ["--old-y" as keyof React.CSSProperties]: `${props.oldPoint.y}%`,
           ["--width" as keyof React.CSSProperties]: `${props.width}px`,
         }}
       ></div>
@@ -244,35 +353,16 @@ function MovingBox(props: {
   index: number;
   newPoint: Point;
   oldPoint: Point;
+  ticksObservable: Observable<number>;
   width: number;
 }) {
   const [isOld, setIsOld] = React.useState<boolean>(() => true);
 
-  const rand = 2_000;
-
-  const random = d3.randomNormal(rand, rand * 0.1);
-
   React.useEffect(() => {
     const controller = new AbortController();
-    async function* ticks(controller: AbortController) {
-      while (controller.signal.aborted === false) {
-        const delay = Math.floor(random());
-        try {
-          yield await scheduler.postTask(
-            async () => {
-              return new Promise((resolve) => setTimeout(resolve, 100));
-            },
-            {
-              delay,
-              priority: "background",
-              signal: controller.signal,
-            },
-          );
-        } catch {}
-      }
-    }
-    void (async () => {
-      for await (const _ of ticks(controller)) {
+    const observable = props.ticksObservable;
+    observable.subscribe({
+      next: () => {
         void scheduler
           .postTask(
             () => {
@@ -291,12 +381,12 @@ function MovingBox(props: {
             }
             console.error(error);
           });
-      }
-    })();
+      },
+    });
     return () => {
       controller.abort("Unmounted");
     };
-  }, [random]);
+  }, [props]);
 
   const distance = {
     dx: props.newPoint.x - props.oldPoint.x,
@@ -304,11 +394,7 @@ function MovingBox(props: {
   };
 
   return (
-    <React.ViewTransition
-      default="box"
-      key={`box-${props.index}-${props.oldPoint.x}-${props.oldPoint.y}`}
-      name={`box-${props.index}`}
-    >
+    <React.ViewTransition>
       <div
         className="absolute inset-s-(--new-x) inset-bs-(--new-y) grid h-(--height) w-(--width) -translate-x-1/2 -translate-y-1/2 animate-pulse cursor-pointer place-items-center rounded-2xl text-background shadow-center-5 shadow-fuchsia-500 data-state-old:inset-s-(--old-x) data-state-old:inset-bs-(--old-y) data-state-old:bg-pink-400"
         data-dx={distance.dx}
