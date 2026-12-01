@@ -14,7 +14,11 @@ You're looking at a site that spans **four separate domains**. View Transitions 
 
 ## Try it
 
-Open **Uniform** from the Sites navigation, then click **Victor**. Watch the logo slide into place, the site name change from Uniform to Victor, and one set of menu labels fade into the next. Try **Whiskey** for a third layout. Click **𓂩HANDOFF𓂩** to return to the project home.
+Open **Uniform** from the Sites navigation, then click **Victor**. Watch the logo slide into place, the site name change from Uniform to Victor, and one set of menu labels fade into the next.
+
+Try **Whiskey** for a third layout. Click **𓂩HANDOFF𓂩** to return to the project home.
+
+You should see ~buttery~ ~mostly~ kind-of smooth transitions as you navigate between the different domains.
 
 > [!NOTE]
 > Yes, there's still a bit of jitter, I know.
