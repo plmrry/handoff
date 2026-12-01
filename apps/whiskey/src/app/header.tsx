@@ -80,7 +80,7 @@ export default function Header() {
       <nav aria-label="Sites">
         <HandoffElement
           axis="block"
-          className="relative grid h-24 grid-cols-[minmax(0,1fr)_repeat(4,minmax(0,8rem))_minmax(0,1fr)] border-be border-white/25 font-(family-name:--font-geist-serif-regular) text-2xl font-normal tracking-tight italic sm:text-4xl [&>:nth-child(1)]:col-[2/3] [&>:nth-child(2)]:col-[3/4] [&>:nth-child(3)]:col-[4/5] [&>:nth-child(4)]:col-[5/6]"
+          className="relative flex min-h-24 flex-wrap items-center justify-center gap-x-1 border-be border-white/25 font-(family-name:--font-geist-serif-regular) text-[clamp(1rem,6vw,1.5rem)] font-normal tracking-tight italic sm:gap-x-2 sm:text-4xl"
           data-handoff-id="sites-nav"
           transfer={{ bounds: true }}
         >
@@ -88,7 +88,7 @@ export default function Header() {
             site.name === "Whiskey" ? (
               <span
                 aria-current="page"
-                className="absolute flex items-center self-center justify-self-center px-3 py-2 transition-all motion-reduce:transition-none"
+                className="flex items-center justify-center px-1 py-2 sm:px-3"
                 key={site.name}
               >
                 <HandoffElement
@@ -102,7 +102,7 @@ export default function Header() {
               </span>
             ) : (
               <HandoffLink
-                className="absolute flex items-center self-center justify-self-center px-3 py-2 transition-all hover:opacity-70 hover:*:underline hover:*:decoration-wavy focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none"
+                className="flex items-center justify-center px-1 py-2 transition-opacity hover:opacity-70 hover:*:underline hover:*:decoration-wavy focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none sm:px-3"
                 data-handoff-id={`site-nav-link-${site.name.toLowerCase()}`}
                 href={site.href}
                 key={site.name}
