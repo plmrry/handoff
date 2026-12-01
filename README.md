@@ -7,7 +7,7 @@
 As `mozilla.org` notes:
 
 > [!NOTE]
-> Note: Currently MPA view transitions can only be created between same-origin documents, but this restriction may be relaxed in future implementations.
+> Note: Currently MPA **view transitions can only be created between same-origin documents**, but this restriction may be relaxed in future implementations.
 
 Handoff lets two sites on different domains make a shared element appear to travel between them. Both sites give the element the same ID, such as `header-logo`. Each site chooses where to place it and how to style it.
 
