@@ -2,6 +2,7 @@
 
 import * as d3 from "d3";
 import { useSearchParams } from "next/navigation";
+import { Subscriber } from "observable-polyfill";
 import React from "react";
 import ReactDom from "react-dom";
 
@@ -15,6 +16,57 @@ interface Rect extends Point {
   width: number;
 }
 
+function getResizeObservable(
+  element: HTMLElement,
+  subscriber: Subscriber<any>,
+) {
+  async function* resizeGenerator() {
+    yield* new ReadableStream<any>(
+      {
+        cancel() {
+          this.observer.disconnect();
+        },
+        start(controller) {
+          this.observer = new ResizeObserver(async (entries) => {
+            try {
+              await scheduler.postTask(
+                () => {
+                  if ((controller.desiredSize ?? 0) > 0) {
+                    controller.enqueue(entries);
+                  }
+                },
+                { priority: "background", signal: subscriber.signal },
+              );
+            } catch (error) {
+              console.error("Error processing resize entry:", error);
+            }
+          });
+          this.observer.observe(element, { box: "border-box" });
+          subscriber.addTeardown(() => this.observer.disconnect());
+        },
+      },
+      {
+        highWaterMark: 5,
+        size: (entries) => entries.length,
+      },
+    );
+  }
+  return Observable.from(resizeGenerator()).inspect({
+    complete() {
+      console.debug(`[ResizeObservable] Completed.`);
+    },
+    error(error) {
+      console.error(`[ResizeObservable] Error:`, error);
+    },
+    next(value) {
+      console.debug(`[ResizeObservable] Next value received:`, value);
+    },
+    subscribe() {
+      console.debug(`[ResizeObservable] Subscribed.`);
+    },
+  });
+}
+
 export function Boxes() {
   React.use(ReactDom.browser("Browser only."));
 
@@ -23,6 +75,8 @@ export function Boxes() {
   );
 
   const searchParams = useSearchParams();
+
+  const wrapperElementRef = React.useRef<HTMLElement | null>(null);
 
   React.useEffect(() => {
     document.dispatchEvent(
@@ -35,14 +89,18 @@ export function Boxes() {
 
   const getBigObservable = React.useCallback<() => Observable<string[]>>(() => {
     if (typeof window === "undefined") return Observable.from<string[]>([]);
-    const main = document.querySelector("main");
-    if (!main) return Observable.from<string[]>([]);
+    if (!wrapperElementRef.current) return Observable.from<string[]>([]);
     const bigObservable = new Observable<string[]>((subscriber) => {
-      const sources = [[window.when("searchparamschange")]] as const;
+      const sources = [
+        window.when("searchparamschange"),
+        getResizeObservable(wrapperElementRef.current!, subscriber),
+      ] as const;
 
-      for (const [source] of sources) {
+      for (const source of sources) {
+        console.debug(`[BigObservable] Subscribing to source:`, source);
         source?.subscribe(
           {
+            complete: () => subscriber.complete(),
             error: (error) => subscriber.error(error),
             next: () => subscriber.next([]),
           },
@@ -60,8 +118,11 @@ export function Boxes() {
         complete() {
           console.debug(`[BigObservable] Completed.`);
         },
-        next() {
-          console.debug(`[BigObservable] Next value received.`);
+        error(error) {
+          console.error(`[BigObservable] Error:`, error);
+        },
+        next(value) {
+          console.debug(`[BigObservable] Next value received:`, value);
         },
         subscribe() {
           console.debug(`[BigObservable] Subscribed.`);
@@ -90,11 +151,24 @@ export function Boxes() {
       {
         next(rects: Rect[]) {
           console.debug(`[BigObservable] Rects:`, rects);
-          queueMicrotask(() => {
-            React.startTransition(() => {
-              setOldPoints(rects);
+          void scheduler
+            .postTask(
+              () => {
+                React.startTransition(() => {
+                  setOldPoints(rects);
+                });
+              },
+              { priority: "background", signal: controller.signal },
+            )
+            .catch((error) => {
+              if (
+                controller.signal.aborted &&
+                error === controller.signal.reason
+              ) {
+                return;
+              }
+              console.error(error);
             });
-          });
         },
       },
       { signal: controller.signal },
@@ -108,7 +182,10 @@ export function Boxes() {
   );
 
   return (
-    <section className="relative aspect-video w-[70dvw] rounded-2xl p-4 ring-4 ring-fuchsia-600/20">
+    <section
+      className="relative aspect-video w-[70dvw] rounded-2xl p-4 ring-4 ring-fuchsia-600/20"
+      ref={wrapperElementRef}
+    >
       {oldPoints
         ? oldPoints.map(({ height, width, x, y }, index) => (
             <React.Fragment
@@ -145,17 +222,19 @@ function Box(props: {
   width: number;
 }) {
   return (
-    <div
-      className="absolute inset-s-(--new-x) inset-bs-1/2 grid h-(--height) w-(--width) -translate-x-1/2 -translate-y-1/2 animate-pulse cursor-pointer place-items-center rounded-2xl text-background shadow-center-5 shadow-amber-500"
-      style={{
-        ["--height" as keyof React.CSSProperties]: `${props.height}px`,
-        ["--new-x" as keyof React.CSSProperties]: `${props.newPoint.x}%`,
-        ["--new-y" as keyof React.CSSProperties]: `${props.newPoint.y}%`,
-        ["--old-x" as keyof React.CSSProperties]: `${props.oldPoint.x}%`,
-        ["--old-y" as keyof React.CSSProperties]: `${props.oldPoint.y}%`,
-        ["--width" as keyof React.CSSProperties]: `${props.width}px`,
-      }}
-    ></div>
+    <React.ViewTransition>
+      <div
+        className="absolute inset-s-(--new-x) inset-bs-1/2 grid h-(--height) w-(--width) -translate-x-1/2 -translate-y-1/2 animate-pulse cursor-pointer place-items-center rounded-2xl text-background shadow-center-5 shadow-amber-500"
+        style={{
+          ["--height" as keyof React.CSSProperties]: `${props.height}px`,
+          ["--new-x" as keyof React.CSSProperties]: `${props.newPoint.x}%`,
+          ["--new-y" as keyof React.CSSProperties]: `${props.newPoint.y}%`,
+          ["--old-x" as keyof React.CSSProperties]: `${props.oldPoint.x}%`,
+          ["--old-y" as keyof React.CSSProperties]: `${props.oldPoint.y}%`,
+          ["--width" as keyof React.CSSProperties]: `${props.width}px`,
+        }}
+      ></div>
+    </React.ViewTransition>
   );
 }
 type Box = typeof Box;
@@ -171,7 +250,7 @@ function MovingBox(props: {
 
   const rand = 2_000;
 
-  const random = d3.randomNormal(rand, rand * 0.5);
+  const random = d3.randomNormal(rand, rand * 0.1);
 
   React.useEffect(() => {
     const controller = new AbortController();
@@ -193,12 +272,25 @@ function MovingBox(props: {
       }
     }
     void (async () => {
-      for await (const _tick of ticks(controller)) {
-        queueMicrotask(() => {
-          React.startTransition(() => {
-            setIsOld((prev) => !prev);
+      for await (const _ of ticks(controller)) {
+        void scheduler
+          .postTask(
+            () => {
+              React.startTransition(() => {
+                setIsOld((prev) => !prev);
+              });
+            },
+            { priority: "background", signal: controller.signal },
+          )
+          .catch((error) => {
+            if (
+              controller.signal.aborted &&
+              error === controller.signal.reason
+            ) {
+              return;
+            }
+            console.error(error);
           });
-        });
       }
     })();
     return () => {
