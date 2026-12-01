@@ -41,6 +41,6 @@ The Sites bar sends its bounds so it can resize between layouts. The site name a
 
 Is this extremely hacky? Yes.
 
-Does it work well? Not really.
+Does it work well? Kind of.
 
 # 𓂩 Handoff 𓂩
