@@ -6,6 +6,7 @@ import type React from "react";
 
 export default function HandoffHelpDialog(props: {
   children: React.ReactNode;
+  projectLink: React.ReactNode;
   readme: React.ReactNode;
 }) {
   return (
@@ -20,7 +21,7 @@ export default function HandoffHelpDialog(props: {
             className="size-8 rounded-full shadow-[0_0_10px] shadow-fuchsia-400/30 motion-safe:animate-pulse"
           />
         </Dialog.Trigger>
-        {props.children}
+        {props.projectLink}
         <Dialog.Trigger
           aria-label="About Handoff"
           className="grid size-11 cursor-pointer place-items-center self-center rounded-md text-fuchsia-400 hover:bg-fuchsia-400/10 hover:text-fuchsia-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
@@ -31,6 +32,7 @@ export default function HandoffHelpDialog(props: {
           />
         </Dialog.Trigger>
       </div>
+      {props.children}
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 z-[60] bg-black/70" />
         <Dialog.Popup className="fixed inset-0 z-[61] m-auto flex h-fit max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-2xl flex-col overflow-hidden rounded-xl border border-white/20 bg-neutral-950 font-sans text-white shadow-2xl">

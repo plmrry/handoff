@@ -81,7 +81,7 @@ export default function Header(props: { guide?: boolean }) {
               data-handoff-id="header-menu-victor-demo"
               transferAll
             >
-              <DemoHeaderMenu className={menuClassName} />
+              <DemoHeaderMenu />
             </HandoffElement>
           </nav>
         </div>

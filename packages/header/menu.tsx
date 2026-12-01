@@ -1,5 +1,6 @@
 "use client";
 
+import { Dialog } from "@base-ui/react/dialog";
 import { Menu } from "@base-ui/react/menu";
 import type React from "react";
 import "./menu.css";
@@ -7,15 +8,11 @@ import "./menu.css";
 export function HeaderMenu(props: {
   children: React.ReactNode;
   className?: string;
-  demo?: boolean;
   label: React.ReactNode;
 }) {
   return (
     <Menu.Root modal={false}>
-      <Menu.Trigger
-        data-demo={props.demo || undefined}
-        className="header-menu-trigger min-h-11 cursor-pointer whitespace-nowrap underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white data-demo:text-orange-400 motion-safe:data-demo:animate-pulse"
-      >
+      <Menu.Trigger className="header-menu-trigger min-h-11 cursor-pointer whitespace-nowrap underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
         {props.label}
       </Menu.Trigger>
       <Menu.Portal>
@@ -46,13 +43,11 @@ export function HeaderMenuItem(props: { children: React.ReactNode }) {
 }
 export type HeaderMenuItem = typeof HeaderMenuItem;
 
-export function DemoHeaderMenu(props: { className?: string }) {
+export function DemoHeaderMenu() {
   return (
-    <HeaderMenu className={props.className} demo label="This is Just a Demo">
-      <HeaderMenuItem>
-        These menus are part of the transition demo.
-      </HeaderMenuItem>
-    </HeaderMenu>
+    <Dialog.Trigger className="header-menu-trigger min-h-11 cursor-pointer whitespace-nowrap text-orange-400 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-safe:animate-pulse">
+      This is Just a Demo
+    </Dialog.Trigger>
   );
 }
 export type DemoHeaderMenu = typeof DemoHeaderMenu;

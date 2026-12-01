@@ -74,7 +74,7 @@ export default function Header() {
               data-handoff-id="header-menu-whiskey-demo"
               transferAll
             >
-              <DemoHeaderMenu className="z-50 font-sans" />
+              <DemoHeaderMenu />
             </HandoffElement>
           </nav>
         </div>
