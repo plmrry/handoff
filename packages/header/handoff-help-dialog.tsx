@@ -10,17 +10,17 @@ export default function HandoffHelpDialog(props: {
 }) {
   return (
     <Dialog.Root>
-      <div className="sticky inset-bs-0 z-30 grid h-20 grid-cols-[1fr_auto_1fr] items-stretch border-be border-white/25 bg-black px-2 text-white sm:px-4">
+      <div className="sticky inset-bs-0 z-30 flex h-20 justify-center gap-2 border-be border-white/25 bg-black px-2 text-white sm:px-4">
         <Dialog.Trigger
           aria-label="About Handoff"
-          className="grid size-11 place-items-center self-center justify-self-start rounded-md text-white/75 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="grid size-11 place-items-center self-center rounded-md text-white/75 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           <CircleQuestionMark aria-hidden="true" className="size-5" />
         </Dialog.Trigger>
         {props.children}
         <Dialog.Trigger
           aria-label="About Handoff"
-          className="grid size-11 place-items-center self-center justify-self-end rounded-md text-white/75 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="grid size-11 place-items-center self-center rounded-md text-white/75 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           <CircleQuestionMark aria-hidden="true" className="size-5" />
         </Dialog.Trigger>

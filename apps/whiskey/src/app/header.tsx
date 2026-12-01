@@ -1,7 +1,7 @@
 import HandoffElement from "@packages/handoff/handoff-element";
 import HandoffLink from "@packages/handoff/handoff-link";
 import SharedHeader from "@packages/header";
-import { HeaderMenu, HeaderMenuLink } from "@packages/header/menu";
+import { HeaderMenu, HeaderMenuItem } from "@packages/header/menu";
 import Logo from "@packages/logo";
 import sites from "@packages/sites";
 
@@ -35,9 +35,9 @@ export default function Header() {
               transferAll
             >
               <HeaderMenu className="z-50 font-sans" label="Tuner">
-                <HeaderMenuLink href="#">Night frequency</HeaderMenuLink>
-                <HeaderMenuLink href="#">Coastal relay</HeaderMenuLink>
-                <HeaderMenuLink href="#">Weather channel</HeaderMenuLink>
+                <HeaderMenuItem>Night frequency</HeaderMenuItem>
+                <HeaderMenuItem>Coastal relay</HeaderMenuItem>
+                <HeaderMenuItem>Weather channel</HeaderMenuItem>
               </HeaderMenu>
             </HandoffElement>
             <HandoffElement
@@ -47,9 +47,9 @@ export default function Header() {
               transferAll
             >
               <HeaderMenu className="z-50 font-sans" label="Stations">
-                <HeaderMenuLink href="#">North station</HeaderMenuLink>
-                <HeaderMenuLink href="#">South station</HeaderMenuLink>
-                <HeaderMenuLink href="#">Local station</HeaderMenuLink>
+                <HeaderMenuItem>North station</HeaderMenuItem>
+                <HeaderMenuItem>South station</HeaderMenuItem>
+                <HeaderMenuItem>Local station</HeaderMenuItem>
               </HeaderMenu>
             </HandoffElement>
             <HandoffElement
@@ -59,9 +59,9 @@ export default function Header() {
               transferAll
             >
               <HeaderMenu className="z-50 font-sans" label="Broadcasts">
-                <HeaderMenuLink href="#">Live sessions</HeaderMenuLink>
-                <HeaderMenuLink href="#">Upcoming shows</HeaderMenuLink>
-                <HeaderMenuLink href="#">Past recordings</HeaderMenuLink>
+                <HeaderMenuItem>Live sessions</HeaderMenuItem>
+                <HeaderMenuItem>Upcoming shows</HeaderMenuItem>
+                <HeaderMenuItem>Past recordings</HeaderMenuItem>
               </HeaderMenu>
             </HandoffElement>
           </nav>

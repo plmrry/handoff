@@ -25,7 +25,7 @@ export function DemoFrame(props: { children: React.ReactNode }) {
           className="flex flex-col items-center justify-center gap-1 text-center font-[system-ui] font-bold text-white"
           href={
             process.env.VERCEL_ENV === "production"
-              ? "https://𓂩.net/"
+              ? "https://handoff.garden/"
               : "https://handoff.localhost/"
           }
         >

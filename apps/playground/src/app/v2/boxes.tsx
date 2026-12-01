@@ -255,7 +255,7 @@ const boxSizes = [
 export function Boxes({
   params: paramsPromise,
 }: {
-  params?: PageProps<"/v2/page/[pageIndex]">["params"];
+  params?: Promise<{ pageIndex?: string }>;
 }) {
   React.use(ReactDom.browser("Browser only."));
 

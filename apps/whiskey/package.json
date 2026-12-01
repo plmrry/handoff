@@ -1,5 +1,5 @@
 {
-  "name": "@cross-origin-view-transitions/whiskey",
+  "name": "@handoff/whiskey",
   "private": true,
   "type": "module",
   "imports": {

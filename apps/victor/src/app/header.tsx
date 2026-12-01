@@ -1,7 +1,7 @@
 import HandoffElement from "@packages/handoff/handoff-element";
 import HandoffLink from "@packages/handoff/handoff-link";
 import SharedHeader from "@packages/header";
-import { HeaderMenu, HeaderMenuLink } from "@packages/header/menu";
+import { HeaderMenu, HeaderMenuItem } from "@packages/header/menu";
 import Logo from "@packages/logo";
 import sites from "@packages/sites";
 
@@ -42,9 +42,9 @@ export default function Header(props: { guide?: boolean }) {
               transferAll
             >
               <HeaderMenu className={menuClassName} label="Sections">
-                <HeaderMenuLink href="#">Editorial desk</HeaderMenuLink>
-                <HeaderMenuLink href="#">Latest edition</HeaderMenuLink>
-                <HeaderMenuLink href="#">Correspondence</HeaderMenuLink>
+                <HeaderMenuItem>Editorial desk</HeaderMenuItem>
+                <HeaderMenuItem>Latest edition</HeaderMenuItem>
+                <HeaderMenuItem>Correspondence</HeaderMenuItem>
               </HeaderMenu>
             </HandoffElement>
             <HandoffElement
@@ -54,9 +54,9 @@ export default function Header(props: { guide?: boolean }) {
               transferAll
             >
               <HeaderMenu className={menuClassName} label="Editions">
-                <HeaderMenuLink href="#">Morning edition</HeaderMenuLink>
-                <HeaderMenuLink href="#">Weekend edition</HeaderMenuLink>
-                <HeaderMenuLink href="#">Special reports</HeaderMenuLink>
+                <HeaderMenuItem>Morning edition</HeaderMenuItem>
+                <HeaderMenuItem>Weekend edition</HeaderMenuItem>
+                <HeaderMenuItem>Special reports</HeaderMenuItem>
               </HeaderMenu>
             </HandoffElement>
             <HandoffElement
@@ -66,9 +66,9 @@ export default function Header(props: { guide?: boolean }) {
               transferAll
             >
               <HeaderMenu className={menuClassName} label="Studio">
-                <HeaderMenuLink href="#">Projects</HeaderMenuLink>
-                <HeaderMenuLink href="#">People</HeaderMenuLink>
-                <HeaderMenuLink href="#">Contact</HeaderMenuLink>
+                <HeaderMenuItem>Projects</HeaderMenuItem>
+                <HeaderMenuItem>People</HeaderMenuItem>
+                <HeaderMenuItem>Contact</HeaderMenuItem>
               </HeaderMenu>
             </HandoffElement>
           </nav>

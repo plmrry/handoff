@@ -2,7 +2,6 @@ import HandoffElement from "@packages/handoff/handoff-element";
 import HandoffLink from "@packages/handoff/handoff-link";
 import SharedHeader from "@packages/header";
 import HeaderLogo from "@packages/header/logo";
-import { HeaderMenu, HeaderMenuLink } from "@packages/header/menu";
 import sites from "@packages/sites";
 
 export default function Header() {
@@ -16,13 +15,6 @@ export default function Header() {
               Handoff
             </HandoffElement>
           </span>
-          <HandoffElement axis="inline" data-handoff-id="header-menu-handoff-demo" transferAll>
-            <HeaderMenu label="Demo">
-              <HeaderMenuLink href="#overview">Overview</HeaderMenuLink>
-              <HeaderMenuLink href="#signal">Signal flag</HeaderMenuLink>
-              <HeaderMenuLink href="#boxes">Box playground</HeaderMenuLink>
-            </HeaderMenu>
-          </HandoffElement>
         </div>
       </SharedHeader>
       <nav aria-label="Sites">

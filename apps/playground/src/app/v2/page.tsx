@@ -6,7 +6,7 @@ import { Header } from "./header";
 export default async function Home({
   params,
 }: {
-  params?: PageProps<"/v2/page/[pageIndex]">["params"];
+  params?: Promise<{ pageIndex?: string }>;
 }) {
   await connection();
 

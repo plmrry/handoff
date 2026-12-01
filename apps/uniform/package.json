@@ -1,5 +1,5 @@
 {
-  "name": "@cross-origin-view-transitions/uniform",
+  "name": "@handoff/uniform",
   "private": true,
   "type": "module",
   "imports": {

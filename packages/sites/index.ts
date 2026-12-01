@@ -6,7 +6,7 @@ const localSites = [
 ] as const;
 
 const productionSites = [
-  { href: "https://handoff-website.vercel.app/", name: "Handoff" },
+  { href: "https://handoff.garden/", name: "Handoff" },
   { href: "https://handoff-uniform.garden/", name: "Uniform" },
   { href: "https://handoff-victor.garden/", name: "Victor" },
   { href: "https://handoff-whiskey.garden/", name: "Whiskey" },

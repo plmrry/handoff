@@ -30,18 +30,16 @@ export function HeaderMenu(props: {
 }
 export type HeaderMenu = typeof HeaderMenu;
 
-export function HeaderMenuLink(props: {
+export function HeaderMenuItem(props: {
   children: React.ReactNode;
-  href: string;
 }) {
   return (
-    <Menu.LinkItem
+    <Menu.Item
       className="block cursor-pointer px-3 py-2.5 outline-none data-highlighted:bg-white/15 data-highlighted:underline"
       closeOnClick
-      href={props.href}
     >
       {props.children}
-    </Menu.LinkItem>
+    </Menu.Item>
   );
 }
-export type HeaderMenuLink = typeof HeaderMenuLink;
+export type HeaderMenuItem = typeof HeaderMenuItem;

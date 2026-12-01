@@ -1,5 +1,5 @@
 {
-  "name": "@cross-origin-view-transitions/playground",
+  "name": "@handoff/playground",
   "private": true,
   "type": "module",
   "imports": {
