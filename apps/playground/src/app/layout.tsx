@@ -1,5 +1,5 @@
 import { Geist } from "next/font/google";
-import "../globals.css";
+import "#/app/globals.css";
 import type React from "react";
 
 const geist = Geist({
