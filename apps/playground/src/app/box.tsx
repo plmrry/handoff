@@ -2,8 +2,10 @@
 
 import * as d3 from "d3";
 import { useSearchParams } from "next/navigation";
+import type {} from "observable-polyfill";
 import React from "react";
 import ReactDom from "react-dom";
+import { resolve } from "styled-jsx/css";
 
 interface Point {
   x: number;
@@ -81,46 +83,18 @@ function getResizeObservable(element: HTMLElement) {
   return resizeObservable;
 }
 
-function getTicksGenerator({
-  controller = new AbortController(),
-  random,
-}: {
-  controller?: AbortController;
-  random: () => number;
-}) {
-  return async function* ticksGenerator(): AsyncGenerator<
-    number,
-    void,
-    unknown
-  > {
-    while (controller.signal.aborted === false) {
-      try {
-        const delay = Math.floor(random());
-        yield await scheduler.postTask(async () => delay, {
-          delay,
-          priority: "background",
-          signal: controller.signal,
-        });
-      } catch (error: any) {
-        console.error("[ticksGenerator] Error:", {
-          error,
-          signalReason: controller?.signal?.reason,
-        });
-      }
+function getSecondsObservable() {
+  let count = 0;
+  const delay = 2_000;
+  async function* ticksGenerator() {
+    while (true) {
+      yield await scheduler.postTask(() => count++, {
+        delay,
+        priority: "background",
+      });
     }
-  };
-}
-
-function getTicksObservable() {
-  const rand = 4_000;
-  const random = d3.randomNormal(rand, rand * 0.1);
-  const observable = Observable.from<number>({
-    [Symbol.asyncIterator]: getTicksGenerator({
-      controller: new AbortController(),
-      random,
-    }),
-  });
-  return observable;
+  }
+  return Observable.from({ [Symbol.asyncIterator]: ticksGenerator });
 }
 
 export function Boxes() {
@@ -235,32 +209,15 @@ export function Boxes() {
       {
         next(rects: Rect[]) {
           console.debug(`[BigObservable] Rects:`, rects);
-          void scheduler
-            .postTask(
-              () => {
-                React.startTransition(() => {
-                  setOldPoints(rects);
-                });
-              },
-              { priority: "user-blocking", signal: controller.signal },
-            )
-            .catch((error) => {
-              if (
-                controller.signal.aborted &&
-                error === controller.signal.reason
-              ) {
-                return;
-              }
-              console.error(error);
-            });
+          React.startTransition(() => {
+            setOldPoints(rects);
+          });
         },
       },
       { signal: controller.signal },
     );
     return () => controller.abort();
   }, [getBigObservable]);
-
-  const ticksObservable = getTicksObservable();
 
   const xColumns = 4;
   const yRows = 2;
@@ -287,6 +244,8 @@ export function Boxes() {
     d3.range(yRows),
     [-ySpread, +ySpread].map((d) => d + 50),
   );
+
+  const [ticksObservable] = React.useState(getSecondsObservable);
 
   return (
     <section
@@ -353,40 +312,28 @@ function MovingBox(props: {
   index: number;
   newPoint: Point;
   oldPoint: Point;
-  ticksObservable: Observable<number>;
+  ticksObservable?: Observable<number>;
   width: number;
 }) {
   const [isOld, setIsOld] = React.useState<boolean>(() => true);
 
   React.useEffect(() => {
+    if (!props.ticksObservable) return;
     const controller = new AbortController();
-    const observable = props.ticksObservable;
-    observable.subscribe({
-      next: () => {
-        void scheduler
-          .postTask(
-            () => {
-              React.startTransition(() => {
-                setIsOld((prev) => !prev);
-              });
-            },
-            { priority: "background", signal: controller.signal },
-          )
-          .catch((error) => {
-            if (
-              controller.signal.aborted &&
-              error === controller.signal.reason
-            ) {
-              return;
-            }
-            console.error(error);
+    props.ticksObservable.subscribe(
+      {
+        next() {
+          React.startTransition(() => {
+            setIsOld((prev) => !prev);
           });
+        },
       },
-    });
+      { signal: controller.signal },
+    );
     return () => {
       controller.abort("Unmounted");
     };
-  }, [props]);
+  }, [props.ticksObservable]);
 
   const distance = {
     dx: props.newPoint.x - props.oldPoint.x,

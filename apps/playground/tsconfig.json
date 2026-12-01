@@ -28,7 +28,19 @@
     "tsBuildInfoFile": "node_modules/.tsbuildinfo",
     "useUnknownInCatchVariables": true
   },
-  "exclude": ["node_modules"],
+  "exclude": [
+    "node_modules",
+    "**/*.0.tsx",
+    "**/*.1.tsx",
+    "**/*.2.tsx",
+    "**/*.3.tsx",
+    "**/*.4.tsx",
+    "**/*.5.tsx",
+    "**/*.6.tsx",
+    "**/*.7.tsx",
+    "**/*.8.tsx",
+    "**/*.9.tsx"
+  ],
   "extends": "../../tsconfig.json",
   "include": [
     "*.ts",
