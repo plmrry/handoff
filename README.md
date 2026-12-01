@@ -1,25 +1,35 @@
 # 𓂩 Handoff 𓂩
 
-*Cross-Domain View Transitions*
+_Cross-Domain View Transitions_
 
-**The sites in this demo live on different domains. Handoff makes cross-domain view transitions possible between them.**
+The advent of [View Transitions](https://developer.chrome.com/docs/web-platform/view-transitions/cross-document) has brought native cross-document transitions to the browser, which is great.
 
-Native cross-document view transitions require both pages to share an origin. What if your sites have different domains and you still want the logo to feel like it follows you from one to the next? That’s what Handoff explores. [Chrome’s cross-document view transition guide](https://developer.chrome.com/docs/web-platform/view-transitions/cross-document)
+However, view transitions are [strictly cross-origin](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using#:~:text=currently%20mpa-,view,documents).
+
+Enter: 𓂩 Handoff 𓂩
+
+This is an extremely-hacky demo of what "cross-domain view transitions" might look like.
 
 ## Try it
 
-Pick **Uniform**, **Victor**, or **Whiskey** in the Sites navigation. When you go from Uniform to Victor, watch the shared logo move, the site name change its type and position, and the old menu labels fade out as the new ones fade in. Use **𓂩HANDOFF𓂩** at the top to return to the project home.
+Open **Uniform** from the Sites navigation, then click **Victor**. Watch the logo slide into place, the site name change from Uniform to Victor, and one set of menu labels fade into the next. Try **Whiskey** for a third layout. Click **𓂩HANDOFF𓂩** to return to the project home.
 
-## How does it work?
+## How Does it Work?
 
-1. **The old page measures the shared elements.** Both sites agree on an ID for each element they share, such as `header-logo`. When you follow a Handoff link, the old page records each participating element’s position and size. It can also record its text and typography.
-2. **The link carries those measurements.** They briefly travel in a URL fragment marked `#:!!!:𓂩`. The new page reads and removes that fragment as it starts up. This works on the first visit, without shared storage or a separate server request for the measurements.
-3. **The new page runs the animation.** It uses the measurements to recreate the outgoing appearance, then animates to its own layout. The browser takes both snapshots on the new page using element-scoped view transitions. Each matched element can start as soon as it is ready. [Element-scoped view transitions](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using_element-scoped)
+To be honest: it's [one enormous pile of URL fragment.](https://tenor.com/view/shit-pile-of-shit-jurassic-park-jeff-goldblum-dung-gif-5688290)
+
+1. **Measure the old page.** When you click a Handoff link, the outgoing page records where each participating element sits in the viewport and how big it is. Some elements also send their text and typography. The two sites use matching IDs, such as `header-logo`, so the destination knows which measurements belong to which element.
+2. **Send those measurements in the link.** The outgoing page appends them to the destination URL after `#:!!!:𓂩` — this acts as a unique marker for Handoff data, similar to [the `:~:` Text Fragment directive used for arbitrary text highlighting](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment/Text_fragments#sect-Text_fragments_in_browser_navigation). The destination reads and removes the fragment as it loads. Everything it needs travels with the link, so this can work on your first visit without shared storage or a separate server request for the measurements.
+3. **Recreate the starting frame and animate.** The destination uses the measurements to make each matching element briefly look like it did on the old page. It then switches the element to its own layout. Both snapshots happen on the destination page, and each element animates as soon as it’s ready. [Element-scoped view transitions](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using_element-scoped)
 
 If your browser doesn’t support element-scoped view transitions, the links still take you to the next site.
 
 ## Under the hood
 
-The Sites bar sends only its position and size. The site name and navigation labels can also send text and typography. By default, each animation runs for 800 ms, and new menu labels wait 500 ms before fading in.
+The Sites bar sends its bounds so it can resize between layouts. The site name and navigation labels also send text and typography so the starting frame can use the old page’s words and type. The default duration is 800 ms. Incoming menu labels wait 500 ms before fading in.
 
-The [Handoff package guide](https://github.com/plmrry/handoff/tree/main/packages/handoff) covers the components and fragment format. The experiment was inspired by the different header layouts on [Vercel Workflows](https://vercel.com/docs/workflows) and the [Workflow SDK AI guide](https://workflow-sdk.dev/docs/ai).
+Is this extremely hacky? Yes.
+
+Does it work well? Not really.
+
+# 𓂩 Handoff 𓂩
