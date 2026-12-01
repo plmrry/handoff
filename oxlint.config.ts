@@ -1,6 +1,7 @@
 import { defineConfig } from "oxlint";
 
 export default defineConfig({
+  ignorePatterns: ["**/*.[0-9].ts", "**/*.[0-9].tsx"],
   env: {
     browser: true,
     es2026: true,

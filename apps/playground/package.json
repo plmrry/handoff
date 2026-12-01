@@ -16,14 +16,17 @@
   "dependencies": {
     "@base-ui/react": "latest",
     "@vercel/config": "latest",
+    "d3": "latest",
     "next": "canary",
     "react": "19",
     "react-dom": "19"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "latest",
+    "@types/d3": "latest",
     "@types/react": "19",
     "@types/react-dom": "19",
+    "observable-polyfill": "latest",
     "postcss": "latest",
     "tailwindcss": "latest"
   },

@@ -1,6 +1,7 @@
 import { defineConfig } from "oxfmt";
 
 export default defineConfig({
+  ignorePatterns: ["**/*.[0-9].ts", "**/*.[0-9].tsx"],
   overrides: [
     {
       files: ["apps/uniform/**/*"],
@@ -49,6 +50,7 @@ export default defineConfig({
   sortPackageJson: {
     sortScripts: true,
   },
+  sortTailwindcss: { stylesheet: "./apps/uniform/src/app/globals.css" },
   tabWidth: 2,
   trailingComma: "none",
 });
