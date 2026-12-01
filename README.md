@@ -8,7 +8,7 @@ However, view transitions are [strictly cross-origin](https://developer.mozilla.
 
 Enter: 𓂩 Handoff 𓂩
 
-This is an extremely-hacky demo of what "cross-domain view transitions" might look like.
+This is **an extremely hacky demo** of what "cross-domain view transitions" might look like.
 
 ## Try it
 
