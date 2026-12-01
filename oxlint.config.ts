@@ -45,6 +45,12 @@ export default defineConfig({
             message: 'Always use `import React from "react"`.',
             name: "react",
           },
+          {
+            allowImportNames: ["default"],
+            allowTypeImports: true,
+            message: 'Always use `import ReactDom from "react-dom"`.',
+            name: "react-dom",
+          },
         ],
       },
     ],

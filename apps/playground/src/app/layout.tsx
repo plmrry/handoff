@@ -18,7 +18,7 @@ export const viewport = {
 export default function RootLayout(props: { children: React.ReactNode }) {
   return (
     <html className={geist.className} lang="en">
-      <body className="bg-background text-foreground">{props.children}</body>
+      <body className="scheme-dark bg-background text-foreground">{props.children}</body>
     </html>
   );
 }

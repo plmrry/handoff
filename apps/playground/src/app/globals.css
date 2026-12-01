@@ -3,14 +3,52 @@
 @theme inline {
   --color-background: var(--color-black);
   --color-foreground: var(--color-white);
+  --color-primary: var(--color-amber-500);
+
+  --shadow-center-sm: 0px 0px --spacing(5) --spacing(0.5) var(--tw-shadow-color);
+  --shadow-center-md: 0px 0px --spacing(10) --spacing(1) var(--tw-shadow-color);
+  --shadow-center-lg: 0px 0px --spacing(20) --spacing(2) var(--tw-shadow-color);
+  --shadow-center-xl: 0px 0px --spacing(30) --spacing(3) var(--tw-shadow-color);
+
+  --animate-shadow: shadow 1s ease-in-out 0s alternate infinite;
+
+  @keyframes shadow {
+    from {
+      box-shadow: var(--from);
+    }
+    to {
+      box-shadow: var(--to);
+    }
+  }
+}
+
+@utility shadow-center-* {
+  box-shadow: 0px 0px --spacing(--value(integer))
+    calc(--spacing(--value(integer)) * 0.5) var(--tw-shadow-color);
+}
+
+@utility animate-shadow-center-pulse {
+  --from: theme(shadow-center-sm);
+  --to: theme(shadow-center-lg);
+  @apply animate-shadow;
 }
 
 ::view-transition-group(*) {
-  animation-duration: 1s;
+  animation-duration: 300ms;
   animation-timing-function: linear;
 }
 
-::view-transition-old(*),
-::view-transition-new(*) {
-  animation: none;
+::view-transition-image-pair(box) {
+  animation-name: spin;
+  animation-fill-mode: both;
+}
+
+@keyframes spin {
+  from {
+    rotate: 0turn;
+  }
+
+  to {
+    rotate: 0.25turn;
+  }
 }
