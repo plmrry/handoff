@@ -1,12 +1,12 @@
 import HandoffElement from "@packages/handoff/handoff-element";
 import HandoffLink from "@packages/handoff/handoff-link";
 import SharedHeader from "@packages/header";
+import HeaderLogo from "@packages/header/logo";
 import {
   DemoHeaderMenu,
   HeaderMenu,
   HeaderMenuItem,
 } from "@packages/header/menu";
-import Logo from "@packages/logo";
 import sites from "@packages/sites";
 
 export default function Header() {
@@ -16,9 +16,7 @@ export default function Header() {
         <div className="flex min-h-16 flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2 text-xl font-normal tracking-tight sm:gap-x-5 sm:text-2xl">
           <span className="flex items-center gap-2 sm:gap-3">
             <span className="grid size-8 shrink-0 place-items-center sm:size-9">
-              <HandoffElement axis="inline" data-handoff-id="header-logo">
-                <Logo />
-              </HandoffElement>
+              <HeaderLogo />
             </span>
             <HandoffElement
               axis="inline"

@@ -1,12 +1,12 @@
 import HandoffElement from "@packages/handoff/handoff-element";
 import HandoffLink from "@packages/handoff/handoff-link";
 import SharedHeader from "@packages/header";
+import HeaderLogo from "@packages/header/logo";
 import {
   DemoHeaderMenu,
   HeaderMenu,
   HeaderMenuItem,
 } from "@packages/header/menu";
-import Logo from "@packages/logo";
 import sites from "@packages/sites";
 
 const menuClassName = "z-50 font-(family-name:--font-geist-mono)";
@@ -22,9 +22,7 @@ export default function Header(props: { guide?: boolean }) {
           <>
             <div className="w-20" />
             <span className="flex items-center gap-3 text-xl font-bold tracking-[-0.055em]">
-              <HandoffElement axis="inline" data-handoff-id="header-logo">
-                <Logo />
-              </HandoffElement>
+              <HeaderLogo />
               <HandoffElement
                 axis="inline"
                 data-handoff-id="header-site-name"
