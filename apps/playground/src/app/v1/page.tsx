@@ -1,7 +1,7 @@
 import { connection } from "next/server";
 import React from "react";
+import { Header } from "../header";
 import { Boxes } from "./box";
-import { Header } from "./header";
 
 export default async function Home() {
   await connection();

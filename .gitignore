@@ -1,7 +1,6 @@
 node_modules/
 .turbo/
 .next/
-.archive/
 .DS_Store
 next-env.d.ts
 

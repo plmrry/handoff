@@ -21,7 +21,7 @@ export function Header() {
     <header className="fixed inset-x-0 inset-bs-10 z-10 grid grid-flow-col items-start justify-center gap-4 bg-transparent p-4 text-xs">
       <Link
         className="cursor-pointer rounded px-4 py-2 ring ring-amber-500"
-        href={`/`}
+        href="/v1"
       >
         Reset
       </Link>
@@ -73,7 +73,7 @@ export function Header() {
         return (
           <Link
             className="cursor-pointer rounded px-4 py-2 text-center font-mono ring ring-amber-500"
-            href={`/?boxes#xywh=${pixelStrings}`}
+            href={`/v1?boxes#xywh=${pixelStrings}`}
             key={`${pixelStrings}-${index}`}
           >
             {coords.map(([x, y], index) => (
