@@ -4,6 +4,15 @@ import type React from "react";
 import type { HandoffStyle } from "./handoff-fragment";
 import { handoffStyleProperties } from "./handoff-fragment";
 
+declare module "react" {
+  namespace JSX {
+    interface IntrinsicElements {
+      "handoff-element": React.HTMLAttributes<HTMLElement>;
+      "handoff-surface": React.HTMLAttributes<HTMLElement>;
+    }
+  }
+}
+
 const transferableStyles = Object.keys(
   handoffStyleProperties,
 ) as HandoffStyle[];
@@ -29,8 +38,13 @@ export default function HandoffElement(props: {
     .filter((property) => transferAll || transfer?.[property])
     .join(" ");
 
+  function transfers(field: "artwork" | "bounds" | "text") {
+    if (transferAll) return "true";
+    if (transfer) return String(transfer[field] ?? false);
+  }
+
   return (
-    <span
+    <handoff-element
       aria-label={props["aria-label"]}
       className={props.className}
       data-handoff-artwork={artwork?.current}
@@ -38,27 +52,19 @@ export default function HandoffElement(props: {
       data-handoff-box={props["data-handoff-box"] || undefined}
       data-handoff-element
       data-handoff-id={props["data-handoff-id"]}
-      data-handoff-transfer-artwork={
-        artwork && (transferAll || (transfer && (transfer.artwork ?? false)))
-      }
-      data-handoff-transfer-bounds={
-        transferAll || (transfer && (transfer.bounds ?? false))
-      }
+      data-handoff-transfer-artwork={artwork && transfers("artwork")}
+      data-handoff-transfer-bounds={transfers("bounds")}
       data-handoff-transfer-styles={transferStyles || undefined}
-      data-handoff-transfer-text={
-        transferAll || (transfer && (transfer.text ?? false))
-      }
-      is="handoff-element"
+      data-handoff-transfer-text={transfers("text")}
       style={props.style}
       suppressHydrationWarning
     >
       {artwork?.current ? artwork.variants[artwork.current] : props.children}
-      <span
+      <handoff-surface
         aria-hidden="true"
         data-handoff-surface
         hidden
         inert
-        is="handoff-surface"
         suppressHydrationWarning
       >
         {artwork &&
@@ -67,8 +73,8 @@ export default function HandoffElement(props: {
               {variant}
             </span>
           ))}
-      </span>
-    </span>
+      </handoff-surface>
+    </handoff-element>
   );
 }
 export type HandoffElement = typeof HandoffElement;

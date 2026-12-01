@@ -3,7 +3,7 @@
 - Portless serves [Whiskey](https://whiskey.localhost/) from app port `4323`. The [root README](../../README.md) covers starting all three sites.
 - The [root layout](./src/app/layout.tsx) renders `HandoffHead` first in the body. The [home page](./src/app/page.tsx) renders the header before the signal-flag content.
 - The [app header](./src/app/header.tsx) owns the layout and menu labels. The sticky header centers the logo, site name, and Radio menu and allows them to wrap. Keep the Tuner, Stations, and Broadcasts trigger IDs under `header-menu-whiskey-*`. The 6rem Sites row uses italic Geist Serif labels.
-- The Sites landmark has one direct child, the bounds-only `sites-nav` span. Its Whiskey item carries `aria-current="page"` and the other two items use `HandoffLink`. See the [repository guidance](../../AGENTS.md) for the shared IDs and transfer fields.
+- The Sites landmark has one direct child, the bounds-only `sites-nav` handoff element. Its Whiskey item carries `aria-current="page"` and the other two items use `HandoffLink`. See the [repository guidance](../../AGENTS.md) for the shared IDs and transfer fields.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

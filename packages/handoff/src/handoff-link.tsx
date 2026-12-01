@@ -18,7 +18,6 @@ export default function HandoffLink(props: {
       className={props.className}
       data-handoff-link
       href={props.href}
-      is="handoff-link"
     >
       {props["data-handoff-id"] ? (
         <HandoffElement

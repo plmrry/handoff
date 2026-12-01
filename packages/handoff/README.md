@@ -20,16 +20,16 @@ The demo apps use this path relative to their stylesheet. [Tailwind source detec
 
 Render `HandoffHead` once at the start of the root layout's body. It imports
 the package stylesheet and uses `useServerInsertedHTML` to emit one native
-inline script per document. The parser registers the custom elements before
-reaching the header. Client remounts reuse the installed runtime.
+inline script per document. The parser runs the initializer before reaching
+the header. Client remounts reuse the installed runtime.
 [HandoffHead](./src/handoff-head.tsx) · [HandoffBootstrap](./src/handoff-bootstrap.tsx)
 
 For streamed pages, set `waitFor` to the ID of a marker placed after the last
 participant. On an incoming handoff, the initializer adds a render-blocking
 `rel="expect"` link for that marker. This gives the destination time to
 scroll and stage the transferred elements before its first paint. The demos
-use `boxes-ready` at the end of the board and keep `#boxes` as the scroll
-destination. Direct visits render normally. [HTML render-blocking links](https://html.spec.whatwg.org/multipage/links.html#link-type-expect)
+use `boxes-ready` at the end of the board and scroll to the `boxes` section
+when the payload includes that target. Direct visits render normally. [HTML render-blocking links](https://html.spec.whatwg.org/multipage/links.html#link-type-expect)
 
 ```tsx
 import HandoffHead from "@packages/handoff/handoff-head";
@@ -94,10 +94,10 @@ export type Header = typeof Header;
 
 ## Choosing what to transfer
 
-`HandoffElement` renders a customized span. Its required `axis` prop declares inline-level or block-level participation. Use the same axis for the same ID on both pages. A block participant can still lay out its children with flex or grid. HandoffLink labels use the inline axis.
+`HandoffElement` renders an autonomous `<handoff-element>` with a `<handoff-surface>` child for the outgoing appearance. Its required `axis` prop declares inline-level or block-level participation. Use the same axis for the same ID on both pages. A block participant can still lay out its children with flex or grid. HandoffLink labels use the inline axis.
 `HandoffElement` accepts `children`, a required
 `data-handoff-id`, optional `className`, `style`, and `aria-label` props, and the transfer options below.
-`HandoffLink` takes `children` and a string `href`. Give it a `data-handoff-id`
+`HandoffLink` renders a native `<a>` with `children` and a string `href`. Give it a `data-handoff-id`
 and transfer options to animate its own label as well. Its optional `className`
 and `aria-current` apply to the anchor. [HandoffElement](./src/handoff-element.tsx) · [HandoffLink](./src/handoff-link.tsx)
 
@@ -122,7 +122,8 @@ and `aria-current` apply to the anchor. [HandoffElement](./src/handoff-element.t
 
 ## Fragment format and navigation
 
-On click, the link collects connected elements that enable a transfer field.
+A click listener on the document handles same-tab handoff links and collects
+connected elements that enable a transfer field.
 When participants are nested, it measures the innermost ones. A containing
 element also contributes its own entry when explicitly configured with
 `transfer={{ bounds: true }}` and no text or typography fields enabled. Other
@@ -147,18 +148,17 @@ participant that sends only text or styles starts with `pixels:<id>`.
 For a link to an element ID, the sender appends
 `&scrollTo:<id>:<sourceScrollX>,<sourceScrollY>`. For example, the links beside
 each box cluster target `#boxes`. The receiver scrolls the destination board
-into view before starting the animations. It restores `#boxes` in the address
-bar and uses the scroll offsets to place each source snapshot where it
-appeared in the departing viewport.
+into view before starting the animations. It uses the scroll offsets to place
+each source snapshot where it appeared in the departing viewport. The full
+handoff fragment, including the scroll target, stays in the address bar.
 
-With at least one measurement, the link carries the handoff fragment.
-With none, the link keeps its original URL. Before either path calls
-`location.assign()`, the sender clears its own handoff fragment with
-`history.replaceState()`, preserving the rest of the current history entry.
+On the next handoff, the sender writes fresh measurements into the next
+destination URL. With no measurements, the link keeps its original URL.
+The departing page keeps its fragment in browser history. An ordinary
+in-page anchor can still change the current fragment.
 
-At startup the destination reads and immediately removes the handoff fragment
-with `history.replaceState()`, then parses the captured entries into a map keyed
-by ID. When the page is hidden for navigation, it clears pending arrival
+At startup the destination reads the fragment and parses its entries into a
+map keyed by ID. When the page is hidden for navigation, it clears pending arrival
 measurements and temporary transition visuals so Back and Forward can restore
 the live page from cache. The parser recognizes only the `#:!!!:𓂩` marker.
 To replay an older payload, replace its original prefix with that marker.
@@ -168,28 +168,28 @@ tuples are still supported after the marker.
 
 ## What animates on arrival
 
-Each arriving `HandoffElement` looks up its own ID in the captured measurements.
-If the entry matches its axis, or comes from an older sender that omitted the
-axis, the span starts its own view transition when its content is measurable
-and any requested anchor scroll has finished.
-The Sites bar animates its border between the old and new rectangles.
-Its background stays behind its three labels, each with its own transition.
+The destination matches each `HandoffElement` by ID and checks the incoming
+axis when present. Any requested anchor scroll finishes before the animation.
+With `Element.startViewTransition()`, each participant starts its own transition as
+soon as its content is measurable. With only `document.startViewTransition()`,
+the runtime waits for the destination markup, then starts one transition
+with a separate view-transition name for each participant. In both cases,
+the Sites bar animates its border behind the moving labels.
 
 The old appearance uses the transferred position, size, text, and typography
 when supplied. For example, navigating from Whiskey to Victor lets the
-site name start as “Whiskey” in its source font and position. The span’s
+site name start as “Whiskey” in its source font and position. The transition’s
 update callback reveals its live “Victor” label at the destination position
 and in the destination font. A matched box starts with its source rectangle
-and selected styles. The span keeps the destination label and children for
+and selected styles. The element keeps the destination label and children for
 the final appearance.
 
 Destination-only boxes fade in. When the destination finishes parsing, each
 source-only box fades out at its source rectangle, including decorative boxes
 that have no text. An axis mismatch shows the live destination immediately.
 
-On a handoff, each destination-only header menu trigger starts its own
-transition as it connects. It stays invisible for 500 ms, then fades in
-linearly over the shared transition duration.
+On a handoff, each destination-only header menu trigger stays invisible for
+500 ms, then fades in linearly over the shared transition duration.
 
 Once the browser finishes parsing the destination markup, each source-only
 entry with bounds and nonblank text appears at its outgoing position with
@@ -197,6 +197,6 @@ its transferred typography and immediately fades out over the shared duration.
 Outgoing menu labels and their chevrons fade together.
 
 The stylesheet sets the unitless `--view-transition-duration-ms` to `800`.
-Direct visits show the ordinary page immediately. The animation requires
-customized built-in elements and `Element.startViewTransition()`. Browsers
-without those capabilities still display the destination page. [Transition styles](./src/view-transitions.css) · [Element-scoped view transitions](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using_element-scoped)
+Direct visits show the ordinary page immediately. Handoff also skips the
+animation when the visitor prefers reduced motion or neither transition API
+is available. [Transition styles](./src/view-transitions.css) · [Element-scoped view transitions](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using_element-scoped) · [Document.startViewTransition()](https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition)

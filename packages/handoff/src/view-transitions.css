@@ -162,3 +162,54 @@ body:active-view-transition-type(handoff-restore)::view-transition-new(root) {
     translate: 0 0;
   }
 }
+
+:root[data-handoff-document] {
+  view-transition-name: none;
+}
+
+:root[data-handoff-document]
+  :where(
+    [data-handoff-element],
+    [data-handoff-surface],
+    [data-handoff-fade-id] > span
+  ) {
+  view-transition-name: none;
+  view-transition-class: handoff-image;
+}
+
+:root[data-handoff-document]
+  :is(
+    [data-handoff-id="hero-title"],
+    [data-handoff-id="hero-title"] > [data-handoff-surface]
+  ) {
+  view-transition-class: handoff-image handoff-title;
+}
+
+:root[data-handoff-document] [data-handoff-id^="header-menu-"] {
+  view-transition-class: handoff-image handoff-menu;
+}
+
+:root[data-handoff-document]::view-transition-group(.handoff-image) {
+  animation-duration: calc(var(--view-transition-duration-ms) * 1ms);
+  animation-timing-function: var(--handoff-movement-easing);
+}
+
+:root[data-handoff-document]::view-transition-old(.handoff-image),
+:root[data-handoff-document]::view-transition-new(.handoff-image) {
+  block-size: 100%;
+}
+
+:root[data-handoff-document]::view-transition-old(.handoff-title),
+:root[data-handoff-document]::view-transition-new(.handoff-title) {
+  inline-size: auto;
+}
+
+:root[data-handoff-document]::view-transition-old(.handoff-image):only-child,
+:root[data-handoff-document]::view-transition-new(.handoff-image):only-child {
+  animation-timing-function: linear;
+}
+
+:root[data-handoff-document]::view-transition-new(.handoff-menu):only-child {
+  animation-delay: 500ms;
+  animation-fill-mode: both;
+}

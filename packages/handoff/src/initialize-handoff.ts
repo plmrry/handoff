@@ -1,3 +1,4 @@
+import type { createDocumentHandoff } from "./document-handoff";
 import type {
   createHandoffFragmentCodec,
   HandoffMeasurement,
@@ -6,20 +7,14 @@ import type {
 
 export default function initializeHandoff(
   codec: ReturnType<typeof createHandoffFragmentCodec>,
+  createDocumentArrival: typeof createDocumentHandoff,
 ) {
   if (customElements.get("handoff-element")) return;
 
-  function takeFragment() {
-    const hash = location.hash;
-    if (!codec.isHandoff(hash)) return "";
-    const url = new URL(location.href);
-    const target = codec.readScrollTarget(hash);
-    url.hash = target ? encodeURIComponent(target.id) : "";
-    history.replaceState(history.state, "", url);
-    return hash;
-  }
-
-  const fragment = takeFragment();
+  const [navigation] = performance.getEntriesByType(
+    "navigation",
+  ) as PerformanceNavigationTiming[];
+  const fragment = navigation?.type === "back_forward" ? "" : location.hash;
   const incoming = codec.read(fragment, window.scrollX, window.scrollY);
   let scrollTarget = codec.readScrollTarget(fragment);
   const waitFor =
@@ -33,9 +28,21 @@ export default function initializeHandoff(
     expected.setAttribute("blocking", "render");
     document.head.append(expected);
   }
-  const previews = new Map<string, HTMLSpanElement>();
+  const previews = new Map<string, HTMLElement>();
   const cancelTransitions = new Set<() => void>();
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  const hasScopedTransitions =
+    "startViewTransition" in Element.prototype &&
+    typeof Element.prototype.startViewTransition === "function";
+  const documentHandoff =
+    incoming.size &&
+    !hasScopedTransitions &&
+    !reducedMotion.matches &&
+    typeof document.startViewTransition === "function"
+      ? createDocumentArrival()
+      : undefined;
+  let documentArrivalStarted = false;
 
   function runArrival(
     element: Pick<HandoffElement, "startViewTransition">,
@@ -61,6 +68,18 @@ export default function initializeHandoff(
     } catch {
       finish();
     }
+  }
+
+  function animateParticipant(
+    host: HandoffElement,
+    oldImage: HTMLElement | undefined,
+    newImage: HTMLElement | undefined,
+    update: () => void,
+    cleanup: () => void,
+  ) {
+    if (documentHandoff)
+      documentHandoff.add(host, oldImage, newImage, update, cleanup);
+    else runArrival(host, update, cleanup);
   }
 
   function hideCapturedElement(element: HTMLElement) {
@@ -92,7 +111,7 @@ export default function initializeHandoff(
     }
   }
 
-  class HandoffElement extends HTMLSpanElement {
+  class HandoffElement extends HTMLElement {
     declare startViewTransition: (update: () => void) => ViewTransition;
 
     get axis() {
@@ -116,7 +135,8 @@ export default function initializeHandoff(
     connectedCallback() {
       if (
         !incoming.size ||
-        typeof this.startViewTransition !== "function" ||
+        (!hasScopedTransitions && !documentHandoff) ||
+        documentArrivalStarted ||
         reducedMotion.matches ||
         this.started
       )
@@ -191,14 +211,18 @@ export default function initializeHandoff(
       };
     }
 
-    observeSurface(surface: HTMLSpanElement, parsed = false) {
+    observeSurface(surface: HTMLElement, parsed = false) {
       if (this.started || waitingForMarkup) return;
+      if (documentHandoff) {
+        if (documentArrivalStarted) this.disconnectedCallback();
+        if (!parsed || documentArrivalStarted) return;
+      }
       if (this.hasAttribute("data-handoff-enter")) {
         this.started = true;
         const reveal = () => {
           delete this.dataset.handoffEnter;
         };
-        runArrival(this, reveal, reveal);
+        animateParticipant(this, undefined, this, reveal, reveal);
         return;
       }
       if (!this.hasAttribute("data-handoff-pending")) return;
@@ -207,13 +231,17 @@ export default function initializeHandoff(
       if (parsed) {
         this.arrive(surface, old);
         if (this.started) return;
+        if (documentHandoff) {
+          this.disconnectedCallback();
+          return;
+        }
       }
       this.resize?.disconnect();
       this.resize = new ResizeObserver(() => this.arrive(surface, old));
       this.resize.observe(this);
     }
 
-    private arrive(surface: HTMLSpanElement, old: HandoffMeasurement) {
+    private arrive(surface: HTMLElement, old: HandoffMeasurement) {
       if (
         !this.isConnected ||
         this.started ||
@@ -317,10 +345,12 @@ export default function initializeHandoff(
       if (useRelativePosition) this.dataset.handoffRelative = "";
       this.dataset.handoffPhase = nested ? "box" : "old";
       surface.hidden = false;
-      runArrival(
+      animateParticipant(
         this,
+        surface,
+        nested ? surface : this,
         () => {
-          if (bounds) {
+          if (bounds && !documentHandoff) {
             const captured = surface.getBoundingClientRect();
             this.style.setProperty(
               "--handoff-capture-offset",
@@ -371,6 +401,7 @@ export default function initializeHandoff(
   }
 
   function clearArrival() {
+    documentHandoff?.cancel();
     for (const cancel of cancelTransitions) cancel();
     incoming.clear();
     scrollTarget = undefined;
@@ -379,90 +410,86 @@ export default function initializeHandoff(
     }
   }
 
-  customElements.define("handoff-element", HandoffElement, { extends: "span" });
+  customElements.define("handoff-element", HandoffElement);
   customElements.define(
     "handoff-surface",
-    class extends HTMLSpanElement {
+    class extends HTMLElement {
       connectedCallback() {
         const host = this.parentElement;
         if (host instanceof HandoffElement) host.observeSurface(this);
       }
     },
-    { extends: "span" },
   );
-  customElements.define(
-    "handoff-link",
-    class extends HTMLAnchorElement {
-      constructor() {
-        super();
-        this.addEventListener("click", (event) => {
-          if (
-            event.defaultPrevented ||
-            event.button !== 0 ||
-            event.metaKey ||
-            event.ctrlKey ||
-            event.altKey ||
-            event.shiftKey ||
-            this.hasAttribute("download") ||
-            (this.target && this.target !== "_self")
-          )
-            return;
+  document.addEventListener("click", (event) => {
+    const link = event
+      .composedPath()
+      .find(
+        (node): node is HTMLAnchorElement =>
+          node instanceof HTMLAnchorElement &&
+          node.hasAttribute("data-handoff-link"),
+      );
+    if (!link) return;
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.altKey ||
+      event.shiftKey ||
+      link.hasAttribute("download") ||
+      (link.target && link.target !== "_self")
+    )
+      return;
 
-          const candidates = new Map<HandoffElement, HandoffMeasurement>();
-          for (const element of document.querySelectorAll(
-            "[data-handoff-element]",
-          )) {
-            if (!(element instanceof HandoffElement)) continue;
-            const measurement = element.measure();
-            if (!measurement) continue;
-            candidates.set(element, measurement);
-          }
-          const clicked = this.querySelector<HandoffElement>(
-            "[data-handoff-element]",
-          );
-          const entries = new Map<string, HandoffMeasurement>();
-          for (const [element, measurement] of candidates) {
-            const boundsOnly =
-              !measurement.artwork &&
-              element.dataset.handoffTransferBounds === "true" &&
-              element.dataset.handoffTransferText === "false" &&
-              !element.dataset.handoffTransferStyles;
-            if (
-              !boundsOnly &&
-              Array.from(
-                element.querySelectorAll<HandoffElement>(
-                  "[data-handoff-element]",
-                ),
-              ).some((child) => candidates.has(child))
-            )
-              continue;
-            if (
-              element !== clicked &&
-              clicked?.handoffId === element.handoffId &&
-              candidates.has(clicked)
-            )
-              continue;
-            entries.set(element.handoffId, measurement);
-          }
-          const destination = new URL(this.href);
-          if (entries.size) {
-            let id = destination.hash.slice(1);
-            try {
-              id = decodeURIComponent(id);
-            } catch {}
-            destination.hash = codec.write(
-              entries,
-              id ? { id, x: scrollX, y: scrollY } : undefined,
-            );
-          }
-          event.preventDefault();
-          takeFragment();
-          location.assign(destination.href);
-        });
-      }
-    },
-    { extends: "a" },
-  );
+    const candidates = new Map<HandoffElement, HandoffMeasurement>();
+    for (const element of document.querySelectorAll("[data-handoff-element]")) {
+      if (!(element instanceof HandoffElement)) continue;
+      const measurement = element.measure();
+      if (!measurement) continue;
+      candidates.set(element, measurement);
+    }
+    const clicked = link.querySelector<HandoffElement>(
+      "[data-handoff-element]",
+    );
+    const entries = new Map<string, HandoffMeasurement>();
+    for (const [element, measurement] of candidates) {
+      const boundsOnly =
+        !measurement.artwork &&
+        element.dataset.handoffTransferBounds === "true" &&
+        element.dataset.handoffTransferText === "false" &&
+        !element.dataset.handoffTransferStyles;
+      if (
+        !boundsOnly &&
+        Array.from(
+          element.querySelectorAll<HandoffElement>("[data-handoff-element]"),
+        ).some((child) => candidates.has(child))
+      )
+        continue;
+      if (
+        element !== clicked &&
+        clicked?.handoffId === element.handoffId &&
+        candidates.has(clicked)
+      )
+        continue;
+      entries.set(element.handoffId, measurement);
+    }
+    if (!entries.size) return;
+    const destination = new URL(link.href);
+    let id = destination.hash.slice(1);
+    if (codec.isHandoff(destination.hash)) {
+      id = codec.readScrollTarget(destination.hash)?.id ?? "";
+    } else {
+      try {
+        id = decodeURIComponent(id);
+      } catch {}
+    }
+    destination.hash = codec.write(
+      entries,
+      id ? { id, x: scrollX, y: scrollY } : undefined,
+    );
+    event.preventDefault();
+    location.assign(destination.href);
+  });
 
   function fadeMissingElements() {
     const liveIds = new Set(
@@ -494,8 +521,10 @@ export default function initializeHandoff(
       preview.append(frame);
       document.body.append(preview);
       previews.set(id, preview);
-      runArrival(
+      animateParticipant(
         preview,
+        frame,
+        undefined,
         () => hideCapturedElement(frame),
         () => {
           preview.remove();
@@ -506,9 +535,6 @@ export default function initializeHandoff(
   }
 
   window.addEventListener("pagehide", clearArrival);
-  const [navigation] = performance.getEntriesByType(
-    "navigation",
-  ) as PerformanceNavigationTiming[];
   window.addEventListener("pageshow", (event) => {
     if (
       (!event.persisted && navigation?.type !== "back_forward") ||
@@ -544,17 +570,18 @@ export default function initializeHandoff(
       }
       scrollTarget = undefined;
     }
-    for (const surface of document.querySelectorAll<HTMLSpanElement>(
+    for (const surface of document.querySelectorAll<HTMLElement>(
       "[data-handoff-surface]",
     )) {
       const host = surface.parentElement;
       if (host instanceof HandoffElement) host.observeSurface(surface, true);
     }
-    if (
-      !reducedMotion.matches &&
-      typeof HandoffElement.prototype.startViewTransition === "function"
-    )
+    if (!reducedMotion.matches && (hasScopedTransitions || documentHandoff))
       fadeMissingElements();
+    if (documentHandoff) {
+      documentArrivalStarted = true;
+      documentHandoff.start();
+    }
   }
   if (scrollTarget || incoming.size) {
     if (document.readyState === "loading") {
