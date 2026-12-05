@@ -30,6 +30,26 @@
     "postcss": "latest",
     "tailwindcss": "latest"
   },
+  "devEngines": {
+    "cpu": {
+      "name": "arm64"
+    },
+    "os": {
+      "name": "darwin",
+      "version": "27.x",
+      "onFail": "ignore"
+    },
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.x",
+      "onFail": "warn"
+    },
+    "runtime": {
+      "name": "node",
+      "version": "26.x",
+      "onFail": "warn"
+    }
+  },
   "engines": {
     "node": "26.x"
   },

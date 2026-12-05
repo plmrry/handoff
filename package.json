@@ -1,5 +1,5 @@
 {
-  "name": "cross-origin-view-transitions",
+  "name": "handoff",
   "private": true,
   "type": "module",
   "scripts": {
@@ -43,8 +43,28 @@
     "turbo": "latest",
     "typescript": "latest"
   },
+  "devEngines": {
+    "cpu": {
+      "name": "arm64"
+    },
+    "os": {
+      "name": "darwin",
+      "version": "27.x",
+      "onFail": "ignore"
+    },
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.x",
+      "onFail": "warn"
+    },
+    "runtime": {
+      "name": "node",
+      "version": "26.x",
+      "onFail": "warn"
+    }
+  },
   "engines": {
     "node": "26.x"
   },
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.26.0"
 }
