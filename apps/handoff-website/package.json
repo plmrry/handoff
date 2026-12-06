@@ -20,6 +20,7 @@
     "@packages/header": "workspace:*",
     "@packages/sites": "workspace:*",
     "@vercel/config": "latest",
+    "@vercel/speed-insights": "latest",
     "next": "canary",
     "react": "19",
     "react-dom": "19"

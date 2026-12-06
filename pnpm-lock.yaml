@@ -288,6 +288,9 @@ importers:
       '@vercel/config':
         specifier: latest
         version: 0.15.1
+      '@vercel/speed-insights':
+        specifier: latest
+        version: 2.1.1(next@16.5.0-canary.75(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       next:
         specifier: canary
         version: 16.5.0-canary.75(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -325,6 +328,9 @@ importers:
       '@vercel/config':
         specifier: latest
         version: 0.15.1
+      '@vercel/speed-insights':
+        specifier: latest
+        version: 2.1.1(next@16.5.0-canary.75(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       d3:
         specifier: latest
         version: 7.9.2
@@ -383,6 +389,9 @@ importers:
       '@vercel/config':
         specifier: latest
         version: 0.15.1
+      '@vercel/speed-insights':
+        specifier: latest
+        version: 2.1.1(next@16.5.0-canary.75(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       next:
         specifier: canary
         version: 16.5.0-canary.75(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -429,6 +438,9 @@ importers:
       '@vercel/config':
         specifier: latest
         version: 0.15.1
+      '@vercel/speed-insights':
+        specifier: latest
+        version: 2.1.1(next@16.5.0-canary.75(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       next:
         specifier: canary
         version: 16.5.0-canary.75(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -481,6 +493,9 @@ importers:
       '@vercel/config':
         specifier: latest
         version: 0.15.1
+      '@vercel/speed-insights':
+        specifier: latest
+        version: 2.1.1(next@16.5.0-canary.75(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       geist:
         specifier: latest
         version: 1.9.2(next@16.5.0-canary.75(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))

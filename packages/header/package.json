@@ -27,7 +27,7 @@
     "next": "canary"
   },
   "peerDependencies": {
-    "next": ">=13.2.0-0",
+    "next": "canary",
     "react": "19",
     "react-dom": "19"
   },

@@ -1,6 +1,7 @@
 import { fontsClassName } from "@packages/fonts";
 import HandoffHead from "@packages/handoff/handoff-head";
 import { DemoFrame } from "@packages/header";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type React from "react";
 import "./globals.css";
 
@@ -23,6 +24,7 @@ export default function RootLayout(props: { children: React.ReactNode }) {
       <body className="min-h-dvh bg-black font-sans text-white antialiased selection:bg-white selection:text-black [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-white">
         <HandoffHead waitFor="boxes-ready" />
         <DemoFrame>{props.children}</DemoFrame>
+        <SpeedInsights />
       </body>
     </html>
   );

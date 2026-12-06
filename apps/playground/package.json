@@ -18,6 +18,7 @@
     "@base-ui/react": "latest",
     "@packages/handoff-hash-codec": "workspace:*",
     "@vercel/config": "latest",
+    "@vercel/speed-insights": "latest",
     "d3": "latest",
     "next": "canary",
     "react": "19",
