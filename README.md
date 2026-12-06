@@ -50,7 +50,7 @@ To be honest: it's [one enormous pile of URL Fragment.](https://tenor.com/view/s
 
    The destination reads the fragment as it loads and leaves it in the address bar. The next Handoff link sends a fresh set of measurements to the next site. Everything it needs travels with the link, so this can work on your first visit without shared storage or a separate server request for the measurements.
 
-3. **Recreate the starting frame and animate.** The destination uses the measurements to make each matching element briefly look like it did on the old page. Both snapshots happen on the destination page. In browsers with [element-scoped view transitions](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using_element-scoped), each element animates into place when it’s ready. In browsers that only support document-level view transitions, the destination waits for the markup and animates the pieces together in one transition.
+3. **Recreate the starting frame and animate.** The destination uses the measurements to make each matching element briefly look like it did on the old page. Both snapshots happen on the destination page. Once the markup is ready, the destination starts one document-level view transition. Each participant gets its own name so the logo, labels, and navigation bar can move independently.
 
    Elements that don't match ("exiting" or "entering") are faded out or faded in, similar to the View Transition browser defaults.
 

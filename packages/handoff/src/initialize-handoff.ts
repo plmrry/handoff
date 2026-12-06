@@ -37,7 +37,6 @@ export default function initializeHandoff(
     typeof Element.prototype.startViewTransition === "function";
   const documentHandoff =
     incoming.size &&
-    !hasScopedTransitions &&
     !reducedMotion.matches &&
     typeof document.startViewTransition === "function"
       ? createDocumentArrival()

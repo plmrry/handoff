@@ -176,11 +176,11 @@ tuples are still supported after the marker.
 
 The destination matches each `HandoffElement` by ID and checks the incoming
 axis when present. Any requested anchor scroll finishes before the animation.
-With `Element.startViewTransition()`, each participant starts its own transition as
-soon as its content is measurable. With only `document.startViewTransition()`,
-the runtime waits for the destination markup, then starts one transition
-with a separate view-transition name for each participant. In both cases,
-the Sites bar animates its border behind the moving labels.
+The runtime waits for the destination markup, then calls
+`document.startViewTransition()` once with a separate view-transition name for
+each participant. The Sites bar animates its border behind the moving labels.
+If the browser supports only `Element.startViewTransition()`, each participant
+starts its own transition when its content is measurable.
 
 The old appearance uses the transferred position, size, text, and typography
 when supplied. For example, navigating from Whiskey to Victor lets the
