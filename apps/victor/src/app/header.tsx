@@ -16,7 +16,7 @@ const menuClassName = "z-50 font-(family-name:--font-geist-mono)";
 export default function Header(props: { guide?: boolean }) {
   return (
     <>
-      <SharedHeader className="sticky inset-bs-14 z-20 border-be border-white/25 bg-black font-(family-name:--font-geist-mono) lg:inset-bs-20">
+      <SharedHeader className="sticky inset-bs-14 z-20 bg-black font-(family-name:--font-geist-mono) lg:inset-bs-20">
         <div
           className="flex min-h-14 items-center px-4 data-guide:max-w-362 max-lg:justify-between max-lg:gap-3 lg:min-h-20 lg:flex-wrap lg:px-6"
           data-guide={props.guide || undefined}
@@ -95,6 +95,12 @@ export default function Header(props: { guide?: boolean }) {
             </HandoffElement>
           </nav>
         </div>
+        <HandoffElement
+          axis="block"
+          className="h-px bg-white/25"
+          data-handoff-id="header-divider"
+          transfer={{ bounds: true }}
+        />
       </SharedHeader>
       <nav aria-label="Sites" className="max-sm:overflow-x-auto">
         <HandoffElement

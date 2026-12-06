@@ -14,7 +14,7 @@ import sites from "@packages/sites";
 export default function Header() {
   return (
     <>
-      <SharedHeader className="sticky inset-bs-14 z-20 border-be border-white/25 bg-black lg:inset-bs-20">
+      <SharedHeader className="sticky inset-bs-14 z-20 bg-black lg:inset-bs-20">
         <div className="mx-auto flex min-h-14 max-w-400 items-center gap-3 px-4 lg:min-h-16 lg:gap-x-4 lg:px-12">
           <span className="flex items-center gap-2 text-2xl font-semibold tracking-tight max-lg:min-w-30 max-lg:flex-none max-lg:[font-size:var(--text-lg)]">
             <HandoffElement
@@ -63,6 +63,12 @@ export default function Header() {
             </HandoffElement>
           </nav>
         </div>
+        <HandoffElement
+          axis="block"
+          className="h-px bg-white/25"
+          data-handoff-id="header-divider"
+          transfer={{ bounds: true }}
+        />
       </SharedHeader>
       <nav aria-label="Sites" className="max-sm:overflow-x-auto">
         <HandoffElement
