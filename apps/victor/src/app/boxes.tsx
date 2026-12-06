@@ -1,4 +1,6 @@
-import BoxCluster from "@packages/handoff/box-cluster";
+import BoxCluster from "@packages/box-cluster";
+import HandoffElement from "@packages/handoff/handoff-element";
+import HandoffLink from "@packages/handoff/handoff-link";
 import sites from "@packages/sites";
 
 export default function Boxes() {
@@ -17,6 +19,8 @@ export default function Boxes() {
           box: "h-24 w-32 rounded-2xl bg-current font-(family-name:--font-geist-serif-regular) text-3xl text-emerald-200 italic",
         },
       }}
+      element={HandoffElement}
+      link={HandoffLink}
       positions={[
         [38, 19],
         [74, 56],

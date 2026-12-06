@@ -1,8 +1,8 @@
 "use client";
 
-import type { HandoffStyle } from "@packages/handoff-hash-codec";
-import { handoffStyleProperties } from "@packages/handoff-hash-codec";
 import type React from "react";
+import type { HandoffStyle } from "./handoff-types";
+import { transferableStyles } from "./handoff-types";
 
 declare module "react" {
   namespace JSX {
@@ -12,10 +12,6 @@ declare module "react" {
     }
   }
 }
-
-const transferableStyles = Object.keys(
-  handoffStyleProperties,
-) as HandoffStyle[];
 
 export default function HandoffElement(props: {
   "aria-label"?: string;

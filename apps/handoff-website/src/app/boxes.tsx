@@ -1,4 +1,6 @@
-import BoxCluster from "@packages/handoff/box-cluster";
+import BoxCluster from "@packages/box-cluster";
+import HandoffElement from "@packages/handoff/handoff-element";
+import HandoffLink from "@packages/handoff/handoff-link";
 import sites from "@packages/sites";
 
 export default function Boxes() {
@@ -16,6 +18,8 @@ export default function Boxes() {
           label: "underline underline-offset-4",
         },
       }}
+      element={HandoffElement}
+      link={HandoffLink}
       positions={[
         [28, 64, "branding"],
         [78, 46, "blog"],

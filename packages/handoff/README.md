@@ -18,11 +18,12 @@ The demo apps use this path relative to their stylesheet. [Tailwind source detec
 @source "../../../../packages/handoff/src";
 ```
 
-Render `HandoffHead` once at the start of the root layout's body. It imports
+Render `HandoffHead` once at the start of the root layout's body and pass the
+app's hash codec through its `codec` prop. It imports
 the package stylesheet and uses `useServerInsertedHTML` to emit one native
 inline script per document. The parser runs the initializer before reaching
 the header. Client remounts reuse the installed runtime.
-[HandoffHead](./src/handoff-head.tsx) · [HandoffBootstrap](./src/handoff-bootstrap.tsx)
+[HandoffHead](./src/handoff-head.tsx) · [HandoffHeadClient](./src/handoff-head-client.tsx)
 
 For streamed pages, set `waitFor` to the ID of a marker placed after the last
 participant. On an incoming handoff, the initializer adds a render-blocking
@@ -32,6 +33,7 @@ use `boxes-ready` at the end of the board and scroll to the `boxes` section
 when the payload includes that target. Direct visits render normally. [HTML render-blocking links](https://html.spec.whatwg.org/multipage/links.html#link-type-expect)
 
 ```tsx
+import * as handoffHashCodec from "@packages/handoff-hash-codec";
 import HandoffHead from "@packages/handoff/handoff-head";
 import type React from "react";
 
@@ -39,7 +41,7 @@ export default function RootLayout(props: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <HandoffHead />
+        <HandoffHead codec={handoffHashCodec} />
         {props.children}
       </body>
     </html>
@@ -115,7 +117,7 @@ and `aria-current` apply to the anchor. [HandoffElement](./src/handoff-element.t
   to send the departing design's key and rectangle. The destination renders
   that variant for the old frame and its own for the new frame. A site can
   omit `current` to display text and still receive artwork, as the hero
-  messages do for Whiskey's Morse signal. [Signal flags](./src/signal-flag.tsx)
+  messages do for Whiskey's Morse signal. [Signal flags](../signal-flag/index.tsx)
 - 𓂩 Mark a box with `data-handoff-box` to fade it in or out when only one site
   renders its ID. The three demo boards reuse `branding`, `blog`, and `contact`
   and give each decorative box a site-specific ID.

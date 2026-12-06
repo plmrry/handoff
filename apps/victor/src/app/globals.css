@@ -2,6 +2,9 @@
 
 @source "../../../../packages/handoff/src";
 @source "../../../../packages/header";
+@source "../../../../packages/box-cluster";
+@source "../../../../packages/hero-message";
+@source "../../../../packages/signal-flag";
 
 @theme inline {
   --font-sans: var(--font-geist-sans);

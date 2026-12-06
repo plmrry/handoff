@@ -20,7 +20,7 @@ The sender starts each participant with `&____<id>&` and separates fields with `
 
 ## What Victor renders today
 
-The native inline bootstrap parses the fragment before the header and leaves it in the URL. It retains each usable measurement by ID, including bounds-only JSON and legacy `top,left,bottom,right` values. A match needs bounds or a typography field to animate. A text-only match shows the live label immediately. [Bootstrap](../packages/handoff/src/handoff-bootstrap.tsx) · [Receiver](../packages/handoff/src/initialize-handoff.ts)
+The native inline bootstrap parses the fragment before the header and leaves it in the URL. It retains each usable measurement by ID, including bounds-only JSON and legacy `top,left,bottom,right` values. A match needs bounds or a typography field to animate. A text-only match shows the live label immediately. [HandoffHeadClient](../packages/handoff/src/handoff-head-client.tsx) · [Receiver](../packages/handoff/src/initialize-handoff.ts)
 
 Eligible spans stay hidden but measurable as the parser connects them. At `DOMContentLoaded`, the runtime starts any pending scope and checks for outgoing IDs missing from the rendered document. If the page hides during preparation, it releases pending spans and discards the pending arrival. [Victor header](../apps/victor/src/app/header.tsx) · [First-frame timing and verification](./astra-advice.md)
 

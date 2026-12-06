@@ -15,10 +15,14 @@
     "start": "portless victor --app-port 4322 next start"
   },
   "dependencies": {
+    "@packages/box-cluster": "workspace:*",
     "@packages/fonts": "workspace:*",
     "@packages/handoff": "workspace:*",
+    "@packages/handoff-hash-codec": "workspace:*",
     "@packages/header": "workspace:*",
+    "@packages/hero-message": "workspace:*",
     "@packages/logo": "workspace:*",
+    "@packages/signal-flag": "workspace:*",
     "@packages/sites": "workspace:*",
     "@vercel/config": "latest",
     "@vercel/speed-insights": "latest",

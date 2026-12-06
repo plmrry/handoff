@@ -273,15 +273,30 @@ importers:
 
   apps/handoff-website:
     dependencies:
+      '@packages/box-cluster':
+        specifier: workspace:*
+        version: link:../../packages/box-cluster
       '@packages/fonts':
         specifier: workspace:*
         version: link:../../packages/fonts
       '@packages/handoff':
         specifier: workspace:*
         version: link:../../packages/handoff
+      '@packages/handoff-hash-codec':
+        specifier: workspace:*
+        version: link:../../packages/handoff-hash-codec
       '@packages/header':
         specifier: workspace:*
         version: link:../../packages/header
+      '@packages/hero-message':
+        specifier: workspace:*
+        version: link:../../packages/hero-message
+      '@packages/logo':
+        specifier: workspace:*
+        version: link:../../packages/logo
+      '@packages/signal-flag':
+        specifier: workspace:*
+        version: link:../../packages/signal-flag
       '@packages/sites':
         specifier: workspace:*
         version: link:../../packages/sites
@@ -371,18 +386,30 @@ importers:
 
   apps/uniform:
     dependencies:
+      '@packages/box-cluster':
+        specifier: workspace:*
+        version: link:../../packages/box-cluster
       '@packages/fonts':
         specifier: workspace:*
         version: link:../../packages/fonts
       '@packages/handoff':
         specifier: workspace:*
         version: link:../../packages/handoff
+      '@packages/handoff-hash-codec':
+        specifier: workspace:*
+        version: link:../../packages/handoff-hash-codec
       '@packages/header':
         specifier: workspace:*
         version: link:../../packages/header
+      '@packages/hero-message':
+        specifier: workspace:*
+        version: link:../../packages/hero-message
       '@packages/logo':
         specifier: workspace:*
         version: link:../../packages/logo
+      '@packages/signal-flag':
+        specifier: workspace:*
+        version: link:../../packages/signal-flag
       '@packages/sites':
         specifier: workspace:*
         version: link:../../packages/sites
@@ -420,18 +447,30 @@ importers:
 
   apps/victor:
     dependencies:
+      '@packages/box-cluster':
+        specifier: workspace:*
+        version: link:../../packages/box-cluster
       '@packages/fonts':
         specifier: workspace:*
         version: link:../../packages/fonts
       '@packages/handoff':
         specifier: workspace:*
         version: link:../../packages/handoff
+      '@packages/handoff-hash-codec':
+        specifier: workspace:*
+        version: link:../../packages/handoff-hash-codec
       '@packages/header':
         specifier: workspace:*
         version: link:../../packages/header
+      '@packages/hero-message':
+        specifier: workspace:*
+        version: link:../../packages/hero-message
       '@packages/logo':
         specifier: workspace:*
         version: link:../../packages/logo
+      '@packages/signal-flag':
+        specifier: workspace:*
+        version: link:../../packages/signal-flag
       '@packages/sites':
         specifier: workspace:*
         version: link:../../packages/sites
@@ -475,18 +514,30 @@ importers:
 
   apps/whiskey:
     dependencies:
+      '@packages/box-cluster':
+        specifier: workspace:*
+        version: link:../../packages/box-cluster
       '@packages/fonts':
         specifier: workspace:*
         version: link:../../packages/fonts
       '@packages/handoff':
         specifier: workspace:*
         version: link:../../packages/handoff
+      '@packages/handoff-hash-codec':
+        specifier: workspace:*
+        version: link:../../packages/handoff-hash-codec
       '@packages/header':
         specifier: workspace:*
         version: link:../../packages/header
+      '@packages/hero-message':
+        specifier: workspace:*
+        version: link:../../packages/hero-message
       '@packages/logo':
         specifier: workspace:*
         version: link:../../packages/logo
+      '@packages/signal-flag':
+        specifier: workspace:*
+        version: link:../../packages/signal-flag
       '@packages/sites':
         specifier: workspace:*
         version: link:../../packages/sites
@@ -525,6 +576,16 @@ importers:
         specifier: latest
         version: 4.3.5
 
+  packages/box-cluster:
+    dependencies:
+      react:
+        specifier: '19'
+        version: 19.3.1
+    devDependencies:
+      '@types/react':
+        specifier: '19'
+        version: 19.3.3
+
   packages/fonts:
     dependencies:
       geist:
@@ -537,9 +598,6 @@ importers:
 
   packages/handoff:
     dependencies:
-      '@packages/handoff-hash-codec':
-        specifier: workspace:*
-        version: link:../handoff-hash-codec
       react:
         specifier: '19'
         version: 19.3.1
@@ -568,12 +626,6 @@ importers:
       '@comark/react':
         specifier: latest
         version: 0.9.2(react@19.3.1)
-      '@packages/handoff':
-        specifier: workspace:*
-        version: link:../handoff
-      '@packages/logo':
-        specifier: workspace:*
-        version: link:../logo
       lucide-react:
         specifier: latest
         version: 1.85.0(@types/react@19.3.3)(react@19.3.1)
@@ -597,6 +649,16 @@ importers:
         specifier: canary
         version: 16.5.0-canary.75(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
+  packages/hero-message:
+    dependencies:
+      react:
+        specifier: '19'
+        version: 19.3.1
+    devDependencies:
+      '@types/react':
+        specifier: '19'
+        version: 19.3.3
+
   packages/logo:
     dependencies:
       react:
@@ -609,6 +671,16 @@ importers:
       '@types/react-dom':
         specifier: '19'
         version: 19.3.0(@types/react@19.3.3)
+
+  packages/signal-flag:
+    dependencies:
+      react:
+        specifier: '19'
+        version: 19.3.1
+    devDependencies:
+      '@types/react':
+        specifier: '19'
+        version: 19.3.3
 
   packages/sites:
     devDependencies:

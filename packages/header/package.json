@@ -16,8 +16,6 @@
   "dependencies": {
     "@base-ui/react": "latest",
     "@comark/react": "latest",
-    "@packages/handoff": "workspace:*",
-    "@packages/logo": "workspace:*",
     "lucide-react": "latest"
   },
   "devDependencies": {

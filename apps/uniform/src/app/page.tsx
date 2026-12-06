@@ -1,6 +1,6 @@
 import HandoffElement from "@packages/handoff/handoff-element";
-import HeroMessage from "@packages/handoff/hero-message";
-import SignalFlag from "@packages/handoff/signal-flag";
+import { heroMessageVariants } from "@packages/hero-message";
+import { signalFlags } from "@packages/signal-flag";
 import Boxes from "./boxes";
 import Header from "./header";
 
@@ -28,11 +28,23 @@ export default function Home() {
               </HandoffElement>
             </h1>
             <p className="mbs-7 max-w-2xl text-[clamp(1.2rem,2.1vw,2.45rem)] leading-tight font-medium tracking-[-0.045em] text-white/80 sm:mbs-10">
-              <HeroMessage>“You are running into danger.”</HeroMessage>
+              <HandoffElement
+                artwork={{ variants: heroMessageVariants }}
+                axis="block"
+                data-handoff-id="hero-message"
+                transferAll
+              >
+                “You are running into danger.”
+              </HandoffElement>
             </p>
           </div>
           <figure className="m-0 justify-self-end max-md:w-2/3 md:w-full md:max-w-lg">
-            <SignalFlag site="uniform" />
+            <HandoffElement
+              artwork={{ current: "uniform", variants: signalFlags }}
+              axis="block"
+              data-handoff-id="hero-flag"
+              transfer={{ artwork: true, bounds: true }}
+            />
             <figcaption className="mbs-3 flex justify-between text-xs font-medium text-white/65">
               <HandoffElement
                 axis="inline"

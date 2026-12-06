@@ -13,5 +13,14 @@
       "cache": false,
       "persistent": true
     }
+  },
+  "boundaries": {
+    "tags": {
+      "package": {
+        "dependencies": {
+          "deny": ["package"]
+        }
+      }
+    }
   }
 }

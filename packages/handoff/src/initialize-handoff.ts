@@ -1,12 +1,12 @@
+import type { createDocumentHandoff } from "./document-handoff";
 import type {
-  createHandoffFragmentCodec,
+  HandoffCodec,
   HandoffMeasurement,
   HandoffStyle,
-} from "@packages/handoff-hash-codec";
-import type { createDocumentHandoff } from "./document-handoff";
+} from "./handoff-types";
 
 export default function initializeHandoff(
-  codec: ReturnType<typeof createHandoffFragmentCodec>,
+  codec: HandoffCodec,
   createDocumentArrival: typeof createDocumentHandoff,
 ) {
   if (customElements.get("handoff-element")) return;

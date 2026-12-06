@@ -3,7 +3,6 @@
 import { Dialog } from "@base-ui/react/dialog";
 import { CircleQuestionMark, X } from "lucide-react";
 import type React from "react";
-import "./header.css";
 
 export default function HandoffHelpDialog(props: {
   children: React.ReactNode;
@@ -13,7 +12,7 @@ export default function HandoffHelpDialog(props: {
     <Dialog.Root>
       <Dialog.Trigger
         aria-label="About Handoff"
-        className="sticky inset-bs-0 z-30 flex h-(--handoff-banner-height) w-full cursor-pointer items-center justify-center gap-2 border-be border-white/25 bg-black px-4 text-fuchsia-400 hover:text-fuchsia-300 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
+        className="sticky inset-bs-0 z-30 flex h-14 w-full cursor-pointer items-center justify-center gap-2 border-be border-white/25 bg-black px-4 text-fuchsia-400 hover:text-fuchsia-300 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white lg:h-20"
       >
         <CircleQuestionMark
           aria-hidden="true"

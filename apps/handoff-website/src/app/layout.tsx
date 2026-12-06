@@ -1,4 +1,5 @@
 import { fontsClassName } from "@packages/fonts";
+import * as handoffHashCodec from "@packages/handoff-hash-codec";
 import HandoffHead from "@packages/handoff/handoff-head";
 import { DemoFrame } from "@packages/header";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -18,12 +19,12 @@ export const viewport = {
 export default function RootLayout(props: { children: React.ReactNode }) {
   return (
     <html
-      className={`${fontsClassName} scroll-pbs-40 bg-black`}
+      className={`${fontsClassName} scroll-pbs-32 bg-black lg:scroll-pbs-40`}
       lang="en"
       suppressHydrationWarning
     >
       <body className="min-h-dvh bg-black font-sans text-white antialiased">
-        <HandoffHead waitFor="boxes-ready" />
+        <HandoffHead codec={handoffHashCodec} waitFor="boxes-ready" />
         <DemoFrame>{props.children}</DemoFrame>
         <SpeedInsights />
       </body>

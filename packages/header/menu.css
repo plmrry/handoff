@@ -1,11 +1,9 @@
-.header-menu-trigger,
 [data-handoff-fade-id^="header-menu-"] > span {
   display: flex;
   align-items: center;
   gap: calc(var(--spacing) * 2);
 }
 
-.header-menu-trigger::after,
 [data-handoff-fade-id^="header-menu-"] > span::after {
   content: "";
   inline-size: calc(var(--spacing) * 1.5);
@@ -14,9 +12,4 @@
   border-block-end: 1px solid;
   translate: 0 -1px;
   rotate: 45deg;
-}
-
-.header-menu-trigger[aria-expanded="true"]::after {
-  translate: 0 1px;
-  rotate: 225deg;
 }

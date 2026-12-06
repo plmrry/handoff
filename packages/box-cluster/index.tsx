@@ -1,7 +1,4 @@
 import type React from "react";
-import HandoffElement from "./handoff-element";
-import HandoffLink from "./handoff-link";
-import "./box-cluster.css";
 
 type SharedBox = "blog" | "branding" | "contact";
 
@@ -18,6 +15,26 @@ const sizes = [
 
 export default function BoxCluster(props: {
   appearances: Record<SharedBox, { box: string; label?: string }>;
+  element: React.ComponentType<{
+    axis: "block" | "inline";
+    children?: React.ReactNode;
+    className: string;
+    "data-handoff-box"?: boolean;
+    "data-handoff-id": string;
+    style?: React.CSSProperties;
+    transfer?: {
+      backgroundColor?: boolean;
+      borderRadius?: boolean;
+      bounds?: boolean;
+      boxShadow?: boolean;
+    };
+    transferAll?: boolean;
+  }>;
+  link: React.ComponentType<{
+    children: React.ReactNode;
+    className: string;
+    href: string;
+  }>;
   positions: readonly (readonly [x: number, y: number, label?: SharedBox])[];
   site: string;
   sites: readonly { href: string; name: string }[];
@@ -25,7 +42,7 @@ export default function BoxCluster(props: {
   return (
     <section
       aria-label={`${props.site} boxes`}
-      className="scroll-mbs-8"
+      className="@container mbs-10 scroll-mbs-8"
       data-box-board
       id="boxes"
     >
@@ -35,14 +52,14 @@ export default function BoxCluster(props: {
       >
         {props.sites.map((site) => {
           const button = (
-            <HandoffElement
+            <props.element
               axis="inline"
               className={siteLinkClassName}
               data-handoff-id={`box-cluster-switch-${site.name.toLowerCase()}`}
               transferAll
             >
               {site.name}
-            </HandoffElement>
+            </props.element>
           );
 
           return site.name === props.site ? (
@@ -55,20 +72,20 @@ export default function BoxCluster(props: {
               {button}
             </a>
           ) : (
-            <HandoffLink
+            <props.link
               className="group flex rounded-full focus-visible:outline-2 focus-visible:outline-offset-2"
               href={`${site.href}#boxes`}
               key={site.name}
             >
               {button}
-            </HandoffLink>
+            </props.link>
           );
         })}
       </nav>
-      <div>
-        <HandoffElement
+      <div className="relative grid auto-rows-30 grid-cols-[repeat(auto-fit,minmax(min(100%,7.25rem),1fr))] place-items-center gap-4 border-2 border-transparent p-4 @3xl:block @3xl:h-[clamp(30rem,48cqi,38rem)]">
+        <props.element
           axis="block"
-          className="box-cluster-border"
+          className="pointer-events-none absolute -inset-0.5 place-self-stretch rounded-2xl border-2 border-[rgb(192_38_211/0.3)]"
           data-handoff-id="box-cluster-border"
           transfer={{ bounds: true }}
         />
@@ -76,14 +93,14 @@ export default function BoxCluster(props: {
           const id = label ?? `${props.site.toLowerCase()}-box-${index + 1}`;
           const [width, height] = sizes[index % sizes.length];
           const appearance = label && props.appearances[label];
+          const boxClassName =
+            appearance?.box ??
+            "rounded-2xl bg-purple-500/35 shadow-[0_0_1.25rem_0.125rem_rgb(168_85_247/0.2)]";
 
           return (
-            <HandoffElement
+            <props.element
               axis="block"
-              className={
-                appearance?.box ??
-                "rounded-2xl bg-purple-500/35 shadow-[0_0_1.25rem_0.125rem_rgb(168_85_247/0.2)]"
-              }
+              className={`grid max-w-full place-items-center @3xl:absolute @3xl:inset-s-(--box-x) @3xl:inset-bs-(--box-y) @3xl:-translate-1/2 ${boxClassName}`}
               data-handoff-box
               data-handoff-id={id}
               key={id}
@@ -107,11 +124,14 @@ export default function BoxCluster(props: {
               transferAll={Boolean(label)}
             >
               {label && (
-                <span className={appearance?.label} data-handoff-label>
+                <span
+                  className={`text-black ${appearance?.label ?? ""}`}
+                  data-handoff-label
+                >
                   {label}
                 </span>
               )}
-            </HandoffElement>
+            </props.element>
           );
         })}
       </div>

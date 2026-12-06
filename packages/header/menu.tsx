@@ -12,7 +12,7 @@ export function HeaderMenu(props: {
 }) {
   return (
     <Menu.Root modal={false}>
-      <Menu.Trigger className="header-menu-trigger min-h-11 cursor-pointer whitespace-nowrap underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+      <Menu.Trigger className="flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap underline-offset-4 after:size-1.5 after:-translate-y-px after:rotate-45 after:border-e after:border-be hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white aria-expanded:after:translate-y-px aria-expanded:after:rotate-225">
         {props.label}
       </Menu.Trigger>
       <Menu.Portal>
@@ -45,7 +45,7 @@ export type HeaderMenuItem = typeof HeaderMenuItem;
 
 export function DemoHeaderMenu() {
   return (
-    <Dialog.Trigger className="header-menu-trigger min-h-11 cursor-pointer whitespace-nowrap text-orange-400 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-safe:animate-pulse">
+    <Dialog.Trigger className="flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap text-orange-400 underline-offset-4 after:size-1.5 after:-translate-y-px after:rotate-45 after:border-e after:border-be hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white aria-expanded:after:translate-y-px aria-expanded:after:rotate-225 motion-safe:animate-pulse">
       This is Just a Demo
     </Dialog.Trigger>
   );

@@ -7,20 +7,14 @@
     "#/*": "./src/*"
   },
   "exports": {
-    "./box-cluster": "./src/box-cluster.tsx",
     "./handoff-head": "./src/handoff-head.tsx",
     "./handoff-link": "./src/handoff-link.tsx",
-    "./handoff-element": "./src/handoff-element.tsx",
-    "./hero-message": "./src/hero-message.tsx",
-    "./signal-flag": "./src/signal-flag.tsx"
+    "./handoff-element": "./src/handoff-element.tsx"
   },
   "scripts": {
     ".oxfmt": "oxfmt --write",
     ".oxlint": "oxlint --fix --fix-dangerously",
     "format": "pnpm .oxfmt && pnpm .oxlint"
-  },
-  "dependencies": {
-    "@packages/handoff-hash-codec": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "19",

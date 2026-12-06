@@ -384,7 +384,7 @@ export function Boxes({
       {Array.from(oldPoints, ([handoffKey, rect]) => (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute rounded-2xl bg-purple-500 opacity-30 shadow-center-5 shadow-purple-500"
+          className="pointer-events-none invisible absolute rounded-2xl bg-purple-500 opacity-30 shadow-center-5 shadow-purple-500 motion-safe:visible motion-safe:animate-box-departure"
           data-box-departure
           key={`departure-${pageIndex}-${hash}-${handoffKey}`}
           style={{
@@ -418,7 +418,7 @@ function HandoffElement(props: {
 }) {
   return (
     <div
-      className="absolute inset-s-(--new-x) inset-bs-(--new-y) grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-2xl bg-purple-500 text-xs font-semibold opacity-30 shadow-center-5 shadow-purple-500 data-has-label:opacity-100"
+      className="group/box absolute inset-s-(--new-x) inset-bs-(--new-y) grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-2xl bg-purple-500 text-xs font-semibold opacity-30 shadow-center-5 shadow-purple-500 data-has-label:opacity-100 motion-safe:data-box-arrival:animate-box-arrival motion-safe:data-box-enter:animate-box-enter motion-safe:data-box-arrival:data-[handoff-key=blog]:[animation-name:box-arrival,blog-outline-arrival]"
       data-box-arrival={props.previous ? "" : undefined}
       data-box-enter={props.fadeIn ? "" : undefined}
       data-current-box
@@ -455,7 +455,7 @@ function HandoffElement(props: {
     >
       {props.label ? (
         <span
-          className="text-black"
+          className="text-black motion-safe:group-data-box-arrival/box:animate-handoff-label-arrival motion-safe:group-[[data-box-arrival][data-handoff-key=blog]]/box:[animation-name:handoff-label-arrival,blog-decoration-arrival]"
           data-handoff-label
           style={props.labelStyle}
         >

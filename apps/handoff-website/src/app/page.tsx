@@ -1,6 +1,6 @@
 import HandoffElement from "@packages/handoff/handoff-element";
-import HeroMessage from "@packages/handoff/hero-message";
-import SignalFlag from "@packages/handoff/signal-flag";
+import { heroMessageVariants } from "@packages/hero-message";
+import { signalFlags } from "@packages/signal-flag";
 import Boxes from "./boxes";
 import Header from "./header";
 
@@ -29,13 +29,23 @@ export default function Home() {
               </HandoffElement>
             </h1>
             <p className="mbs-6 max-w-xl text-2xl leading-tight tracking-tight text-white/80 sm:text-3xl">
-              <HeroMessage>
+              <HandoffElement
+                artwork={{ variants: heroMessageVariants }}
+                axis="block"
+                data-handoff-id="hero-message"
+                transferAll
+              >
                 Shared-element transitions across domains.
-              </HeroMessage>
+              </HandoffElement>
             </p>
           </div>
           <figure className="w-full max-w-md justify-self-end" id="signal">
-            <SignalFlag site="handoff" />
+            <HandoffElement
+              artwork={{ current: "handoff", variants: signalFlags }}
+              axis="block"
+              data-handoff-id="hero-flag"
+              transfer={{ artwork: true, bounds: true }}
+            />
             <figcaption className="mbs-3 font-mono text-xs text-white/65">
               <HandoffElement
                 axis="inline"

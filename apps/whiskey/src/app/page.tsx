@@ -1,6 +1,6 @@
 import HandoffElement from "@packages/handoff/handoff-element";
-import HeroMessage from "@packages/handoff/hero-message";
-import SignalFlag from "@packages/handoff/signal-flag";
+import { heroMessageVariants } from "@packages/hero-message";
+import { signalFlags } from "@packages/signal-flag";
 import Boxes from "./boxes";
 import Header from "./header";
 
@@ -22,11 +22,24 @@ export default function Home() {
               </HandoffElement>
             </h1>
             <div className="mbs-6 sm:mbs-9">
-              <HeroMessage morse />
+              <HandoffElement
+                artwork={{
+                  current: "whiskey-morse",
+                  variants: heroMessageVariants,
+                }}
+                axis="block"
+                data-handoff-id="hero-message"
+                transferAll
+              />
             </div>
           </div>
           <figure className="scroll-mbs-4" id="signal-flag">
-            <SignalFlag site="whiskey" />
+            <HandoffElement
+              artwork={{ current: "whiskey", variants: signalFlags }}
+              axis="block"
+              data-handoff-id="hero-flag"
+              transfer={{ artwork: true, bounds: true }}
+            />
             <figcaption className="mbs-3 text-xs text-white/65">
               <HandoffElement
                 axis="inline"

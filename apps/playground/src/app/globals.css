@@ -10,6 +10,14 @@
   --shadow-center-lg: 0px 0px --spacing(20) --spacing(2) var(--tw-shadow-color);
   --shadow-center-xl: 0px 0px --spacing(30) --spacing(3) var(--tw-shadow-color);
 
+  --animate-box-arrival: box-arrival var(--view-transition-duration) ease-in-out
+    both;
+  --animate-box-enter: box-enter var(--view-transition-duration) ease-in-out
+    both;
+  --animate-box-departure: box-departure var(--view-transition-duration)
+    ease-out both;
+  --animate-handoff-label-arrival: handoff-label-arrival
+    var(--view-transition-duration) ease-in-out both;
   --animate-shadow: shadow 1s ease-in-out 0s alternate infinite;
 
   @keyframes shadow {
@@ -90,38 +98,6 @@
 
   to {
     rotate: 0.25turn;
-  }
-}
-
-[data-box-departure] {
-  visibility: hidden;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  [data-box-departure] {
-    visibility: visible;
-    animation: box-departure var(--view-transition-duration) ease-out both;
-  }
-
-  [data-box-enter] {
-    animation: box-enter var(--view-transition-duration) ease-in-out both;
-  }
-
-  [data-box-arrival] {
-    animation: box-arrival var(--view-transition-duration) ease-in-out both;
-  }
-
-  [data-box-arrival][data-handoff-key="blog"] {
-    animation-name: box-arrival, blog-outline-arrival;
-  }
-
-  [data-box-arrival][data-handoff-key="blog"] > [data-handoff-label] {
-    animation-name: handoff-label-arrival, blog-decoration-arrival;
-  }
-
-  [data-box-arrival] > [data-handoff-label] {
-    animation: handoff-label-arrival var(--view-transition-duration) ease-in-out
-      both;
   }
 }
 

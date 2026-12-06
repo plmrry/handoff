@@ -1,6 +1,4 @@
-import HandoffElement from "./handoff-element";
-
-const flags = {
+export const signalFlags = {
   handoff: (
     <span
       aria-label="Monochrome Hotel signal flag, white on the left and black on the right"
@@ -50,15 +48,3 @@ const flags = {
     </span>
   ),
 };
-
-export default function SignalFlag(props: { site: keyof typeof flags }) {
-  return (
-    <HandoffElement
-      artwork={{ current: props.site, variants: flags }}
-      axis="block"
-      data-handoff-id="hero-flag"
-      transfer={{ artwork: true, bounds: true }}
-    />
-  );
-}
-export type SignalFlag = typeof SignalFlag;

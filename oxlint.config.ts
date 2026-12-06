@@ -97,6 +97,18 @@ export default defineConfig({
           use: "./apps/uniform/src/app/globals.css",
         },
         {
+          files: "packages/box-cluster/**/*",
+          use: "./apps/uniform/src/app/globals.css",
+        },
+        {
+          files: "packages/hero-message/**/*",
+          use: "./apps/uniform/src/app/globals.css",
+        },
+        {
+          files: "packages/signal-flag/**/*",
+          use: "./apps/uniform/src/app/globals.css",
+        },
+        {
           files: "apps/uniform/**/*",
           use: "./apps/uniform/src/app/globals.css",
         },

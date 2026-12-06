@@ -3,7 +3,7 @@
 import { useServerInsertedHTML } from "next/navigation";
 import React from "react";
 
-export default function HandoffBootstrap(props: {
+export default function HandoffHeadClient(props: {
   source: string;
   waitFor?: string;
 }) {
@@ -19,4 +19,4 @@ export default function HandoffBootstrap(props: {
   });
   return null;
 }
-export type HandoffBootstrap = typeof HandoffBootstrap;
+export type HandoffHeadClient = typeof HandoffHeadClient;
