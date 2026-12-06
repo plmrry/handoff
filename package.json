@@ -1,5 +1,6 @@
 {
   "name": "handoff",
+  "version": "0.0.1+2026-12-05",
   "private": true,
   "type": "module",
   "scripts": {
