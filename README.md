@@ -62,6 +62,8 @@ Handoff _does not_ work when you click the "Back" button in your browser.
 
 Why? Due to the nature of how the [Back/Forward Cache (a.k.a. bfcache)](https://developer.mozilla.org/en-US/docs/Glossary/bfcache) works, it is **essentially impossible** for a cross-origin site to "transmit" data to a page you are going back to, without server-side coordination. Handoff works without any server-side coordination, aside from shared element IDs.
 
+<!-- FOOTER -->
+
 # 𓂩 Handoff 𓂩
 
 Is this extremely hacky? Yes.

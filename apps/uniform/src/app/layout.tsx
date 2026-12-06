@@ -4,6 +4,7 @@ import HandoffHead from "@packages/handoff/handoff-head";
 import { DemoFrame } from "@packages/header";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type React from "react";
+import Header from "./header";
 import "./globals.css";
 
 export const metadata = {
@@ -23,8 +24,11 @@ export default function RootLayout(props: { children: React.ReactNode }) {
       suppressHydrationWarning
     >
       <body className="min-h-dvh bg-black font-sans text-white antialiased selection:bg-white selection:text-black">
-        <HandoffHead codec={handoffHashCodec} waitFor="boxes-ready" />
-        <DemoFrame>{props.children}</DemoFrame>
+        <HandoffHead codec={handoffHashCodec} waitFor="demo-page-ready" />
+        <DemoFrame>
+          <Header />
+          {props.children}
+        </DemoFrame>
         <SpeedInsights />
       </body>
     </html>

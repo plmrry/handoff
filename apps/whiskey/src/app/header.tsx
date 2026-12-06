@@ -1,6 +1,7 @@
 import HandoffElement from "@packages/handoff/handoff-element";
 import HandoffLink from "@packages/handoff/handoff-link";
 import SharedHeader from "@packages/header";
+import DemoSiteLink from "@packages/header/demo-site-link";
 import HandoffMark from "@packages/header/logo";
 import {
   DemoHeaderMenu,
@@ -112,15 +113,12 @@ export default function Header() {
                 </HandoffElement>
               </span>
             ) : (
-              <HandoffLink
+              <DemoSiteLink
                 className="flex items-center justify-center px-1.5 transition-opacity hover:opacity-70 hover:*:underline hover:*:decoration-wavy focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none max-lg:min-h-11 max-sm:justify-self-stretch max-sm:whitespace-nowrap sm:px-3 sm:py-2"
-                data-handoff-id={`site-nav-link-${site.name.toLowerCase()}`}
-                href={site.href}
                 key={site.name}
-                transferAll
-              >
-                {site.name}
-              </HandoffLink>
+                link={HandoffLink}
+                site={site}
+              />
             ),
           )}
         </HandoffElement>

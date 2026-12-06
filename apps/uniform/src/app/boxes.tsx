@@ -1,7 +1,5 @@
 import BoxCluster from "@packages/box-cluster";
 import HandoffElement from "@packages/handoff/handoff-element";
-import HandoffLink from "@packages/handoff/handoff-link";
-import sites from "@packages/sites";
 
 export default function Boxes() {
   return (
@@ -19,7 +17,6 @@ export default function Boxes() {
         },
       }}
       element={HandoffElement}
-      link={HandoffLink}
       positions={[
         [17, 27],
         [69, 76, "branding"],
@@ -28,7 +25,6 @@ export default function Boxes() {
         [22, 78],
       ]}
       site="Uniform"
-      sites={sites}
     />
   );
 }

@@ -1,8 +1,13 @@
 import HandoffElement from "@packages/handoff/handoff-element";
 import HandoffLink from "@packages/handoff/handoff-link";
 import SharedHeader from "@packages/header";
+import DemoSiteLink from "@packages/header/demo-site-link";
 import HandoffMark from "@packages/header/logo";
-import { DemoHeaderMenu } from "@packages/header/menu";
+import {
+  DemoHeaderMenu,
+  HeaderMenu,
+  HeaderMenuItem,
+} from "@packages/header/menu";
 import Logo from "@packages/logo";
 import sites from "@packages/sites";
 
@@ -10,7 +15,7 @@ export default function Header() {
   return (
     <>
       <SharedHeader className="sticky inset-bs-14 z-20 border-be border-white/25 bg-black lg:inset-bs-20">
-        <div className="mx-auto flex min-h-14 max-w-400 items-center justify-between px-4 max-lg:gap-3 lg:min-h-16 lg:flex-wrap lg:gap-x-4 lg:px-12">
+        <div className="mx-auto flex min-h-14 max-w-400 items-center gap-3 px-4 lg:min-h-16 lg:gap-x-4 lg:px-12">
           <span className="flex items-center gap-2 text-2xl font-semibold tracking-tight max-lg:min-w-30 max-lg:flex-none max-lg:[font-size:var(--text-lg)]">
             <HandoffElement
               artwork={{
@@ -30,14 +35,42 @@ export default function Header() {
               Handoff
             </HandoffElement>
           </span>
-          <HandoffElement
-            axis="inline"
-            className="inline-flex"
-            data-handoff-id="header-menu-handoff-demo"
-            transferAll
+          <nav
+            aria-label="Handoff navigation"
+            className="flex min-w-0 flex-1 items-center gap-x-4 overflow-x-auto overscroll-x-contain px-1 py-1"
+            data-handoff-clip-x
           >
-            <DemoHeaderMenu />
-          </HandoffElement>
+            <HandoffElement
+              axis="inline"
+              className="inline-flex shrink-0"
+              data-handoff-id="header-menu-handoff-some"
+              transferAll
+            >
+              <HeaderMenu label="Some">
+                <HeaderMenuItem>Signals</HeaderMenuItem>
+                <HeaderMenuItem>Flags</HeaderMenuItem>
+              </HeaderMenu>
+            </HandoffElement>
+            <HandoffElement
+              axis="inline"
+              className="inline-flex shrink-0"
+              data-handoff-id="header-menu-handoff-menus"
+              transferAll
+            >
+              <HeaderMenu label="Menus">
+                <HeaderMenuItem>Catalogue</HeaderMenuItem>
+                <HeaderMenuItem>Resources</HeaderMenuItem>
+              </HeaderMenu>
+            </HandoffElement>
+            <HandoffElement
+              axis="inline"
+              className="ms-auto inline-flex shrink-0"
+              data-handoff-id="header-menu-handoff-demo"
+              transferAll
+            >
+              <DemoHeaderMenu />
+            </HandoffElement>
+          </nav>
         </div>
       </SharedHeader>
       <nav aria-label="Sites" className="max-sm:overflow-x-auto">
@@ -64,15 +97,12 @@ export default function Header() {
                 </HandoffElement>
               </span>
             ) : (
-              <HandoffLink
+              <DemoSiteLink
                 className="flex items-center self-center px-1.5 transition-all hover:underline focus-visible:outline-2 motion-reduce:transition-none max-lg:min-h-11 max-sm:justify-center max-sm:justify-self-stretch max-sm:whitespace-nowrap sm:absolute sm:justify-self-center sm:px-2 sm:py-2"
-                data-handoff-id={`site-nav-link-${site.name.toLowerCase()}`}
-                href={site.href}
                 key={site.name}
-                transferAll
-              >
-                {site.name}
-              </HandoffLink>
+                link={HandoffLink}
+                site={site}
+              />
             ),
           )}
         </HandoffElement>

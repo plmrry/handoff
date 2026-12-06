@@ -1,0 +1,15 @@
+:root:has([data-demo-speed="2"]) {
+  --view-transition-duration-ms: 400;
+
+  &[data-handoff-document]::view-transition-new(.handoff-menu):only-child {
+    animation-delay: 250ms;
+  }
+
+  [data-handoff-id^="header-menu-"]::view-transition-new(root):only-child {
+    transition-delay: 250ms;
+  }
+
+  body:active-view-transition-type(handoff-restore)::view-transition-new(root) {
+    animation-duration: 100ms;
+  }
+}

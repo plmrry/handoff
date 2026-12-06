@@ -2,9 +2,6 @@ import type React from "react";
 
 type SharedBox = "blog" | "branding" | "contact";
 
-const siteLinkClassName =
-  "inline-block rounded-full border border-white/35 px-4 py-2 text-sm font-medium text-white/85 group-hover:border-white group-hover:text-white group-aria-[current=page]:font-bold";
-
 const sizes = [
   [56, 94],
   [94, 58],
@@ -30,14 +27,8 @@ export default function BoxCluster(props: {
     };
     transferAll?: boolean;
   }>;
-  link: React.ComponentType<{
-    children: React.ReactNode;
-    className: string;
-    href: string;
-  }>;
   positions: readonly (readonly [x: number, y: number, label?: SharedBox])[];
   site: string;
-  sites: readonly { href: string; name: string }[];
 }) {
   return (
     <section
@@ -46,42 +37,6 @@ export default function BoxCluster(props: {
       data-box-board
       id="boxes"
     >
-      <nav
-        aria-label="Switch box cluster"
-        className="mbe-3 flex flex-wrap justify-end gap-2"
-      >
-        {props.sites.map((site) => {
-          const button = (
-            <props.element
-              axis="inline"
-              className={siteLinkClassName}
-              data-handoff-id={`box-cluster-switch-${site.name.toLowerCase()}`}
-              transferAll
-            >
-              {site.name}
-            </props.element>
-          );
-
-          return site.name === props.site ? (
-            <a
-              aria-current="page"
-              className="group flex rounded-full focus-visible:outline-2 focus-visible:outline-offset-2"
-              href="#boxes"
-              key={site.name}
-            >
-              {button}
-            </a>
-          ) : (
-            <props.link
-              className="group flex rounded-full focus-visible:outline-2 focus-visible:outline-offset-2"
-              href={`${site.href}#boxes`}
-              key={site.name}
-            >
-              {button}
-            </props.link>
-          );
-        })}
-      </nav>
       <div className="relative grid auto-rows-30 grid-cols-[repeat(auto-fit,minmax(min(100%,7.25rem),1fr))] place-items-center gap-4 border-2 border-transparent p-4 @3xl:block @3xl:h-[clamp(30rem,48cqi,38rem)]">
         <props.element
           axis="block"
@@ -135,7 +90,6 @@ export default function BoxCluster(props: {
           );
         })}
       </div>
-      <span hidden id="boxes-ready" />
     </section>
   );
 }

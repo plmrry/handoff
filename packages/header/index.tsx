@@ -20,6 +20,7 @@ export function DemoFrame(props: { children: React.ReactNode }) {
       }
     >
       <div data-handoff-page>{props.children}</div>
+      <span hidden id="demo-page-ready" />
     </HandoffHelpDialog>
   );
 }

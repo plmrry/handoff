@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./index.tsx",
+    "./demo-site-link": "./demo-site-link.tsx",
     "./logo": "./logo.tsx",
     "./menu": "./menu.tsx"
   },

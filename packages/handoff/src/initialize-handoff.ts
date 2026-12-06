@@ -442,7 +442,7 @@ export default function initializeHandoff(
       }
     },
   );
-  document.addEventListener("click", (event) => {
+  function getHandoffLink(event: MouseEvent) {
     const link = event
       .composedPath()
       .find(
@@ -450,19 +450,16 @@ export default function initializeHandoff(
           node instanceof HTMLAnchorElement &&
           node.hasAttribute("data-handoff-link"),
       );
-    if (!link) return;
     if (
-      event.defaultPrevented ||
-      event.button !== 0 ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.altKey ||
-      event.shiftKey ||
+      !link ||
       link.hasAttribute("download") ||
       (link.target && link.target !== "_self")
     )
       return;
+    return link;
+  }
 
+  function prepareDestination(link: HTMLAnchorElement) {
     const candidates = new Map<HandoffElement, HandoffMeasurement>();
     for (const element of document.querySelectorAll("[data-handoff-element]")) {
       if (!(element instanceof HandoffElement)) continue;
@@ -509,8 +506,119 @@ export default function initializeHandoff(
       entries,
       id ? { id, x: scrollX, y: scrollY } : undefined,
     );
+    return destination.href;
+  }
+
+  let hoveredLink: HTMLAnchorElement | undefined;
+  let prepared:
+    | {
+        destination: string;
+        href: string;
+        x: number;
+        y: number;
+      }
+    | undefined;
+  const changes = new MutationObserver(discardPrepared);
+
+  function discardPrepared() {
+    if (!prepared) return;
+    prepared = undefined;
+    changes.disconnect();
+  }
+
+  function leaveLink() {
+    hoveredLink = undefined;
+    discardPrepared();
+  }
+
+  function prepareHoveredLink() {
+    const link = hoveredLink;
+    const selector = "[data-handoff-element], [data-handoff-label]";
+    if (
+      !link?.isConnected ||
+      prepared ||
+      document.getAnimations().some((animation) => {
+        const target = (animation.effect as KeyframeEffect | null)?.target;
+        return (
+          target instanceof Element &&
+          (target.matches(selector) || target.querySelector(selector))
+        );
+      })
+    )
+      return;
+    const destination = prepareDestination(link);
+    if (!destination) return;
+    prepared = { destination, href: link.href, x: scrollX, y: scrollY };
+    changes.observe(document, {
+      attributes: true,
+      characterData: true,
+      childList: true,
+      subtree: true,
+    });
+  }
+  document.addEventListener("pointerover", (event) => {
+    if (event.pointerType === "touch" || event.buttons) return;
+    const link = getHandoffLink(event);
+    if (!link || link === hoveredLink) return;
+    discardPrepared();
+    hoveredLink = link;
+    prepareHoveredLink();
+  });
+  document.addEventListener("pointerout", (event) => {
+    if (
+      hoveredLink &&
+      !(
+        event.relatedTarget instanceof Node &&
+        hoveredLink.contains(event.relatedTarget)
+      )
+    )
+      leaveLink();
+  });
+  window.addEventListener("pagehide", leaveLink);
+  for (const type of [
+    "scroll",
+    "resize",
+    "load",
+    "transitionrun",
+    "animationstart",
+  ]) {
+    window.addEventListener(type, discardPrepared, true);
+  }
+  for (const type of [
+    "transitionend",
+    "transitioncancel",
+    "animationend",
+    "animationcancel",
+  ]) {
+    window.addEventListener(type, prepareHoveredLink, true);
+  }
+  document.fonts.addEventListener("loadingdone", discardPrepared);
+
+  document.addEventListener("click", (event) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.altKey ||
+      event.shiftKey
+    )
+      return;
+    const link = getHandoffLink(event);
+    if (!link) return;
+    const destination =
+      hoveredLink === link &&
+      prepared &&
+      prepared.href === link.href &&
+      prepared.x === scrollX &&
+      prepared.y === scrollY &&
+      !changes.takeRecords().length
+        ? prepared.destination
+        : prepareDestination(link);
+    leaveLink();
+    if (!destination) return;
     event.preventDefault();
-    location.assign(destination.href);
+    location.assign(destination);
   });
 
   function fadeMissingElements() {

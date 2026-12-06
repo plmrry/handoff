@@ -29,7 +29,7 @@ For streamed pages, set `waitFor` to the ID of a marker placed after the last
 participant. On an incoming handoff, the initializer adds a render-blocking
 `rel="expect"` link for that marker. This gives the destination time to
 scroll and stage the transferred elements before its first paint. The demos
-use `boxes-ready` at the end of the board and scroll to the `boxes` section
+use `demo-page-ready` after the page content and scroll to the `boxes` section
 when the payload includes that target. Direct visits render normally. [HTML render-blocking links](https://html.spec.whatwg.org/multipage/links.html#link-type-expect)
 
 ```tsx
@@ -124,8 +124,12 @@ and `aria-current` apply to the anchor. [HandoffElement](./src/handoff-element.t
 
 ## Fragment format and navigation
 
-A click listener on the document handles same-tab handoff links and collects
-connected elements that enable a transfer field.
+Hovering a same-tab handoff link prepares its destination URL by measuring
+connected participants and encoding the fragment. The runtime keeps one
+prepared URL while the pointer is over the link. A click reuses it if the
+destination and measurements are still current. Scrolling, resizing, DOM
+mutations, and resource loads invalidate it. A click without a prepared URL
+measures and encodes immediately, including on touch and keyboard activation.
 When participants are nested, it measures the innermost ones. A containing
 element also contributes its own entry when explicitly configured with
 `transfer={{ bounds: true }}` and no text or typography fields enabled. Other
@@ -155,8 +159,8 @@ escaped commas inside names. IDs, text, and style values are URL-encoded.
 ```
 
 For a link to an element ID, the sender appends
-`&scrollTo:<id>:<sourceScrollX>,<sourceScrollY>`. For example, the links beside
-each box cluster target `#boxes`. The receiver scrolls the destination board
+`&scrollTo:<id>:<sourceScrollX>,<sourceScrollY>`. A link to `/boxes#boxes`
+targets the box board. The receiver scrolls the destination board
 into view before starting the animations. It uses the scroll offsets to place
 each source snapshot where it appeared in the departing viewport. The full
 handoff fragment, including the scroll target, stays in the address bar.
