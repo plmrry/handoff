@@ -36,11 +36,7 @@ type ScrollTarget = { id: string; x: number; y: number };
 export type HandoffCodec = {
   isHandoff: (fragment: string) => boolean;
   properties: Record<HandoffStyle, string>;
-  read: (
-    fragment: string,
-    scrollX: number,
-    scrollY: number,
-  ) => Map<string, HandoffMeasurement>;
+  read: (fragment: string) => Map<string, HandoffMeasurement>;
   readScrollTarget: (fragment: string) => ScrollTarget | undefined;
   styles: readonly HandoffStyle[];
   write: (

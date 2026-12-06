@@ -39,17 +39,27 @@ export function createHandoffFragmentCodec(
   const serializedMarker = encodeURI(marker);
   const styles = Object.keys(properties) as HandoffStyle[];
   const encode = (value: string) => encodeURIComponent(value.toWellFormed());
-  const decode = (value: string) =>
-    value.includes("%") ? decodeURIComponent(value) : value;
+
+  function decode(value: string) {
+    if (!value.includes("%")) return value;
+    try {
+      return decodeURIComponent(value);
+    } catch {
+      return;
+    }
+  }
 
   function getPayload(fragment: string) {
-    if (fragment.startsWith(marker)) return fragment.slice(marker.length);
-    if (
+    let offset: number;
+    if (fragment.startsWith(marker)) offset = marker.length;
+    else if (
       serializedMarker !== marker &&
       fragment.slice(0, serializedMarker.length).toUpperCase() ===
         serializedMarker.toUpperCase()
     )
-      return fragment.slice(serializedMarker.length);
+      offset = serializedMarker.length;
+    else return;
+    if (fragment.startsWith("&____", offset)) return fragment.slice(offset + 1);
   }
 
   function isHandoff(fragment: string) {
@@ -97,121 +107,46 @@ export function createHandoffFragmentCodec(
     if (name !== "scrollTo" || !id || !offsets || extra !== undefined) return;
     const coordinates = parseNumbers(offsets, 2);
     if (!coordinates) return;
-    try {
-      const [x, y] = coordinates;
-      return { id: decode(id), x, y };
-    } catch {
-      return;
-    }
+    const decodedId = decode(id);
+    if (decodedId === undefined) return;
+    const [x, y] = coordinates;
+    return { id: decodedId, x, y };
   }
 
-  function readLegacy(entries: string, scrollX: number, scrollY: number) {
-    const elements = new Map<string, HandoffMeasurement>();
-    for (const entry of entries.split("|")) {
-      const [id, value] = entry.split("=");
-      if (!id || !value) continue;
-      try {
-        const decoded = decode(value).trim();
-        let payload;
-        if (decoded.startsWith("{")) {
-          payload = JSON.parse(decoded);
-        } else {
-          const coordinates = parseNumbers(decoded);
-          if (!coordinates) continue;
-          const [top, left, bottom, right] = coordinates;
-          payload = { bottom, left, right, top };
-        }
-        const { axis, text } = payload;
-        if (axis !== undefined && axis !== "block" && axis !== "inline")
-          continue;
-        const { bottom, left, right, top } = payload.bounds ?? payload;
-        const measurement: HandoffMeasurement = { axis, styles: {} };
-        if ([bottom, left, right, top].every(Number.isFinite))
-          measurement.bounds = getBounds(
-            left + scrollX,
-            top + scrollY,
-            right - left,
-            bottom - top,
-          );
-        if (typeof text === "string") measurement.text = text;
-        for (const name of styles) {
-          const style = payload.styles?.[name] ?? payload[name];
-          if (typeof style === "string" && style)
-            measurement.styles[name] = style;
-        }
-        if (hasFields(measurement)) elements.set(decode(id), measurement);
-      } catch {
-        continue;
-      }
-    }
-    return elements;
-  }
-
-  function read(fragment: string, scrollX = 0, scrollY = 0) {
+  function read(fragment: string) {
     const elements = new Map<string, HandoffMeasurement>();
     const payload = getPayload(fragment);
     if (!payload) return elements;
-    if (
-      !payload.startsWith("&____") &&
-      !payload.startsWith("pixels:") &&
-      payload.includes("=")
-    )
-      return readLegacy(payload, scrollX, scrollY);
-    let id = "";
+    let id: string | undefined;
     let current: HandoffMeasurement = { styles: {} };
-    let legacyIndex = 0;
     for (const entry of payload.split("&")) {
-      try {
-        if (entry.startsWith("____") || entry.startsWith("pixels:")) {
-          if (id && hasFields(current)) elements.set(id, current);
-          id = "";
-          current = { styles: {} };
-          if (entry.startsWith("____")) {
-            id = decode(entry.slice(4));
-            continue;
-          }
-          const [, value, field, coordinates] = entry.split(":");
-          if (!value) continue;
-          const unkeyed = field === undefined && value.includes(",");
-          const rect = unkeyed
-            ? value
-            : field === "bounds"
-              ? coordinates
-              : field;
-          if (field === "bounds" && rect === undefined) continue;
-          if (rect !== undefined) {
-            current.bounds = readBounds(rect);
-            if (!current.bounds) continue;
-          }
-          id = unkeyed ? `box-${++legacyIndex}` : decode(value);
-        } else if (id) {
-          const separator = entry.indexOf(":");
-          if (separator < 0) continue;
-          const name = entry.slice(0, separator);
-          const decoded = decode(entry.slice(separator + 1));
-          if (name === "bounds") {
-            current.bounds = readBounds(decoded);
-            if (!current.bounds) id = "";
-          } else if (name === "text") current.text = decoded;
-          else if (name === "artwork" && decoded) current.artwork = decoded;
-          else if (name === "box" && decoded === "1") current.box = true;
-          else if (name === "clipX" && current.bounds) {
-            const insets = parseNumbers(decoded, 2);
-            if (
-              insets &&
-              isPartialClip(current.bounds.width, insets[0], insets[1])
-            )
-              current.clipX = { left: insets[0], right: insets[1] };
-          } else if (name === "axis") {
-            if (decoded === "block" || decoded === "inline")
-              current.axis = decoded;
-            else id = "";
-          } else if (Object.hasOwn(properties, name) && decoded) {
-            current.styles[name as HandoffStyle] = decoded;
-          }
-        }
-      } catch {
+      if (entry.startsWith("____")) {
+        if (id && hasFields(current)) elements.set(id, current);
+        current = { styles: {} };
+        id = decode(entry.slice(4));
         continue;
+      }
+      if (!id) continue;
+      const separator = entry.indexOf(":");
+      if (separator < 0) continue;
+      const name = entry.slice(0, separator);
+      const decoded = decode(entry.slice(separator + 1));
+      if (decoded === undefined) continue;
+      if (name === "bounds") {
+        current.bounds = readBounds(decoded);
+        if (!current.bounds) id = "";
+      } else if (name === "text") current.text = decoded;
+      else if (name === "artwork" && decoded) current.artwork = decoded;
+      else if (name === "box" && decoded === "1") current.box = true;
+      else if (name === "clipX" && current.bounds) {
+        const insets = parseNumbers(decoded, 2);
+        if (insets && isPartialClip(current.bounds.width, insets[0], insets[1]))
+          current.clipX = { left: insets[0], right: insets[1] };
+      } else if (name === "axis") {
+        if (decoded === "block" || decoded === "inline") current.axis = decoded;
+        else id = "";
+      } else if (Object.hasOwn(properties, name) && decoded) {
+        current.styles[name as HandoffStyle] = decoded;
       }
     }
     if (id && hasFields(current)) elements.set(id, current);

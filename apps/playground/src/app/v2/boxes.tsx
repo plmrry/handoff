@@ -316,15 +316,8 @@ export function Boxes({
             : undefined;
     const size =
       specialBox ?? boxSizes[(index + (pageIndex ?? 0)) % boxSizes.length];
-    const legacyKey = `box-${index + 1}`;
-    const previousKey = oldPoints.has(handoffKey)
-      ? handoffKey
-      : specialBox
-        ? undefined
-        : legacyKey;
-    const previous =
-      previousKey === undefined ? undefined : oldPoints.get(previousKey);
-    if (previousKey !== undefined) oldPoints.delete(previousKey);
+    const previous = oldPoints.get(handoffKey);
+    oldPoints.delete(handoffKey);
     return (
       <HandoffElement
         color={specialBox?.color}

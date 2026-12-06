@@ -15,7 +15,7 @@ export default function initializeHandoff(
     "navigation",
   ) as PerformanceNavigationTiming[];
   const fragment = navigation?.type === "back_forward" ? "" : location.hash;
-  const incoming = codec.read(fragment, window.scrollX, window.scrollY);
+  const incoming = codec.read(fragment);
   let scrollTarget = codec.readScrollTarget(fragment);
   const waitFor =
     document.currentScript?.getAttribute("data-handoff-wait-for") ||

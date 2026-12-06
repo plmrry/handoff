@@ -195,82 +195,49 @@ await test("ignores unrelated anchors and isolates malformed records", () => {
   }
 });
 
-await test("reads keyed and unkeyed pixels records at their original precision", () => {
-  const hash =
-    marker +
-    "pixels:title:bounds:0,1.234,32,16&clipX:0.125,0&fontFamily:A%2C%20B%2C%20C&pixels:old:1,2,3,4&pixels:9,8,7,6&pixels:label&text:Hi&scrollTo:boxes:1.234,2";
-  assert.deepEqual(
-    [...codec.read(hash)],
-    [
-      [
-        "title",
-        {
-          bounds: { height: 16, width: 32, x: 0, y: 1.234 },
-          clipX: { left: 0.125, right: 0 },
-          styles: { fontFamily: "A, B, C" },
-        },
-      ],
-      ["old", { bounds: { height: 4, width: 3, x: 1, y: 2 }, styles: {} }],
-      ["box-1", { bounds: { height: 6, width: 7, x: 9, y: 8 }, styles: {} }],
-      ["label", { styles: {}, text: "Hi" }],
-    ],
-  );
-  assert.deepEqual(codec.readScrollTarget(hash), {
-    id: "boxes",
-    x: 1.234,
-    y: 2,
-  });
+await test("requires a delimited first ID before reading measurements or a scroll target", () => {
+  for (const payload of [
+    "pixels:title:bounds:1,2,3,4",
+    "title=%7B%22text%22%3A%22Hi%22%7D",
+    "title=1,2,3,4",
+    "____title&text:missing-leading-delimiter",
+  ]) {
+    const hash = marker + payload + "&scrollTo:boxes:1,2";
+    assert.equal(codec.isHandoff(hash), false);
+    assert.equal(codec.read(hash).size, 0);
+    assert.equal(codec.readScrollTarget(hash), undefined);
+  }
 });
 
-await test("reads older JSON and rectangle tuples relative to the supplied scroll offsets", () => {
-  const json = {
-    axis: "block",
-    bounds: { bottom: 9, left: 6, right: 24, top: 1 },
-    fontSize: "14.345px",
-    text: "Uniform",
-  };
-  const hash =
-    marker +
-    "bad=%ZZ|title=" +
-    encodeURIComponent(JSON.stringify(json)) +
-    "|bar=3,2,8,12";
-  assert.deepEqual(
-    [...codec.read(hash, 10, 100)],
-    [
-      [
-        "title",
-        {
-          axis: "block",
-          bounds: { height: 8, width: 18, x: 16, y: 101 },
-          styles: { fontSize: "14.345px" },
-          text: "Uniform",
-        },
-      ],
-      [
-        "bar",
-        {
-          axis: undefined,
-          bounds: { height: 5, width: 10, x: 12, y: 103 },
-          styles: {},
-        },
-      ],
-    ],
-  );
-});
-
-await test("the playground accepts saved links and writes new records under its own marker", () => {
+await test("the playground round-trips named records under its own marker", () => {
   const playground = createHandoffFragmentCodec(
     handoffStyleProperties,
     "#xywh=",
   );
-  const old = playground.read(
-    "#xywh=pixels:box:bounds:1,2,3.125,4&fontSize:12.375px",
+  const url = new URL("https://example.com/v2");
+  url.hash = playground.write([
+    [
+      "box",
+      {
+        bounds: { height: 4, width: 3.125, x: 1, y: 2 },
+        styles: { fontSize: "12.375px" },
+      },
+    ],
+  ]);
+  assert.equal(url.hash, "#xywh=&____box&bounds:1,2,3.1,4&fontSize:12.4px");
+  assert.deepEqual(
+    [...playground.read(url.hash)],
+    [
+      [
+        "box",
+        {
+          bounds: { height: 4, width: 3.1, x: 1, y: 2 },
+          styles: { fontSize: "12.4px" },
+        },
+      ],
+    ],
   );
-  assert.equal(
-    playground.write(old),
-    "#xywh=&____box&bounds:1,2,3.1,4&fontSize:12.4px",
-  );
-  assert.equal(codec.read(playground.write(old)).size, 0);
+  assert.equal(codec.isHandoff(url.hash), false);
 });
 
 await test("the stringified factory runs in an isolated inline bootstrap", () => {

@@ -169,10 +169,7 @@ in-page anchor can still change the current fragment.
 At startup the destination reads the fragment and parses its entries into a
 map keyed by ID. When the page is hidden for navigation, it clears pending arrival
 measurements and temporary transition visuals so Back and Forward can restore
-the live page from cache. The parser recognizes only the `#:!!!:𓂩` marker.
-To replay an older payload, replace its original prefix with that marker.
-Earlier `pixels:` records, playground rectangles, per-ID JSON, and `top,left,bottom,right`
-tuples are still supported after the marker.
+the live page from cache.
 [Fragment codec](../handoff-hash-codec/index.ts) · [Navigation runtime](./src/initialize-handoff.ts)
 
 ## What animates on arrival
