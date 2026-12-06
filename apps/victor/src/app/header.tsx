@@ -1,10 +1,10 @@
 import HandoffElement from "@packages/handoff/handoff-element";
 import HandoffLink from "@packages/handoff/handoff-link";
-import SharedHeader from "@packages/header";
+import SharedHeader, { SiteNavHint } from "@packages/header";
 import DemoSiteLink from "@packages/header/demo-site-link";
 import HandoffMark from "@packages/header/logo";
 import {
-  DemoHeaderMenu,
+  FakeMenusHint,
   HeaderMenu,
   HeaderMenuItem,
 } from "@packages/header/menu";
@@ -52,10 +52,10 @@ export default function Header(props: { guide?: boolean }) {
             <HandoffElement
               axis="inline"
               className="inline-flex"
-              data-handoff-id="header-menu-victor-sections"
+              data-handoff-id="header-menu-victor-three"
               transferAll
             >
-              <HeaderMenu className={menuClassName} label="Sections">
+              <HeaderMenu className={menuClassName} label="Three">
                 <HeaderMenuItem>Editorial desk</HeaderMenuItem>
                 <HeaderMenuItem>Latest edition</HeaderMenuItem>
                 <HeaderMenuItem>Correspondence</HeaderMenuItem>
@@ -64,10 +64,10 @@ export default function Header(props: { guide?: boolean }) {
             <HandoffElement
               axis="inline"
               className="inline-flex"
-              data-handoff-id="header-menu-victor-editions"
+              data-handoff-id="header-menu-victor-fake"
               transferAll
             >
-              <HeaderMenu className={menuClassName} label="Editions">
+              <HeaderMenu className={menuClassName} label="Fake">
                 <HeaderMenuItem>Morning edition</HeaderMenuItem>
                 <HeaderMenuItem>Weekend edition</HeaderMenuItem>
                 <HeaderMenuItem>Special reports</HeaderMenuItem>
@@ -76,10 +76,10 @@ export default function Header(props: { guide?: boolean }) {
             <HandoffElement
               axis="inline"
               className="inline-flex"
-              data-handoff-id="header-menu-victor-studio"
+              data-handoff-id="header-menu-victor-menus"
               transferAll
             >
-              <HeaderMenu className={menuClassName} label="Studio">
+              <HeaderMenu className={menuClassName} label="Menus">
                 <HeaderMenuItem>Projects</HeaderMenuItem>
                 <HeaderMenuItem>People</HeaderMenuItem>
                 <HeaderMenuItem>Contact</HeaderMenuItem>
@@ -88,10 +88,10 @@ export default function Header(props: { guide?: boolean }) {
             <HandoffElement
               axis="inline"
               className="inline-flex"
-              data-handoff-id="header-menu-victor-demo"
+              data-handoff-id="header-fake-menus-hint"
               transferAll
             >
-              <DemoHeaderMenu />
+              <FakeMenusHint />
             </HandoffElement>
           </nav>
         </div>
@@ -99,7 +99,7 @@ export default function Header(props: { guide?: boolean }) {
       <nav aria-label="Sites" className="max-sm:overflow-x-auto">
         <HandoffElement
           axis="block"
-          className="relative grid h-12 grid-cols-[minmax(0,1fr)_repeat(4,minmax(0,8rem))_minmax(0,1fr)] border-be border-white/25 font-(family-name:--font-geist-mono) text-xs font-black tracking-widest uppercase max-sm:h-13 max-sm:min-h-13 max-sm:min-w-min max-sm:grid-cols-[repeat(4,minmax(max-content,1fr))] max-sm:items-center max-sm:gap-0 max-sm:px-1.5 sm:tracking-[0.3em] sm:[&>:nth-child(1)]:col-[2/3] sm:[&>:nth-child(2)]:col-[3/4] sm:[&>:nth-child(3)]:col-[4/5] sm:[&>:nth-child(4)]:col-[5/6]"
+          className="relative grid h-12 grid-cols-[minmax(0,1fr)_repeat(4,minmax(0,8rem))_minmax(max-content,1fr)] border-be border-white/25 font-(family-name:--font-geist-mono) text-xs font-black tracking-widest uppercase max-sm:h-13 max-sm:min-h-13 max-sm:min-w-min max-sm:grid-cols-[repeat(4,minmax(max-content,1fr))_max-content] max-sm:items-center max-sm:gap-0 max-sm:px-1.5 sm:tracking-[0.3em] sm:[&>:nth-child(1)]:col-[2/3] sm:[&>:nth-child(2)]:col-[3/4] sm:[&>:nth-child(3)]:col-[4/5] sm:[&>:nth-child(4)]:col-[5/6]"
           data-handoff-id="sites-nav"
           transfer={{ bounds: true }}
         >
@@ -128,6 +128,7 @@ export default function Header(props: { guide?: boolean }) {
               />
             ),
           )}
+          <SiteNavHint element={HandoffElement} />
         </HandoffElement>
       </nav>
     </>

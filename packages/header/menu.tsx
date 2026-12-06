@@ -1,8 +1,8 @@
 "use client";
 
-import { Dialog } from "@base-ui/react/dialog";
 import { Menu } from "@base-ui/react/menu";
 import type React from "react";
+import { hintTextClassName } from "./hint-text";
 import "./menu.css";
 
 export function HeaderMenu(props: {
@@ -43,11 +43,11 @@ export function HeaderMenuItem(props: { children: React.ReactNode }) {
 }
 export type HeaderMenuItem = typeof HeaderMenuItem;
 
-export function DemoHeaderMenu() {
+export function FakeMenusHint() {
   return (
-    <Dialog.Trigger className="flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap text-orange-400 underline-offset-4 after:size-1.5 after:-translate-y-px after:rotate-45 after:border-e after:border-be hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white aria-expanded:after:translate-y-px aria-expanded:after:rotate-225 motion-safe:animate-pulse">
-      This is Just a Demo
-    </Dialog.Trigger>
+    <span className={hintTextClassName} data-handoff-label>
+      ☜ These are Fake Menus
+    </span>
   );
 }
-export type DemoHeaderMenu = typeof DemoHeaderMenu;
+export type FakeMenusHint = typeof FakeMenusHint;

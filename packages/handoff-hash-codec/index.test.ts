@@ -76,6 +76,7 @@ await test("rounds each CSS pixel length inside compound values and preserves ot
     lineHeight: "normal",
     opacity: "0.456",
     outlineWidth: "1.875PX",
+    textWrap: "nowrap",
   };
   const hash = codec.write([["box", { styles, text: "Keep 12.345px" }]]);
   assert.deepEqual(codec.read(hash).get("box"), {

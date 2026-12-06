@@ -3,6 +3,7 @@ import path from "node:path";
 import { Markdown } from "@comark/react";
 import type React from "react";
 import HandoffHelpDialog from "./handoff-help-dialog";
+import { hintTextClassName } from "./hint-text";
 
 export function DemoFrame(props: { children: React.ReactNode }) {
   const readme = fs.readFileSync(
@@ -25,6 +26,24 @@ export function DemoFrame(props: { children: React.ReactNode }) {
   );
 }
 export type DemoFrame = typeof DemoFrame;
+
+export function SiteNavHint(props: {
+  element: React.ComponentType<{
+    axis: "inline";
+    children: React.ReactNode;
+    "data-handoff-id": string;
+    transferAll: boolean;
+  }>;
+}) {
+  return (
+    <span className={`self-center px-1.5 sm:col-start-6 ${hintTextClassName}`}>
+      <props.element axis="inline" data-handoff-id="site-nav-hint" transferAll>
+        ☜ Click These
+      </props.element>
+    </span>
+  );
+}
+export type SiteNavHint = typeof SiteNavHint;
 
 export default function Header(props: {
   children?: React.ReactNode;

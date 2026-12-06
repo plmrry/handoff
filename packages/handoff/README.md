@@ -111,7 +111,8 @@ and `aria-current` apply to the anchor. [HandoffElement](./src/handoff-element.t
 - 𓂩 Pass `transferAll` to send bounds, nonblank text, and all supported computed
   styles, including typography, text decoration, background color, corner radius,
   shadow, opacity, and outline. A child marked `data-handoff-label` supplies
-  the label's typography, decoration, and `labelColor`. [Style field names](../handoff-hash-codec/index.ts)
+  the label's typography, decoration, and `labelColor`. To carry the source’s CSS
+  `text-wrap` setting, use `transfer={{ textWrap: true }}` or `transferAll`. [Style field names](../handoff-hash-codec/index.ts)
 - 𓂩 For artwork, give each site the same named `variants` and set `artwork.current`
   to its local design. The signal flags use `transfer={{ artwork: true, bounds: true }}`
   to send the departing design's key and rectangle. The destination renders

@@ -18,6 +18,7 @@ export const transferableStyles = [
   "textDecorationLine",
   "textDecorationStyle",
   "textTransform",
+  "textWrap",
 ] as const;
 export type HandoffStyle = (typeof transferableStyles)[number];
 

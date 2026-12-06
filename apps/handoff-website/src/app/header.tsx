@@ -1,10 +1,10 @@
 import HandoffElement from "@packages/handoff/handoff-element";
 import HandoffLink from "@packages/handoff/handoff-link";
-import SharedHeader from "@packages/header";
+import SharedHeader, { SiteNavHint } from "@packages/header";
 import DemoSiteLink from "@packages/header/demo-site-link";
 import HandoffMark from "@packages/header/logo";
 import {
-  DemoHeaderMenu,
+  FakeMenusHint,
   HeaderMenu,
   HeaderMenuItem,
 } from "@packages/header/menu";
@@ -43,32 +43,23 @@ export default function Header() {
             <HandoffElement
               axis="inline"
               className="inline-flex shrink-0"
-              data-handoff-id="header-menu-handoff-some"
+              data-handoff-id="header-menu-handoff-fake-menu"
               transferAll
             >
-              <HeaderMenu label="Some">
+              <HeaderMenu label="FakeMenu">
                 <HeaderMenuItem>Signals</HeaderMenuItem>
                 <HeaderMenuItem>Flags</HeaderMenuItem>
-              </HeaderMenu>
-            </HandoffElement>
-            <HandoffElement
-              axis="inline"
-              className="inline-flex shrink-0"
-              data-handoff-id="header-menu-handoff-menus"
-              transferAll
-            >
-              <HeaderMenu label="Menus">
                 <HeaderMenuItem>Catalogue</HeaderMenuItem>
                 <HeaderMenuItem>Resources</HeaderMenuItem>
               </HeaderMenu>
             </HandoffElement>
             <HandoffElement
               axis="inline"
-              className="ms-auto inline-flex shrink-0"
-              data-handoff-id="header-menu-handoff-demo"
+              className="inline-flex shrink-0"
+              data-handoff-id="header-fake-menus-hint"
               transferAll
             >
-              <DemoHeaderMenu />
+              <FakeMenusHint />
             </HandoffElement>
           </nav>
         </div>
@@ -76,7 +67,7 @@ export default function Header() {
       <nav aria-label="Sites" className="max-sm:overflow-x-auto">
         <HandoffElement
           axis="block"
-          className="relative grid h-14 grid-cols-[minmax(0,1fr)_repeat(4,minmax(0,8rem))_minmax(0,1fr)] border-be border-white/25 font-mono text-sm max-sm:h-13 max-sm:min-h-13 max-sm:min-w-min max-sm:grid-cols-[repeat(4,minmax(max-content,1fr))] max-sm:items-center max-sm:gap-0 max-sm:px-1.5 sm:[&>:nth-child(1)]:col-[2/3] sm:[&>:nth-child(2)]:col-[3/4] sm:[&>:nth-child(3)]:col-[4/5] sm:[&>:nth-child(4)]:col-[5/6]"
+          className="relative grid h-14 grid-cols-[minmax(0,1fr)_repeat(4,minmax(0,8rem))_minmax(max-content,1fr)] border-be border-white/25 font-mono text-sm max-sm:h-13 max-sm:min-h-13 max-sm:min-w-min max-sm:grid-cols-[repeat(4,minmax(max-content,1fr))_max-content] max-sm:items-center max-sm:gap-0 max-sm:px-1.5 sm:[&>:nth-child(1)]:col-[2/3] sm:[&>:nth-child(2)]:col-[3/4] sm:[&>:nth-child(3)]:col-[4/5] sm:[&>:nth-child(4)]:col-[5/6]"
           data-handoff-id="sites-nav"
           transfer={{ bounds: true }}
         >
@@ -105,6 +96,7 @@ export default function Header() {
               />
             ),
           )}
+          <SiteNavHint element={HandoffElement} />
         </HandoffElement>
       </nav>
     </>

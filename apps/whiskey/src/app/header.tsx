@@ -1,10 +1,10 @@
 import HandoffElement from "@packages/handoff/handoff-element";
 import HandoffLink from "@packages/handoff/handoff-link";
-import SharedHeader from "@packages/header";
+import SharedHeader, { SiteNavHint } from "@packages/header";
 import DemoSiteLink from "@packages/header/demo-site-link";
 import HandoffMark from "@packages/header/logo";
 import {
-  DemoHeaderMenu,
+  FakeMenusHint,
   HeaderMenu,
   HeaderMenuItem,
 } from "@packages/header/menu";
@@ -45,10 +45,10 @@ export default function Header() {
             <HandoffElement
               axis="inline"
               className="inline-flex"
-              data-handoff-id="header-menu-whiskey-tuner"
+              data-handoff-id="header-menu-whiskey-these"
               transferAll
             >
-              <HeaderMenu className="z-50 font-sans" label="Tuner">
+              <HeaderMenu className="z-50 font-sans" label="These">
                 <HeaderMenuItem>Night frequency</HeaderMenuItem>
                 <HeaderMenuItem>Coastal relay</HeaderMenuItem>
                 <HeaderMenuItem>Weather channel</HeaderMenuItem>
@@ -57,10 +57,10 @@ export default function Header() {
             <HandoffElement
               axis="inline"
               className="inline-flex"
-              data-handoff-id="header-menu-whiskey-stations"
+              data-handoff-id="header-menu-whiskey-menus"
               transferAll
             >
-              <HeaderMenu className="z-50 font-sans" label="Stations">
+              <HeaderMenu className="z-50 font-sans" label="Menus">
                 <HeaderMenuItem>North station</HeaderMenuItem>
                 <HeaderMenuItem>South station</HeaderMenuItem>
                 <HeaderMenuItem>Local station</HeaderMenuItem>
@@ -69,22 +69,31 @@ export default function Header() {
             <HandoffElement
               axis="inline"
               className="inline-flex"
-              data-handoff-id="header-menu-whiskey-broadcasts"
+              data-handoff-id="header-menu-whiskey-are"
               transferAll
             >
-              <HeaderMenu className="z-50 font-sans" label="Broadcasts">
+              <HeaderMenu className="z-50 font-sans" label="Are">
                 <HeaderMenuItem>Live sessions</HeaderMenuItem>
                 <HeaderMenuItem>Upcoming shows</HeaderMenuItem>
+              </HeaderMenu>
+            </HandoffElement>
+            <HandoffElement
+              axis="inline"
+              className="inline-flex"
+              data-handoff-id="header-menu-whiskey-fake"
+              transferAll
+            >
+              <HeaderMenu className="z-50 font-sans" label="Fake">
                 <HeaderMenuItem>Past recordings</HeaderMenuItem>
               </HeaderMenu>
             </HandoffElement>
             <HandoffElement
               axis="inline"
               className="inline-flex"
-              data-handoff-id="header-menu-whiskey-demo"
+              data-handoff-id="header-fake-menus-hint"
               transferAll
             >
-              <DemoHeaderMenu />
+              <FakeMenusHint />
             </HandoffElement>
           </nav>
         </div>
@@ -92,7 +101,7 @@ export default function Header() {
       <nav aria-label="Sites" className="max-sm:overflow-x-auto">
         <HandoffElement
           axis="block"
-          className="relative flex min-h-24 flex-wrap items-center justify-center gap-x-1 border-be border-white/25 font-(family-name:--font-geist-serif-regular) text-[clamp(1rem,6vw,1.5rem)] font-normal tracking-tight italic max-sm:grid max-sm:h-13 max-sm:min-h-13 max-sm:min-w-min max-sm:grid-cols-[repeat(4,minmax(max-content,1fr))] max-sm:items-center max-sm:gap-0 max-sm:px-1.5 sm:gap-x-2 sm:text-4xl"
+          className="relative flex min-h-24 items-center justify-center gap-x-1 border-be border-white/25 font-(family-name:--font-geist-serif-regular) text-[clamp(1rem,4.5vw,1.5rem)] font-normal tracking-tight italic max-sm:grid max-sm:h-13 max-sm:min-h-13 max-sm:min-w-min max-sm:grid-cols-[repeat(4,minmax(max-content,1fr))_max-content] max-sm:items-center max-sm:gap-0 max-sm:px-1.5 sm:gap-x-2 sm:text-3xl md:text-4xl"
           data-handoff-id="sites-nav"
           transfer={{ bounds: true }}
         >
@@ -121,6 +130,7 @@ export default function Header() {
               />
             ),
           )}
+          <SiteNavHint element={HandoffElement} />
         </HandoffElement>
       </nav>
     </>

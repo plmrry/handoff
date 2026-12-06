@@ -36,6 +36,14 @@ You should see ~buttery~ ~mostly~ kind-of smooth transitions as you navigate bet
 > [!NOTE]
 > Yes, there's still a bit of jitter, I know.
 
+## Demo Mode
+
+The **DEMO MODE** select in the header lets you try the same trip at three levels of visual complexity. Pick a mode, then use the site links to hop between domains. The links keep you in that mode.
+
+- **Snappy** starts with three paragraphs of lorem ipsum in a centered column. Each paragraph makes the handoff independently.
+- **Boxes** gives you shapes to follow. Watch the box labeled “branding” as you go from Uniform to Victor. It changes position, size, and color while boxes unique to each site fade in or out.
+- **Heavy** brings the whole page into play. The oversized heading, message, signal flag, and caption all change together. Its transitions run at 800 ms, twice as long as the 400 ms transitions in Snappy and Boxes.
+
 ## How Does it Work?
 
 To be honest: it's [one enormous pile of URL Fragment.](https://tenor.com/view/shit-pile-of-shit-jurassic-park-jeff-goldblum-dung-gif-5688290)
@@ -61,6 +69,23 @@ If you prefer reduced motion or your browser doesn’t support either kind of vi
 Handoff _does not_ work when you click the "Back" button in your browser.
 
 Why? Due to the nature of how the [Back/Forward Cache (a.k.a. bfcache)](https://developer.mozilla.org/en-US/docs/Glossary/bfcache) works, it is **essentially impossible** for a cross-origin site to "transmit" data to a page you are going back to, without server-side coordination. Handoff works without any server-side coordination, aside from shared element IDs.
+
+## Details: The Hash Codec
+
+Here’s what a handoff to `/boxes#board` could put in the address bar. It carries two elements and remembers which anchor the link originally pointed to.
+
+```text
+#:!!!:%F0%93%82%A9&____header-logo&bounds:12.3,80,48,48&artwork:hexagon&____header-site-name&text:Uniform&fontSize:17.6px&axis:inline&scrollTo:board:0,64
+```
+
+- **Find the elements.** The browser writes the 𓂩 in `#:!!!:𓂩` as `%F0%93%82%A9`. The codec recognizes either spelling. Each `&____<id>&` starts an element, and the `name:value` fields that follow belong to it until the next ID or the final `scrollTo`. IDs and string values are percent-encoded individually. A label like `A & B` becomes `text:A%20%26%20B`, so its ampersand survives as text. The reader splits the fields first and only decodes pieces that contain `%`.
+- **Place the old frame.** `bounds` carries `x,y,width,height` in CSS pixels measured from the document origin. The logo above sat 80 pixels down the page. Since the source page was scrolled down 64 pixels, the visitor saw it 16 pixels below the top of the viewport. The final `scrollTo:board:0,64` gives the receiver both the destination anchor and the source scroll offsets. A partially clipped element can also send `clipX:left,right`, the amount hidden on each side.
+- **Rebuild the appearance.** An element can send just bounds, just text, or selected style fields such as `fontSize`, `color`, and `boxShadow`. Here, `artwork:hexagon` tells the destination to use its own copy of the hexagon. `axis` records the element’s `inline` or `block` axis. `box:1` lets a box that disappears on the next page fade out even if it has no text.
+- **Keep the fragment small.** The writer rounds geometry, scroll offsets, and individual CSS `px` lengths to the nearest tenth. For example, `1.875px 5.125%` becomes `1.9px 5.125%`, and whole pixels have no trailing `.0`. The writer keeps the first two `fontFamily` entries, respecting quoted and escaped commas. A stack like `"Example, Display", Arial, sans-serif` arrives as `"Example, Display", Arial`.
+
+The writer caches encoded style values for one handoff, with a separate cache for font families because their shortening rules differ. Ten labels with the same font stack each carry their own copy of the field, but the writer only shortens and escapes that stack once. Hovering a link lets the runtime prepare the entire destination URL ahead of the click. If the measurements go stale, the click takes fresh ones.
+
+On arrival, the reader builds a map keyed by handoff ID. It ignores unknown fields and skips records with invalid bounds or an unrecognized axis, then resumes at the next ID. An ordinary anchor yields an empty map. [Codec source](https://github.com/plmrry/handoff/blob/main/packages/handoff-hash-codec/index.ts) · [Round-trip tests](https://github.com/plmrry/handoff/blob/main/packages/handoff-hash-codec/index.test.ts)
 
 <!-- FOOTER -->
 

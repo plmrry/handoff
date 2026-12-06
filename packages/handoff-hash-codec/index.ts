@@ -18,6 +18,7 @@ export const handoffStyleProperties = {
   textDecorationLine: "text-decoration-line",
   textDecorationStyle: "text-decoration-style",
   textTransform: "text-transform",
+  textWrap: "text-wrap",
 } as const;
 
 export type HandoffStyle = keyof typeof handoffStyleProperties;
