@@ -3,7 +3,10 @@ import Logo from "@packages/logo";
 
 const variants = {
   handoff: (
-    <span aria-hidden="true" className="block font-[system-ui] text-3xl leading-none">
+    <span
+      aria-hidden="true"
+      className="block font-[system-ui] text-3xl leading-none"
+    >
       𓂩
     </span>
   ),

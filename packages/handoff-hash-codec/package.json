@@ -1,0 +1,43 @@
+{
+  "name": "@packages/handoff-hash-codec",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "scripts": {
+    ".oxfmt": "oxfmt --write",
+    ".oxlint": "oxlint --fix --fix-dangerously",
+    "benchmark": "node benchmark.ts",
+    "format": "pnpm .oxfmt && pnpm .oxlint",
+    "test": "node --test index.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "26"
+  },
+  "devEngines": {
+    "cpu": {
+      "name": "arm64"
+    },
+    "os": {
+      "name": "darwin",
+      "version": "27.x",
+      "onFail": "ignore"
+    },
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.x",
+      "onFail": "warn"
+    },
+    "runtime": {
+      "name": "node",
+      "version": "26.14.0",
+      "onFail": "warn"
+    }
+  },
+  "engines": {
+    "node": "26.14.0"
+  },
+  "packageManager": "pnpm@12.26.0"
+}

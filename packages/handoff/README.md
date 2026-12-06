@@ -109,7 +109,7 @@ and `aria-current` apply to the anchor. [HandoffElement](./src/handoff-element.t
 - 𓂩 Pass `transferAll` to send bounds, nonblank text, and all supported computed
   styles, including typography, text decoration, background color, corner radius,
   shadow, opacity, and outline. A child marked `data-handoff-label` supplies
-  the label's typography, decoration, and `labelColor`. [Style field names](./src/handoff-fragment.ts)
+  the label's typography, decoration, and `labelColor`. [Style field names](../handoff-hash-codec/index.ts)
 - 𓂩 For artwork, give each site the same named `variants` and set `artwork.current`
   to its local design. The signal flags use `transfer={{ artwork: true, bounds: true }}`
   to send the departing design's key and rectangle. The destination renders
@@ -141,14 +141,15 @@ rectangle. The receiver uses those insets when drawing the outgoing appearance.
 The fragment starts with `#:!!!:𓂩`. Handoff’s mark is 𓂩, Unicode U+130A9
 (EGYPTIAN HIEROGLYPH D047). The browser serializes it as `%F0%93%82%A9`,
 so `URL.hash` starts with `#:!!!:%F0%93%82%A9`.
-Each `pixels:<id>:bounds:<x>,<y>,<width>,<height>`
-record starts a participant. Subsequent `&name:value` fields belong to that
-participant until the next `pixels:` record. Coordinates are CSS pixels
-relative to the document. IDs, text, and style values are URL-encoded. A
-participant that sends only text or styles starts with `pixels:<id>`.
+Each participant starts with `&____<id>&` followed by its fields, separated
+by `&`. The optional `bounds:<x>,<y>,<width>,<height>` field uses
+document-relative coordinates. The encoder rounds geometry, clipping, scroll
+offsets, and CSS pixel lengths to the nearest tenth, omitting trailing zeros.
+It keeps the first two families in a `fontFamily` list, preserving quoted or
+escaped commas inside names. IDs, text, and style values are URL-encoded.
 
 ```text
-#:!!!:𓂩pixels:branding:bounds:120,640,160,96&axis:block&box:1&text:branding&fontSize:28px&pixels:sites-nav:bounds:0,64,1280,48&axis:block
+#:!!!:𓂩&____branding&bounds:120.4,640,160,96&text:branding&fontSize:28px&axis:block&box:1&____sites-nav&bounds:0,64,1280,48&axis:block
 ```
 
 For a link to an element ID, the sender appends
@@ -168,9 +169,9 @@ map keyed by ID. When the page is hidden for navigation, it clears pending arriv
 measurements and temporary transition visuals so Back and Forward can restore
 the live page from cache. The parser recognizes only the `#:!!!:𓂩` marker.
 To replay an older payload, replace its original prefix with that marker.
-Earlier playground rectangles, per-ID JSON, and `top,left,bottom,right`
+Earlier `pixels:` records, playground rectangles, per-ID JSON, and `top,left,bottom,right`
 tuples are still supported after the marker.
-[Fragment codec](./src/handoff-fragment.ts) · [Navigation runtime](./src/initialize-handoff.ts)
+[Fragment codec](../handoff-hash-codec/index.ts) · [Navigation runtime](./src/initialize-handoff.ts)
 
 ## What animates on arrival
 

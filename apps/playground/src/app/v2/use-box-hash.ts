@@ -1,7 +1,7 @@
 import { usePathname, useSearchParams } from "next/navigation";
 import React from "react";
 
-let pendingHandoff: URL | undefined;
+let pendingHandoff: undefined | URL;
 
 export function prepareBoxHash(href: string) {
   pendingHandoff = new URL(href, window.location.href);

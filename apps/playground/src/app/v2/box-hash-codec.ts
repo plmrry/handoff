@@ -1,3 +1,13 @@
+import {
+  createHandoffFragmentCodec,
+  handoffStyleProperties,
+} from "@packages/handoff-hash-codec";
+
+export const boxHashCodec = createHandoffFragmentCodec(
+  handoffStyleProperties,
+  "#xywh=",
+);
+
 export const handoffTextProperties = {
   fontFamily: "font-family",
   fontSize: "font-size",

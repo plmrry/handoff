@@ -6,7 +6,7 @@ export default defineConfig({
     es2026: true,
     node: true,
   },
-  ignorePatterns: ["**/*.[0-9].ts", "**/*.[0-9].tsx"],
+  ignorePatterns: ["**/.archive/**", "**/*.[0-9].ts", "**/*.[0-9].tsx"],
   jsPlugins: ["eslint-plugin-perfectionist", "oxlint-tailwindcss"],
   options: {
     typeAware: true,

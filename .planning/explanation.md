@@ -6,7 +6,7 @@ The experiment grew out of the different headers on Vercel’s Workflows documen
 
 ## Try it
 
-The repository is a Node.js 26 and pnpm workspace. From its root, run:
+The workspace uses the Node.js version pinned in [`.node-version`](../.node-version) and pnpm. From its root, run:
 
 ```sh
 corepack install

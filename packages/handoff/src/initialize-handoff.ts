@@ -1,9 +1,9 @@
-import type { createDocumentHandoff } from "./document-handoff";
 import type {
   createHandoffFragmentCodec,
   HandoffMeasurement,
   HandoffStyle,
-} from "./handoff-fragment";
+} from "@packages/handoff-hash-codec";
+import type { createDocumentHandoff } from "./document-handoff";
 
 export default function initializeHandoff(
   codec: ReturnType<typeof createHandoffFragmentCodec>,

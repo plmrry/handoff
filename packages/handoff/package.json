@@ -19,6 +19,9 @@
     ".oxlint": "oxlint --fix --fix-dangerously",
     "format": "pnpm .oxfmt && pnpm .oxlint"
   },
+  "dependencies": {
+    "@packages/handoff-hash-codec": "workspace:*"
+  },
   "devDependencies": {
     "@types/react": "19",
     "@types/react-dom": "19",
@@ -44,12 +47,12 @@
     },
     "runtime": {
       "name": "node",
-      "version": "26.x",
+      "version": "26.14.0",
       "onFail": "warn"
     }
   },
   "engines": {
-    "node": "26.x"
+    "node": "26.14.0"
   },
   "packageManager": "pnpm@12.23.0"
 }

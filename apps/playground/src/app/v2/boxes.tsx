@@ -3,8 +3,8 @@
 import React from "react";
 import ReactDom from "react-dom";
 import { boxHandoffKeys } from "./box-handoff-keys";
+import { boxHashCodec, handoffTextProperties } from "./box-hash-codec";
 import boxLocations from "./box-locations";
-import { handoffTextProperties } from "./handoff-text-properties";
 import { useBoxHash } from "./use-box-hash";
 
 interface Point {
@@ -20,6 +20,7 @@ interface Rect extends Point {
 const brandingBoxes = {
   1: {
     color: "#facc15",
+    height: 96,
     index: 1,
     typography: {
       fontFamily: "system-ui",
@@ -31,10 +32,10 @@ const brandingBoxes = {
       textTransform: "lowercase",
     },
     width: 160,
-    height: 96,
   },
   2: {
     color: "#fb923c",
+    height: 100,
     index: 6,
     typography: {
       fontFamily: "Georgia, serif",
@@ -46,10 +47,10 @@ const brandingBoxes = {
       textTransform: "capitalize",
     },
     width: 174,
-    height: 100,
   },
   3: {
     color: "#4ade80",
+    height: 102,
     index: 5,
     typography: {
       fontFamily: "ui-monospace, monospace",
@@ -61,10 +62,10 @@ const brandingBoxes = {
       textTransform: "uppercase",
     },
     width: 184,
-    height: 102,
   },
   4: {
     color: "#38bdf8",
+    height: 104,
     index: 0,
     typography: {
       fontFamily: "Verdana, sans-serif",
@@ -76,10 +77,10 @@ const brandingBoxes = {
       textTransform: "none",
     },
     width: 194,
-    height: 104,
   },
   5: {
     color: "#f472b6",
+    height: 110,
     index: 9,
     typography: {
       fontFamily: "Trebuchet MS, sans-serif",
@@ -91,7 +92,6 @@ const brandingBoxes = {
       textTransform: "full-size-kana",
     },
     width: 180,
-    height: 110,
   },
 } satisfies Record<
   number,
@@ -107,12 +107,16 @@ const brandingBoxes = {
 const blogBoxes = {
   "1": {
     color: "#c4b5fd",
-    width: 146,
-    height: 74,
     frame: {
       outlineColor: "#7c3aed",
       outlineStyle: "solid",
       outlineWidth: 3,
+    },
+    height: 74,
+    labelStyle: {
+      textDecorationColor: "#6d28d9",
+      textDecorationLine: "underline",
+      textDecorationStyle: "solid",
     },
     typography: {
       fontFamily: "Georgia, serif",
@@ -120,20 +124,20 @@ const blogBoxes = {
       fontStyle: "italic",
       fontWeight: 600,
     },
-    labelStyle: {
-      textDecorationLine: "underline",
-      textDecorationStyle: "solid",
-      textDecorationColor: "#6d28d9",
-    },
+    width: 146,
   },
   "2": {
     color: "#fda4af",
-    width: 103,
-    height: 104,
     frame: {
       outlineColor: "#be123c",
       outlineStyle: "dashed",
       outlineWidth: 4,
+    },
+    height: 104,
+    labelStyle: {
+      textDecorationColor: "#9f1239",
+      textDecorationLine: "underline",
+      textDecorationStyle: "dashed",
     },
     typography: {
       fontFamily: "ui-monospace, monospace",
@@ -141,20 +145,20 @@ const blogBoxes = {
       fontWeight: 800,
       textTransform: "uppercase",
     },
-    labelStyle: {
-      textDecorationLine: "underline",
-      textDecorationStyle: "dashed",
-      textDecorationColor: "#9f1239",
-    },
+    width: 103,
   },
   "3": {
     color: "#fde68a",
-    width: 180,
-    height: 68,
     frame: {
       outlineColor: "#a16207",
       outlineStyle: "double",
       outlineWidth: 6,
+    },
+    height: 68,
+    labelStyle: {
+      textDecorationColor: "#92400e",
+      textDecorationLine: "none",
+      textDecorationStyle: "solid",
     },
     typography: {
       fontFamily: "Verdana, sans-serif",
@@ -162,20 +166,20 @@ const blogBoxes = {
       fontWeight: 500,
       letterSpacing: "0.04em",
     },
-    labelStyle: {
-      textDecorationLine: "none",
-      textDecorationStyle: "solid",
-      textDecorationColor: "#92400e",
-    },
+    width: 180,
   },
   "4": {
     color: "#99f6e4",
-    width: 90,
-    height: 120,
     frame: {
       outlineColor: "#0f766e",
       outlineStyle: "dotted",
       outlineWidth: 4,
+    },
+    height: 120,
+    labelStyle: {
+      textDecorationColor: "#115e59",
+      textDecorationLine: "underline",
+      textDecorationStyle: "wavy",
     },
     typography: {
       fontFamily: "system-ui",
@@ -183,20 +187,20 @@ const blogBoxes = {
       fontWeight: 900,
       textTransform: "capitalize",
     },
-    labelStyle: {
-      textDecorationLine: "underline",
-      textDecorationStyle: "wavy",
-      textDecorationColor: "#115e59",
-    },
+    width: 90,
   },
   "5": {
     color: "#bfdbfe",
-    width: 132,
-    height: 82,
     frame: {
       outlineColor: "#1d4ed8",
       outlineStyle: "solid",
       outlineWidth: 2,
+    },
+    height: 82,
+    labelStyle: {
+      textDecorationColor: "#1e40af",
+      textDecorationLine: "underline",
+      textDecorationStyle: "double",
     },
     typography: {
       fontFamily: "Trebuchet MS, sans-serif",
@@ -204,11 +208,7 @@ const blogBoxes = {
       fontStyle: "oblique",
       fontWeight: 700,
     },
-    labelStyle: {
-      textDecorationLine: "underline",
-      textDecorationStyle: "double",
-      textDecorationColor: "#1e40af",
-    },
+    width: 132,
   },
 } satisfies Record<
   number,
@@ -245,11 +245,11 @@ const blogTransferProperties = {
 };
 
 const boxSizes = [
-  { width: 56, height: 94 },
-  { width: 94, height: 58 },
-  { width: 74, height: 74 },
-  { width: 66, height: 105 },
-  { width: 106, height: 65 },
+  { height: 94, width: 56 },
+  { height: 58, width: 94 },
+  { height: 74, width: 74 },
+  { height: 105, width: 66 },
+  { height: 65, width: 106 },
 ];
 
 export function Boxes({
@@ -278,61 +278,22 @@ export function Boxes({
   const hash = useBoxHash();
   const oldPoints = new Map<string, Rect>();
   const previousStyles = new Map<string, Record<string, string>>();
-  let previousKey: string | undefined;
-  let legacyIndex = 0;
-  if (hash.startsWith("#xywh=")) {
-    for (const entry of hash.slice("#xywh=".length).split("&")) {
-      const [unit, keyOrCoordinates, keyedCoordinates, bounds] =
-        entry.split(":");
-      if (unit !== "pixels") {
-        if (
-          (previousKey === "branding" ||
-            previousKey === "blog" ||
-            previousKey === "contact") &&
-          keyOrCoordinates
-        ) {
-          const property =
-            unit === "color"
-              ? unit
-              : Object.hasOwn(handoffTextProperties, unit)
-                ? handoffTextProperties[unit]
-                : Object.hasOwn(outlineProperties, unit)
-                  ? outlineProperties[unit]
-                  : undefined;
-          if (property) {
-            try {
-              const value = decodeURIComponent(keyOrCoordinates);
-              if (CSS.supports(property, value)) {
-                const style = previousStyles.get(previousKey) ?? {};
-                style[`--old-${property}`] = value;
-                previousStyles.set(previousKey, style);
-              }
-            } catch {}
-          }
-        }
-        continue;
-      }
-      previousKey = undefined;
-      const coordinates =
-        keyedCoordinates === "bounds"
-          ? bounds
-          : (keyedCoordinates ?? keyOrCoordinates);
-      const values = (coordinates ?? "").split(",").map(Number);
-      const [x, y, width, height] = values;
+  for (const [key, measurement] of boxHashCodec.read(hash)) {
+    if (!measurement.bounds) continue;
+    oldPoints.set(key, measurement.bounds);
+    if (key !== "branding" && key !== "blog" && key !== "contact") continue;
+    const style: Record<string, string> = {};
+    for (const [name, value] of Object.entries(measurement.styles)) {
       if (
-        values.length === 4 &&
-        values.every(Number.isFinite) &&
-        width > 0 &&
-        height > 0
-      ) {
-        const handoffKey =
-          keyedCoordinates === undefined
-            ? `box-${++legacyIndex}`
-            : keyOrCoordinates;
-        oldPoints.set(handoffKey, { height, width, x, y });
-        previousKey = handoffKey;
-      }
+        name !== "color" &&
+        !Object.hasOwn(handoffTextProperties, name) &&
+        !Object.hasOwn(outlineProperties, name)
+      )
+        continue;
+      const property = boxHashCodec.properties[name];
+      if (CSS.supports(property, value)) style[`--old-${property}`] = value;
     }
+    previousStyles.set(key, style);
   }
 
   const hasHandoff = oldPoints.size > 0;
@@ -367,14 +328,14 @@ export function Boxes({
     return (
       <HandoffElement
         color={specialBox?.color}
+        fadeIn={hasHandoff && !previous}
         frame={handoffKey === "blog" ? blogBox?.frame : undefined}
         handoffKey={handoffKey}
         height={size.height}
         key={`${pageIndex}-${hash}-${handoffKey}`}
-        fadeIn={hasHandoff && !previous}
-        previous={previous}
         label={specialBox ? handoffKey : undefined}
         labelStyle={handoffKey === "blog" ? blogBox?.labelStyle : undefined}
+        previous={previous}
         previousStyle={previousStyles.get(handoffKey)}
         transferProperties={
           handoffKey === "branding"
@@ -445,9 +406,9 @@ function HandoffElement(props: {
   frame?: React.CSSProperties;
   handoffKey: string;
   height: number;
-  previous?: Rect;
   label?: string;
   labelStyle?: React.CSSProperties;
+  previous?: Rect;
   previousStyle?: Record<string, string>;
   transferProperties?: Readonly<Record<string, boolean>>;
   typography?: React.CSSProperties;
@@ -457,7 +418,7 @@ function HandoffElement(props: {
 }) {
   return (
     <div
-      className="absolute inset-s-(--new-x) inset-bs-(--new-y) grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-2xl bg-purple-500 text-xs font-semibold opacity-30 shadow-center-5 shadow-purple-500 data-[has-label]:opacity-100"
+      className="absolute inset-s-(--new-x) inset-bs-(--new-y) grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-2xl bg-purple-500 text-xs font-semibold opacity-30 shadow-center-5 shadow-purple-500 data-has-label:opacity-100"
       data-box-arrival={props.previous ? "" : undefined}
       data-box-enter={props.fadeIn ? "" : undefined}
       data-current-box
@@ -478,9 +439,9 @@ function HandoffElement(props: {
           ...props.typography,
           ...props.frame,
           ...(props.color && {
+            "--tw-shadow-color": "currentColor",
             backgroundColor: "currentColor",
             color: props.color,
-            "--tw-shadow-color": "currentColor",
           }),
           ...(props.previous && {
             ...props.previousStyle,

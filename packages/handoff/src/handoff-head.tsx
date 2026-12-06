@@ -1,9 +1,9 @@
-import { createDocumentHandoff } from "./document-handoff";
-import HandoffBootstrap from "./handoff-bootstrap";
 import {
   createHandoffFragmentCodec,
   handoffStyleProperties,
-} from "./handoff-fragment";
+} from "@packages/handoff-hash-codec";
+import { createDocumentHandoff } from "./document-handoff";
+import HandoffBootstrap from "./handoff-bootstrap";
 import initializeHandoff from "./initialize-handoff";
 import "./view-transitions.css";
 

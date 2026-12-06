@@ -16,7 +16,7 @@ https://victor.cafe/#:!!!:𓂩header-site-name=%7B%22bounds%22%3A%7B%22bottom%22
 
 By default, an element sends its viewport-relative bounds in CSS pixels and its original `textContent` if it contains a non-whitespace character. An explicit `transfer` object selects individual fields. `transferAll` also includes the computed `fontFamily`, `fontSize`, `fontStyle`, `fontWeight`, `letterSpacing`, `lineHeight`, and `textTransform` as top-level properties. When bounds are requested, a zero-width or zero-height element is skipped. [Transfer options](../packages/handoff/src/handoff-element.tsx) · [DOM text content](https://dom.spec.whatwg.org/#dom-node-textcontent)
 
-The current sender writes `pixels:` records with `&` between fields, replaces the destination fragment when there is a payload, and clears the departing page’s handoff fragment immediately before calling `location.assign()`. The destination runs the animations after navigation. [Link](../packages/handoff/src/handoff-link.tsx) · [Sender and receiver](../packages/handoff/src/initialize-handoff.ts) · [encodeURIComponent](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent)
+The sender starts each participant with `&____<id>&` and separates fields with `&`. It writes the first two font families and rounds pixel values to the nearest tenth. When there is a payload, it replaces the destination fragment and calls `location.assign()`. The departing page retains its fragment in history. [Hash codec](../packages/handoff-hash-codec/index.ts) · [Sender and receiver](../packages/handoff/src/initialize-handoff.ts)
 
 ## What Victor renders today
 

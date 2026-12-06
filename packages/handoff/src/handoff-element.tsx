@@ -1,8 +1,8 @@
 "use client";
 
+import type { HandoffStyle } from "@packages/handoff-hash-codec";
+import { handoffStyleProperties } from "@packages/handoff-hash-codec";
 import type React from "react";
-import type { HandoffStyle } from "./handoff-fragment";
-import { handoffStyleProperties } from "./handoff-fragment";
 
 declare module "react" {
   namespace JSX {

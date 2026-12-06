@@ -51,9 +51,7 @@ const flags = {
   ),
 };
 
-export default function SignalFlag(props: {
-  site: keyof typeof flags;
-}) {
+export default function SignalFlag(props: { site: keyof typeof flags }) {
   return (
     <HandoffElement
       artwork={{ current: props.site, variants: flags }}

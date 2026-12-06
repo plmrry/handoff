@@ -1,9 +1,10 @@
 "use client";
 
+import type { HandoffMeasurement } from "@packages/handoff-hash-codec";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { boxHashCodec, handoffTextProperties } from "./box-hash-codec";
 import { boxLocations } from "./box-locations";
-import { handoffTextProperties } from "./handoff-text-properties";
 import { prepareBoxHash } from "./use-box-hash";
 
 const pageLabels = ["One", "Two", "Three", "Four", "Five"];
@@ -31,7 +32,7 @@ export function Header() {
                 document.querySelector<HTMLElement>("[data-box-board]");
               if (!board) return;
 
-              const positions: string[] = [];
+              const measurements = new Map<string, HandoffMeasurement>();
               for (const box of board.querySelectorAll<HTMLElement>(
                 "[data-current-box][data-handoff-key]",
               )) {
@@ -40,9 +41,11 @@ export function Header() {
                 const rect = box.getBoundingClientRect();
                 const x = rect.left + window.scrollX;
                 const y = rect.top + window.scrollY;
-                positions.push(
-                  `pixels:${handoffKey}:bounds:${x},${y},${rect.width},${rect.height}`,
-                );
+                const styles: HandoffMeasurement["styles"] = {};
+                measurements.set(handoffKey, {
+                  bounds: { height: rect.height, width: rect.width, x, y },
+                  styles,
+                });
 
                 const transferProperties = box.dataset.transferProperties;
                 if (!transferProperties) continue;
@@ -52,29 +55,23 @@ export function Header() {
                 const labelStyle = label
                   ? window.getComputedStyle(label)
                   : undefined;
-                for (const property of transferProperties.split(" ")) {
-                  const cssProperty = property.startsWith("--")
-                    ? property
-                    : property
-                        .replace(
-                          /[A-Z]/g,
-                          (letter) => `-${letter.toLowerCase()}`,
-                        )
-                        .replace(/^ms-/, "-ms-");
+                const selected = transferProperties.split(" ");
+                for (const property of boxHashCodec.styles) {
+                  if (!selected.includes(property)) continue;
                   const style = Object.hasOwn(handoffTextProperties, property)
                     ? (labelStyle ?? computedStyle)
                     : computedStyle;
-                  const value = style.getPropertyValue(cssProperty).trim();
-                  if (value)
-                    positions.push(
-                      `${encodeURIComponent(property)}:${encodeURIComponent(value)}`,
-                    );
+                  const value = style
+                    .getPropertyValue(boxHashCodec.properties[property])
+                    .trim();
+                  if (value) styles[property] = value;
                 }
               }
-              if (positions.length === 0) return;
+              const hash = boxHashCodec.write(measurements);
+              if (!hash) return;
 
               event.preventDefault();
-              const destination = `${href}#xywh=${positions.join("&")}`;
+              const destination = href + hash;
               prepareBoxHash(destination);
               router.push(destination);
             }}

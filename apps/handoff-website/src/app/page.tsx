@@ -29,13 +29,19 @@ export default function Home() {
               </HandoffElement>
             </h1>
             <p className="mbs-6 max-w-xl text-2xl leading-tight tracking-tight text-white/80 sm:text-3xl">
-              <HeroMessage>Shared-element transitions across domains.</HeroMessage>
+              <HeroMessage>
+                Shared-element transitions across domains.
+              </HeroMessage>
             </p>
           </div>
           <figure className="w-full max-w-md justify-self-end" id="signal">
             <SignalFlag site="handoff" />
             <figcaption className="mbs-3 font-mono text-xs text-white/65">
-              <HandoffElement axis="inline" data-handoff-id="hero-flag-caption" transferAll>
+              <HandoffElement
+                axis="inline"
+                data-handoff-id="hero-flag-caption"
+                transferAll
+              >
                 Signal flag H
               </HandoffElement>
             </figcaption>
