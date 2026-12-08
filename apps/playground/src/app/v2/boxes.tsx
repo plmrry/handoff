@@ -411,7 +411,7 @@ function HandoffElement(props: {
 }) {
   return (
     <div
-      className="group/box absolute inset-s-(--new-x) inset-bs-(--new-y) grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-2xl bg-purple-500 text-xs font-semibold opacity-30 shadow-center-5 shadow-purple-500 data-has-label:opacity-100 motion-safe:data-box-arrival:animate-box-arrival motion-safe:data-box-enter:animate-box-enter motion-safe:data-box-arrival:data-[handoff-key=blog]:[animation-name:box-arrival,blog-outline-arrival]"
+      className="group/box absolute inset-s-(--new-x) inset-bs-(--new-y) grid -translate-1/2 place-items-center rounded-2xl bg-purple-500 text-xs font-semibold opacity-30 shadow-center-5 shadow-purple-500 data-has-label:opacity-100 motion-safe:data-box-arrival:animate-box-arrival motion-safe:data-box-enter:animate-box-enter motion-safe:data-box-arrival:data-[handoff-key=blog]:[animation-name:box-arrival,blog-outline-arrival]"
       data-box-arrival={props.previous ? "" : undefined}
       data-box-enter={props.fadeIn ? "" : undefined}
       data-current-box

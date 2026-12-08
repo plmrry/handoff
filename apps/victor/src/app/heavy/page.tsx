@@ -24,7 +24,7 @@ export default function HeavyPage() {
               Victor
             </HandoffElement>
           </h1>
-          <p className="mbs-7 text-2xl leading-tight tracking-[-0.035em] text-white/80 italic sm:text-4xl">
+          <p className="mbs-7 text-2xl/tight tracking-[-0.035em] text-white/80 italic sm:text-4xl/tight">
             <HandoffElement
               artwork={{ variants: heroMessageVariants }}
               axis="block"

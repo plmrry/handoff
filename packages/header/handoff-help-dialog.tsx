@@ -102,7 +102,7 @@ export default function HandoffHelpDialog(props: {
               <X aria-hidden="true" className="size-5" />
             </Dialog.Close>
           </div>
-          <div className="overflow-y-auto overscroll-contain px-5 py-5 sm:px-7">
+          <div className="overflow-y-auto overscroll-contain p-5 sm:px-7">
             {props.readme}
           </div>
         </Dialog.Popup>

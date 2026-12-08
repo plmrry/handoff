@@ -37,7 +37,7 @@ export default function Header() {
           </span>
           <nav
             aria-label="Handoff navigation"
-            className="flex min-w-0 flex-1 items-center gap-x-4 overflow-x-auto overscroll-x-contain px-1 py-1"
+            className="flex min-w-0 flex-1 items-center gap-x-4 overflow-x-auto overscroll-x-contain p-1"
             data-handoff-clip-x
           >
             <HandoffElement
@@ -81,7 +81,7 @@ export default function Header() {
             site.name === "Handoff" ? (
               <span
                 aria-current="page"
-                className="flex items-center self-center px-1.5 transition-all motion-reduce:transition-none max-lg:min-h-11 max-sm:justify-center max-sm:justify-self-stretch max-sm:whitespace-nowrap sm:absolute sm:justify-self-center sm:px-2 sm:py-2"
+                className="flex items-center self-center px-1.5 transition-all motion-reduce:transition-none max-lg:min-h-11 max-sm:justify-center max-sm:justify-self-stretch max-sm:whitespace-nowrap sm:absolute sm:justify-self-center sm:p-2"
                 key={site.name}
               >
                 <HandoffElement
@@ -95,7 +95,7 @@ export default function Header() {
               </span>
             ) : (
               <DemoSiteLink
-                className="flex items-center self-center px-1.5 transition-all hover:underline focus-visible:outline-2 motion-reduce:transition-none max-lg:min-h-11 max-sm:justify-center max-sm:justify-self-stretch max-sm:whitespace-nowrap sm:absolute sm:justify-self-center sm:px-2 sm:py-2"
+                className="flex items-center self-center px-1.5 transition-all hover:underline focus-visible:outline-2 motion-reduce:transition-none max-lg:min-h-11 max-sm:justify-center max-sm:justify-self-stretch max-sm:whitespace-nowrap sm:absolute sm:justify-self-center sm:p-2"
                 key={site.name}
                 link={HandoffLink}
                 site={site}

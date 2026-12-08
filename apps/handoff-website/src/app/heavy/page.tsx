@@ -24,7 +24,7 @@ export default function HeavyPage() {
               Handoff
             </HandoffElement>
           </h1>
-          <p className="mbs-6 max-w-xl text-2xl leading-tight tracking-tight text-white/80 sm:text-3xl">
+          <p className="mbs-6 max-w-xl text-2xl/tight tracking-tight text-white/80 sm:text-3xl/tight">
             <HandoffElement
               artwork={{ variants: heroMessageVariants }}
               axis="block"

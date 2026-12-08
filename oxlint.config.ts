@@ -1,3 +1,4 @@
+import url from "node:url";
 import { defineConfig } from "oxlint";
 
 export default defineConfig({
@@ -7,7 +8,11 @@ export default defineConfig({
     node: true,
   },
   ignorePatterns: ["**/.archive/**", "**/*.[0-9].ts", "**/*.[0-9].tsx"],
-  jsPlugins: ["eslint-plugin-perfectionist", "oxlint-tailwindcss"],
+  jsPlugins: [
+    "eslint-plugin-better-tailwindcss",
+    "eslint-plugin-perfectionist",
+    "oxlint-tailwindcss",
+  ],
   options: {
     typeAware: true,
     typeCheck: true,
@@ -35,6 +40,7 @@ export default defineConfig({
     "vitest",
   ],
   rules: {
+    "better-tailwindcss/enforce-canonical-classes": "warn",
     "import/consistent-type-specifier-style": ["warn", "prefer-top-level"],
     "no-restricted-imports": [
       "warn",
@@ -82,6 +88,11 @@ export default defineConfig({
     "tailwindcss/prefer-theme-tokens": "warn",
   },
   settings: {
+    "better-tailwindcss": {
+      cwd: url.fileURLToPath(new URL("./apps/uniform/", import.meta.url)),
+      entryPoint: "./src/app/globals.css",
+      rootFontSize: 16,
+    },
     tailwindcss: {
       entryPoint: [
         {

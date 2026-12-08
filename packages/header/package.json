@@ -26,7 +26,7 @@
     "next": "canary"
   },
   "peerDependencies": {
-    "next": "canary",
+    "next": "npm:next@canary",
     "react": "19",
     "react-dom": "19"
   },

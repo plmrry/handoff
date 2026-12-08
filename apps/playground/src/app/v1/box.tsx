@@ -305,7 +305,7 @@ function Box(props: {
   return (
     <React.ViewTransition>
       <div
-        className="absolute inset-s-(--new-x) inset-bs-(--new-y) grid h-(--height) w-(--width) -translate-x-1/2 -translate-y-1/2 animate-pulse cursor-pointer place-items-center rounded-2xl text-background shadow-center-5 shadow-amber-500"
+        className="absolute inset-s-(--new-x) inset-bs-(--new-y) grid h-(--height) w-(--width) -translate-1/2 animate-pulse cursor-pointer place-items-center rounded-2xl text-background shadow-center-5 shadow-amber-500"
         style={{
           ["--height" as keyof React.CSSProperties]: `${props.height}px`,
           ["--new-x" as keyof React.CSSProperties]: `${props.newPoint.x}%`,
@@ -368,7 +368,7 @@ function MovingBox(props: {
       default={boxStaggerClasses[props.index % boxStaggerClasses.length]}
     >
       <div
-        className="absolute inset-s-(--new-x) inset-bs-(--new-y) grid h-(--height) w-(--width) -translate-x-1/2 -translate-y-1/2 animate-pulse cursor-pointer place-items-center rounded-2xl text-background shadow-center-5 shadow-fuchsia-500 data-state-old:inset-s-(--old-x) data-state-old:inset-bs-(--old-y) data-state-old:bg-pink-400"
+        className="absolute inset-s-(--new-x) inset-bs-(--new-y) grid h-(--height) w-(--width) -translate-1/2 animate-pulse cursor-pointer place-items-center rounded-2xl text-background shadow-center-5 shadow-fuchsia-500 data-state-old:inset-s-(--old-x) data-state-old:inset-bs-(--old-y) data-state-old:bg-pink-400"
         data-dx={distance.dx}
         data-dy={distance.dy}
         data-state-old={isOld ? true : undefined}
