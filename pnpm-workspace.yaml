@@ -18,6 +18,8 @@ peerDependencyRules:
 
 pmOnFail: ignore
 
+dangerouslyAllowAllBuilds: false
+
 allowBuilds:
   "@swc/core@1.15.3": true
   cbor-extract@2.2.3: true
@@ -30,3 +32,9 @@ permissions:
 skills:
   dirs:
     - .agents/skills
+    - .claude/skills
+    - .github/skills
+
+overrides:
+  "*>typescript:peer": "*"
+  "*>next:peer": "*"

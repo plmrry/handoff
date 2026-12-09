@@ -10,7 +10,7 @@
     ".oxfmt": "oxfmt --write",
     ".oxlint": "oxlint --fix --fix-dangerously",
     "build": "next build",
-    "dev": "portless handoff --app-port 4325 next dev",
+    "dev": "vercel env run -- portless run next dev",
     "format": "pnpm .oxfmt && pnpm .oxlint",
     "start": "portless handoff --app-port 4325 next start"
   },
@@ -34,6 +34,7 @@
     "@tailwindcss/postcss": "latest",
     "@types/react": "19",
     "@types/react-dom": "19",
+    "portless": "latest",
     "postcss": "latest",
     "tailwindcss": "latest"
   },
@@ -60,5 +61,9 @@
   "engines": {
     "node": "26.x"
   },
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.23.0",
+  "portless": {
+    "name": "handoff",
+    "appPort": 4325
+  }
 }
