@@ -7,7 +7,12 @@ export default defineConfig({
     es2026: true,
     node: true,
   },
-  ignorePatterns: ["**/.archive/**", "**/*.[0-9].ts", "**/*.[0-9].tsx"],
+  ignorePatterns: [
+    "**/.archive/**",
+    "**/*.[0-9].ts",
+    "**/*.[0-9].tsx",
+    "/.archive/**",
+  ],
   jsPlugins: [
     "eslint-plugin-better-tailwindcss",
     "eslint-plugin-perfectionist",

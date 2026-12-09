@@ -1,7 +1,12 @@
 import { defineConfig } from "oxfmt";
 
 export default defineConfig({
-  ignorePatterns: ["**/.archive/**", "**/*.[0-9].ts", "**/*.[0-9].tsx"],
+  ignorePatterns: [
+    "**/.archive/**",
+    "**/*.[0-9].ts",
+    "**/*.[0-9].tsx",
+    "/.archive/**",
+  ],
   overrides: [
     {
       files: ["apps/handoff-website/**/*"],
@@ -38,7 +43,7 @@ export default defineConfig({
       },
     },
     {
-      excludes: ["**/*.json", "**/*.jsonc"],
+      excludeFiles: ["**/*.json", "**/*.jsonc"],
       files: [
         "**/*.cjs",
         "**/*.cts",
