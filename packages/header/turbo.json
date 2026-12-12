@@ -1,4 +1,5 @@
 {
   "extends": ["//"],
-  "tags": ["package"]
+  "tags": ["package"],
+  "$schema": "https://turborepo.dev/schema.json"
 }

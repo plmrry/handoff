@@ -57,12 +57,6 @@ export default defineConfig({
             message: 'Always use `import React from "react"`.',
             name: "react",
           },
-          {
-            allowImportNames: ["default"],
-            allowTypeImports: true,
-            message: 'Always use `import ReactDom from "react-dom"`.',
-            name: "react-dom",
-          },
         ],
       },
     ],
@@ -95,7 +89,7 @@ export default defineConfig({
   settings: {
     "better-tailwindcss": {
       cwd: url.fileURLToPath(new URL("./apps/uniform/", import.meta.url)),
-      entryPoint: "./src/app/globals.css",
+      entryPoint: "./apps/handoff-website/src/app/globals.css",
       rootFontSize: 16,
     },
     tailwindcss: {

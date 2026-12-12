@@ -65,7 +65,9 @@ export default defineConfig({
   sortPackageJson: {
     sortScripts: true,
   },
-  sortTailwindcss: { stylesheet: "./apps/uniform/src/app/globals.css" },
+  sortTailwindcss: {
+    stylesheet: "./apps/uniform/src/app/globals.css",
+  },
   tabWidth: 2,
   trailingComma: "none",
 });

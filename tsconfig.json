@@ -46,6 +46,20 @@
     "**/*.jsx",
     "**/*.tsx",
     "apps/**/*",
-    "packages/**/*"
+    "packages/**/*",
+    "apps/handoff-website/**/*",
+    "apps/playground/**/*",
+    "apps/uniform/**/*",
+    "apps/victor/**/*",
+    "apps/whiskey/**/*",
+    "packages/box-cluster/**/*",
+    "packages/fonts/**/*",
+    "packages/handoff-hash-codec/**/*",
+    "packages/handoff/**/*",
+    "packages/header/**/*",
+    "packages/hero-message/**/*",
+    "packages/logo/**/*",
+    "packages/signal-flag/**/*",
+    "packages/sites/**/*"
   ]
 }

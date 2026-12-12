@@ -38,3 +38,7 @@ skills:
 overrides:
   "*>typescript:peer": "*"
   "*>next:peer": "*"
+  "@vercel/*>next": "*"
+  "@typescript-eslint/*>typescript": "*"
+addMissingPeerTypes: true
+minimumReleaseAgeStrict: false

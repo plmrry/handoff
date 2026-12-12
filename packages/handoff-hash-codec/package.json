@@ -13,6 +13,7 @@
     "format": "pnpm .oxfmt && pnpm .oxlint",
     "test": "node --test index.test.ts"
   },
+  "dependencies": {},
   "devDependencies": {
     "@types/node": "26"
   },
