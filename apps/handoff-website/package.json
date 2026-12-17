@@ -9,9 +9,10 @@
   "scripts": {
     ".oxfmt": "oxfmt --write",
     ".oxlint": "oxlint --fix --fix-dangerously",
+    ".sort-workspace-yaml": "pnpx yaml-sort --input pnpm-workspace.yaml",
     "build": "next build",
     "dev": "vercel env run -- portless run next dev",
-    "format": "pnpm .oxfmt && pnpm .oxlint",
+    "format": "pnpm .oxfmt && pnpm .oxlint && pnpm .sort-workspace-yaml",
     "start": "portless handoff --app-port 4325 next start"
   },
   "dependencies": {
@@ -40,7 +41,8 @@
   },
   "devEngines": {
     "cpu": {
-      "name": "arm64"
+      "name": "arm64",
+      "onFail": "ignore"
     },
     "os": {
       "name": "darwin",
@@ -50,12 +52,12 @@
     "packageManager": {
       "name": "pnpm",
       "version": "12.x",
-      "onFail": "warn"
+      "onFail": "ignore"
     },
     "runtime": {
       "name": "node",
       "version": "26.x",
-      "onFail": "warn"
+      "onFail": "ignore"
     }
   },
   "engines": {

@@ -14,8 +14,10 @@
   "scripts": {
     ".oxfmt": "oxfmt --write",
     ".oxlint": "oxlint --fix --fix-dangerously",
-    "format": "pnpm .oxfmt && pnpm .oxlint"
+    ".sort-workspace-yaml": "pnpx yaml-sort --input pnpm-workspace.yaml",
+    "format": "pnpm .oxfmt && pnpm .oxlint && pnpm .sort-workspace-yaml"
   },
+  "dependencies": {},
   "devDependencies": {
     "@types/react": "19",
     "@types/react-dom": "19",
@@ -27,7 +29,8 @@
   },
   "devEngines": {
     "cpu": {
-      "name": "arm64"
+      "name": "arm64",
+      "onFail": "ignore"
     },
     "os": {
       "name": "darwin",
@@ -37,12 +40,12 @@
     "packageManager": {
       "name": "pnpm",
       "version": "12.x",
-      "onFail": "warn"
+      "onFail": "ignore"
     },
     "runtime": {
       "name": "node",
       "version": "26.x",
-      "onFail": "warn"
+      "onFail": "ignore"
     }
   },
   "engines": {
