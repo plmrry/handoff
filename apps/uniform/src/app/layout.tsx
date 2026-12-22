@@ -1,14 +1,20 @@
+import type React from "react";
+import type { Metadata } from "next";
 import { fontsClassName } from "@packages/fonts";
 import * as handoffHashCodec from "@packages/handoff-hash-codec";
 import HandoffHead from "@packages/handoff/handoff-head";
 import { DemoFrame } from "@packages/header";
+import sites from "@packages/sites";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import type React from "react";
 import Header from "./header";
 import "./globals.css";
 
-export const metadata = {
+export const metadata: Metadata = {
+  description:
+    "One of four separate domains in the Handoff demo of cross-domain view transitions.",
+  metadataBase: new URL(sites[1].href),
   title: "Uniform",
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport = {

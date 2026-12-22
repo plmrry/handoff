@@ -60,7 +60,9 @@
     "packages/header/**/*",
     "packages/hero-message/**/*",
     "packages/logo/**/*",
+    "packages/share-image/**/*",
     "packages/signal-flag/**/*",
-    "packages/sites/**/*"
+    "packages/sites/**/*",
+    "packages/tour/**/*"
   ]
 }

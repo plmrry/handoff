@@ -185,7 +185,8 @@ body:active-view-transition-type(handoff-restore)::view-transition-new(root) {
   view-transition-class: handoff-image handoff-title;
 }
 
-:root[data-handoff-document] [data-handoff-id^="header-menu-"] {
+:root[data-handoff-document]
+  :is([data-handoff-id^="header-menu-"], [data-handoff-id^="tour-payload-"]) {
   view-transition-class: handoff-image handoff-menu;
 }
 

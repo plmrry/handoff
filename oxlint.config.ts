@@ -107,6 +107,10 @@ export default defineConfig({
           use: "./apps/uniform/src/app/globals.css",
         },
         {
+          files: "packages/tour/**/*",
+          use: "./apps/uniform/src/app/globals.css",
+        },
+        {
           files: "packages/box-cluster/**/*",
           use: "./apps/uniform/src/app/globals.css",
         },

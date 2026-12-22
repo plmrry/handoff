@@ -27,9 +27,9 @@ Handoff aims to bridge that gap.
 
 ## Try it
 
-Open [**Uniform**](https://handoff-uniform.garden), then click **Victor**. Watch the logo slide into place, the site name change from Uniform to Victor, and one set of menu labels fade into the next.
+Open [**handoff.garden**](https://handoff.garden) and follow the big link on each page. The tour visits all four domains, and each one explains a step of the trick. The green map shows the measurements the previous site sent, read straight from the page’s URL.
 
-Try [**Whiskey**](https://handoff-whiskey.garden) for a third layout. Click **𓂩HANDOFF𓂩** to return to the project home.
+Too quick to follow? Choose **Try it in slow motion** and hop again.
 
 You should see ~buttery~ ~mostly~ kind-of smooth transitions as you navigate between the different domains.
 
@@ -38,8 +38,10 @@ You should see ~buttery~ ~mostly~ kind-of smooth transitions as you navigate bet
 
 ## Demo Mode
 
-The **DEMO MODE** select in the header lets you try the same trip at three levels of visual complexity. Pick a mode, then use the site links to hop between domains. The links keep you in that mode.
+The **DEMO MODE** select in the header lets you try the same trip in different ways. Pick a mode, then use the site links to hop between domains. The links keep you in that mode.
 
+- **Tour** is where every site opens. It explains Handoff one domain at a time.
+- **Slow-mo** is the tour with transitions that take 4 seconds.
 - **Snappy** starts with three paragraphs of lorem ipsum in a centered column. Each paragraph makes the handoff independently.
 - **Boxes** gives you shapes to follow. Watch the box labeled “branding” as you go from Uniform to Victor. It changes position, size, and color while boxes unique to each site fade in or out.
 - **Heavy** brings the whole page into play. The oversized heading, message, signal flag, and caption all change together. Its transitions run at 800 ms, twice as long as the 400 ms transitions in Snappy and Boxes.
@@ -58,7 +60,11 @@ To be honest: it's [one enormous pile of URL Fragment.](https://tenor.com/view/s
 
    The destination reads the fragment as it loads and leaves it in the address bar. The next Handoff link sends a fresh set of measurements to the next site. Everything it needs travels with the link, so this can work on your first visit without shared storage or a separate server request for the measurements.
 
+   In browsers with [speculation rules](https://developer.mozilla.org/en-US/docs/Web/API/Speculation_Rules_API), hovering or touching the link also starts fetching the next page, so there’s less of a gap after the click.
+
 3. **Recreate the starting frame and animate.** The destination uses the measurements to make each matching element briefly look like it did on the old page. Both snapshots happen on the destination page. Once the markup is ready, the destination starts one document-level view transition. Each participant gets its own name so the logo, labels, and navigation bar can move independently.
+
+   The starting frame is a still image, so the old site’s fonts have to be ready before it’s taken. The destination starts loading them as soon as it reads the measurements, and waits up to 300 ms.
 
    Elements that don't match ("exiting" or "entering") are faded out or faded in, similar to the View Transition browser defaults.
 
