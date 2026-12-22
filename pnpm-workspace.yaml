@@ -1,6 +1,6 @@
 addMissingPeerTypes: true
 allowBuilds:
-  '@swc/core@1.15.3': true
+  '@swc/core@1.16.30': false
   cbor-extract@2.2.3: true
   esbuild@0.28.2: true
 allowedDeprecatedVersions:
