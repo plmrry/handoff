@@ -13,3 +13,15 @@
     animation-duration: 100ms;
   }
 }
+
+:root:has([data-demo-speed="0.2"]) {
+  --view-transition-duration-ms: 4000;
+
+  &[data-handoff-document]::view-transition-new(.handoff-menu):only-child {
+    animation-delay: 2500ms;
+  }
+
+  [data-handoff-id^="header-menu-"]::view-transition-new(root):only-child {
+    transition-delay: 2500ms;
+  }
+}

@@ -20,7 +20,7 @@ export default function DemoSiteLink(props: {
     <props.link
       className={props.className}
       data-handoff-id={`site-nav-link-${props.site.name.toLowerCase()}`}
-      href={new URL(mode?.value ?? "/snappy", props.site.href).href}
+      href={new URL(mode?.value ?? "/", props.site.href).href}
       transferAll
     >
       {props.site.name}

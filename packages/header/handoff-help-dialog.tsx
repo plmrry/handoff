@@ -1,10 +1,10 @@
 "use client";
 
+import type React from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import { Select } from "@base-ui/react/select";
 import { Check, ChevronDown, CircleQuestionMark, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import type React from "react";
 import { demoModes, useDemoMode } from "./use-demo-mode";
 import "./demo-speed.css";
 
@@ -25,7 +25,7 @@ export default function HandoffHelpDialog(props: {
           <span className="text-base leading-none min-[24rem]:text-lg lg:text-2xl">
             𓂩HANDOFF𓂩
           </span>
-          <span className="text-xs leading-none text-white/70 lg:text-sm lg:text-white">
+          <span className="text-xs leading-none whitespace-nowrap text-white/70 lg:text-sm lg:text-white">
             cross-domain view transitions
           </span>
         </span>
@@ -37,12 +37,10 @@ export default function HandoffHelpDialog(props: {
           value={mode?.value ?? null}
         >
           <div
-            className="relative z-10 flex shrink-0 items-center gap-1.5 font-mono text-xs text-green-400 data-[mode=Boxes]:text-amber-400 data-[mode=Heavy]:text-red-400 sm:gap-2 sm:text-sm"
+            className="relative z-10 flex shrink-0 items-center gap-1.5 font-mono text-xs text-sky-300 data-[mode=Boxes]:text-amber-400 data-[mode=Heavy]:text-red-400 data-[mode=Snappy]:text-green-400 sm:gap-2 sm:text-sm"
             data-mode={mode?.label}
           >
-            <Select.Label className="max-[24rem]:w-[5ch]">
-              DEMO MODE:
-            </Select.Label>
+            <Select.Label className="max-sm:sr-only">DEMO MODE:</Select.Label>
             <Select.Trigger className="inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-md border border-white/30 bg-black px-2 font-mono hover:border-white/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
               <Select.Value />
               <Select.Icon>
@@ -61,7 +59,7 @@ export default function HandoffHelpDialog(props: {
                 <Select.List>
                   {demoModes.map((mode) => (
                     <Select.Item
-                      className="flex cursor-pointer items-center justify-between gap-2 rounded-sm px-2 py-1.5 text-green-400 outline-none data-highlighted:bg-white/15 data-[mode=Boxes]:text-amber-400 data-[mode=Heavy]:text-red-400"
+                      className="flex cursor-pointer items-center justify-between gap-2 rounded-sm px-2 py-1.5 text-sky-300 outline-none data-highlighted:bg-white/15 data-[mode=Boxes]:text-amber-400 data-[mode=Heavy]:text-red-400 data-[mode=Snappy]:text-green-400"
                       data-mode={mode.label}
                       key={mode.value}
                       value={mode.value}

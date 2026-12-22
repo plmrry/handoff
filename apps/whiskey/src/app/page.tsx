@@ -1,6 +1,6 @@
-import { redirect } from "next/navigation";
+import Tour from "./tour";
 
 export default function Home() {
-  redirect("/snappy");
+  return <Tour />;
 }
 export type Home = typeof Home;

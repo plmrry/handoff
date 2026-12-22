@@ -5,6 +5,7 @@
 @source "../../../../packages/box-cluster";
 @source "../../../../packages/hero-message";
 @source "../../../../packages/signal-flag";
+@source "../../../../packages/tour";
 
 @theme inline {
   --font-sans: var(--font-geist-sans);

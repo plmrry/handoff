@@ -33,9 +33,9 @@ use `demo-page-ready` after the page content and scroll to the `boxes` section
 when the payload includes that target. Direct visits render normally. [HTML render-blocking links](https://html.spec.whatwg.org/multipage/links.html#link-type-expect)
 
 ```tsx
+import type React from "react";
 import * as handoffHashCodec from "@packages/handoff-hash-codec";
 import HandoffHead from "@packages/handoff/handoff-head";
-import type React from "react";
 
 export default function RootLayout(props: { children: React.ReactNode }) {
   return (
@@ -166,6 +166,12 @@ into view before starting the animations. It uses the scroll offsets to place
 each source snapshot where it appeared in the departing viewport. The full
 handoff fragment, including the scroll target, stays in the address bar.
 
+Preparing a URL also adds a speculation rule that prefetches it. Chromium
+compares the whole URL, fragment included, so the rule names the prepared
+destination and not the link's `href`. A touch has no hover, so pressing a
+link prefetches its destination. Browsers without speculation rules skip this
+step. [Speculation Rules API](https://developer.mozilla.org/en-US/docs/Web/API/Speculation_Rules_API)
+
 On the next handoff, the sender writes fresh measurements into the next
 destination URL. With no measurements, the link keeps its original URL.
 The departing page keeps its fragment in browser history. An ordinary
@@ -186,6 +192,12 @@ The runtime waits for the destination markup, then calls
 each participant. The Sites bar animates its border behind the moving labels.
 If the browser supports only `Element.startViewTransition()`, each participant
 starts its own transition when its content is measurable.
+
+The browser captures the old appearance as a still image, so a font that loads
+later never shows up in it. The runtime starts loading the first transferred
+font family of each text entry when it reads the fragment. After staging the
+old appearance it waits for those fonts, for at most 300 ms, then starts the
+transition.
 
 The old appearance uses the transferred position, size, text, and typography
 when supplied. For example, navigating from Whiskey to Victor lets the

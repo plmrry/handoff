@@ -42,6 +42,24 @@ export default function initializeHandoff(
       ? createDocumentArrival()
       : undefined;
   let documentArrivalStarted = false;
+  const placements: (() => void)[] = [];
+  // The old frame is captured as a still image, so a font that arrives after
+  // the capture never appears in it. Start fetching the source page's fonts now.
+  if (documentHandoff) void loadSourceFonts();
+
+  function loadSourceFonts() {
+    const fonts = new Map<string, string>();
+    for (const { styles, text } of incoming.values()) {
+      // A local() fallback that isn't installed would reject the whole load.
+      const family = styles.fontFamily?.match(/^(?:"[^"]*"|[^,]+)/)?.[0];
+      if (!text?.trim() || !family) continue;
+      const font = `${styles.fontStyle ?? "normal"} ${styles.fontWeight ?? "400"} 16px ${family}`;
+      fonts.set(font, (fonts.get(font) ?? "") + text);
+    }
+    return Promise.allSettled(
+      Array.from(fonts, ([font, text]) => document.fonts.load(font, text)),
+    );
+  }
 
   function runArrival(
     element: Pick<HandoffElement, "startViewTransition">,
@@ -357,12 +375,17 @@ export default function initializeHandoff(
       const { bounds } = old;
       const left = -this.clientLeft;
       const top = -this.clientTop;
-      Object.assign(surface.style, {
-        height: bounds ? `${bounds.height}px` : `${destination.height}px`,
-        left: `${left + (bounds ? bounds.x - scrollX - destination.left : 0)}px`,
-        top: `${top + (bounds ? bounds.y - scrollY - destination.top : 0)}px`,
-        width: bounds ? `${bounds.width}px` : `${destination.width}px`,
-      });
+      const place = () => {
+        const current = this.getBoundingClientRect();
+        Object.assign(surface.style, {
+          height: `${bounds?.height ?? current.height}px`,
+          left: `${left + (bounds ? bounds.x - scrollX - current.left : 0)}px`,
+          top: `${top + (bounds ? bounds.y - scrollY - current.top : 0)}px`,
+          width: `${bounds?.width ?? current.width}px`,
+        });
+      };
+      place();
+      placements.push(place);
       if (useRelativePosition) this.dataset.handoffRelative = "";
       this.dataset.handoffPhase = nested ? "box" : "old";
       surface.hidden = false;
@@ -423,6 +446,7 @@ export default function initializeHandoff(
   }
 
   function clearArrival() {
+    placements.length = 0;
     documentHandoff?.cancel();
     for (const cancel of cancelTransitions) cancel();
     incoming.clear();
@@ -526,6 +550,21 @@ export default function initializeHandoff(
     changes.disconnect();
   }
 
+  let prefetchRules: HTMLScriptElement | undefined;
+
+  // Chromium matches a prefetch against the whole URL, fragment included, so
+  // the rule has to name the exact destination rather than the link's href.
+  function prefetch(destination: string) {
+    if (!HTMLScriptElement.supports?.("speculationrules")) return;
+    prefetchRules?.remove();
+    prefetchRules = document.createElement("script");
+    prefetchRules.type = "speculationrules";
+    prefetchRules.textContent = JSON.stringify({
+      prefetch: [{ urls: [destination] }],
+    });
+    document.head.append(prefetchRules);
+  }
+
   function leaveLink() {
     hoveredLink = undefined;
     discardPrepared();
@@ -548,6 +587,7 @@ export default function initializeHandoff(
       return;
     const destination = prepareDestination(link);
     if (!destination) return;
+    prefetch(destination);
     prepared = { destination, href: link.href, x: scrollX, y: scrollY };
     changes.observe(document, {
       attributes: true,
@@ -563,6 +603,13 @@ export default function initializeHandoff(
     discardPrepared();
     hoveredLink = link;
     prepareHoveredLink();
+  });
+  // A touch has no hover, so the press gives the prefetch its head start.
+  document.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "touch") return;
+    const link = getHandoffLink(event);
+    const destination = link && prepareDestination(link);
+    if (destination) prefetch(destination);
   });
   document.addEventListener("pointerout", (event) => {
     if (
@@ -714,7 +761,16 @@ export default function initializeHandoff(
       fadeMissingElements();
     if (documentHandoff) {
       documentArrivalStarted = true;
-      documentHandoff.start();
+      // The staged elements already show the old layout while the fonts load.
+      // Ask again, since the first call can run before the stylesheet arrives.
+      const timeout = new Promise((resolve) => {
+        setTimeout(resolve, 300);
+      });
+      void Promise.race([loadSourceFonts(), timeout]).then(() => {
+        // A destination font can load meanwhile and shift the live elements.
+        for (const place of placements.splice(0)) place();
+        documentHandoff.start();
+      });
     }
   }
   if (scrollTarget || incoming.size) {
